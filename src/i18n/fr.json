@@ -1,0 +1,649 @@
+{
+  "meta": {
+    "titleTemplate": "%s | Badr Ben Rabbar — Cybersécurité & infrastructures numériques",
+    "homeTitle": "Badr Ben Rabbar — Cybersécurité, IA & infrastructures numériques",
+    "homeDesc": "Je conçois des infrastructures numériques sécurisées, évolutives et intelligentes, en combinant cybersécurité, intelligence artificielle, ingénierie réseau et automatisation.",
+    "ogImageAlt": "Badr Ben Rabbar — aperçu du portfolio cybersécurité & infrastructures numériques",
+    "projectsNavTitle": "Projets phares"
+  },
+  "nav": {
+    "about": "À propos",
+    "journey": "Parcours",
+    "expertise": "Expertise",
+    "stack": "Stack technique",
+    "projects": "Projets",
+    "services": "Services",
+    "certifications": "Certifications",
+    "contact": "Contact",
+    "ariaTheme": "Changer de thème (clair / sombre)",
+    "ariaLang": "Changer de langue",
+    "skip": "Aller au contenu"
+  },
+  "hero": {
+    "badgeAria": "Domaines d'expertise",
+    "words": ["Cybersécurité", "Intelligence artificielle", "Infrastructure numérique", "Automatisation", "Cloud & Linux", "Ingénierie réseau"],
+    "headingPre": "Des",
+    "headingGradient": "infrastructures numériques sécurisées",
+    "headingPost": "propulsées par l'IA.",
+    "name": "Badr Ben Rabbar",
+    "role": "Cybersécurité • Infrastructure numérique • IA & automatisation",
+    "desc1": "Je conçois des infrastructures numériques sécurisées, évolutives et intelligentes, en combinant cybersécurité, intelligence artificielle, ingénierie réseau et automatisation.",
+    "desc2": "En tant que spécialiste des infrastructures numériques, je transforme les idées en solutions concrètes qui renforcent la sécurité, la résilience et l'efficacité opérationnelle.",
+    "ctaProjects": "Découvrir mes projets",
+    "ctaResume": "Télécharger mon CV",
+    "ctaContact": "Me contacter",
+    "stats": [
+      { "value": 15, "suffix": "+", "label": "Projets" },
+      { "value": 20, "suffix": "+", "label": "Certificats" },
+      { "value": 30, "suffix": "+", "label": "Technologies" }
+    ],
+    "statInfinite": "Apprentissage",
+    "tags": ["Zero Trust", "Sécurité de l'IA", "Infrastructure", "Réseaux", "Automatisation"]
+  },
+  "about": {
+    "title": "À propos",
+    "subtitle": "Curieux par nature. Rigoureux en sécurité. Tourné vers l'avenir.",
+    "photoAlt": "Portrait de Badr Ben Rabbar, spécialiste des infrastructures numériques, Maroc",
+    "photoTags": ["Cybersécurité", "IA", "Infrastructure", "Linux", "Automatisation"],
+    "bio": "Spécialiste des infrastructures numériques (systèmes et réseaux) basé au Maroc, je suis passionné par la cybersécurité, l'intelligence artificielle, l'administration système et l'ingénierie réseau. Je conçois des infrastructures sécurisées, je relève des défis techniques et j'apprends en continu les technologies émergentes.",
+    "mission": {
+      "icon": "compass",
+      "title": "Ma mission",
+      "text": "Concevoir des infrastructures numériques sécurisées, intelligentes et évolutives, qui permettent aux organisations d'opérer en toute confiance et en toute efficacité."
+    },
+    "vision": {
+      "icon": "eye",
+      "title": "Ma vision",
+      "text": "Devenir ingénieur en cybersécurité, spécialisé dans les opérations de sécurité augmentées par l'IA et les infrastructures numériques."
+    },
+    "driveTitle": "Ce qui me motive",
+    "drive": [
+      { "icon": "shield", "title": "Cybersécurité", "text": "Protéger les systèmes numériques grâce à une architecture sécurisée et aux meilleures pratiques du domaine." },
+      { "icon": "brain", "title": "Intelligence artificielle", "text": "Exploiter l'IA pour automatiser les opérations et renforcer les capacités de cybersécurité." },
+      { "icon": "server", "title": "Infrastructure numérique", "text": "Concevoir des infrastructures IT évolutives, fiables et résilientes." },
+      { "icon": "bot", "title": "Automatisation", "text": "Construire des workflows efficaces qui limitent le travail manuel et améliorent la productivité." }
+    ],
+    "valuesTitle": "Mes valeurs",
+    "values": ["Apprentissage continu", "Résolution de problèmes", "Innovation", "Sécurité dès la conception", "Collaboration", "Leadership", "Développement professionnel"],
+    "quote": "La technologie, ce n'est pas seulement construire des systèmes. C'est bâtir la confiance, la résilience et un avenir numérique plus sûr."
+  },
+  "journey": {
+    "title": "Formation & parcours",
+    "subtitle": "Ma trajectoire professionnelle",
+    "whatsNextTitle": "Et la suite ?",
+    "whatsNext": [
+      { "icon": "lock", "text": "Cybersécurité avancée" },
+      { "icon": "brain", "text": "Intelligence artificielle" },
+      { "icon": "cloud", "text": "Infrastructure cloud" },
+      { "icon": "bot", "text": "DevSecOps & automatisation" },
+      { "icon": "globe", "text": "Des solutions concrètes" }
+    ],
+    "nodes": [
+      {
+        "side": "left",
+        "icon": "graduation",
+        "date": "2024",
+        "title": "Baccalauréat Sciences Physiques",
+        "school": "Lycée Hassan II – Laâyoune",
+        "desc": "Diplôme obtenu avec de solides bases en mathématiques, en physique et en raisonnement scientifique.",
+        "mode": "past"
+      },
+      {
+        "side": "right",
+        "icon": "book",
+        "date": "2024–2025",
+        "title": "Première année universitaire – MIP (Mathématiques, Informatique et Physique)",
+        "school": "Faculté des Sciences Semlalia (FSSM) – Marrakech",
+        "desc": "Un cursus en mathématiques, informatique et physique, qui a renforcé mes capacités d'analyse et de résolution de problèmes techniques.",
+        "mode": "past"
+      },
+      {
+        "side": "left",
+        "icon": "server",
+        "date": "2025–2027",
+        "title": "Technicien spécialisé en infrastructures digitales – Systèmes & réseaux",
+        "school": "Cité des Métiers et des Compétences (CMC) – Laâyoune",
+        "desc": "Une formation centrée sur l'administration système, les réseaux, la cybersécurité, Linux, la virtualisation et l'infrastructure numérique.",
+        "mode": "highlight"
+      },
+      {
+        "side": "right",
+        "icon": "zap",
+        "date": "NOW",
+        "title": "Des projets IA & cybersécurité en cours",
+        "school": "Lab personnel & pratique terrain",
+        "desc": "Je développe des projets concrets en cybersécurité, en IA, en infrastructure réseau et en automatisation, tout en élargissant continuellement mon expertise technique.",
+        "mode": "now",
+        "badge": "NOW"
+      },
+      {
+        "side": "left",
+        "icon": "rocket",
+        "date": "DEMAIN",
+        "title": "Ingénieur en cybersécurité",
+        "school": "",
+        "desc": "Mon objectif : devenir ingénieur en cybersécurité, spécialisé dans les opérations de sécurité augmentées par l'IA, l'infrastructure numérique et l'automatisation intelligente, au service d'une transformation numérique innovante et sécurisée.",
+        "mode": "future"
+      }
+    ]
+  },
+  "expertise": {
+    "title": "Mon expertise",
+    "subtitle": "Transformer la connaissance en solutions concrètes.",
+    "learnMore": "En savoir plus",
+    "items": [
+      {
+        "icon": "shield",
+        "title": "Cybersécurité",
+        "desc": "Concevoir des environnements numériques sécurisés : sécurité réseau, durcissement des systèmes, analyse des menaces et bonnes pratiques.",
+        "tags": ["Sécurité réseau", "Durcissement des systèmes", "Supervision de sécurité", "Détection des menaces", "Gestion des risques"],
+        "badge": "La sécurité d'abord"
+      },
+      {
+        "icon": "brain",
+        "title": "Intelligence artificielle",
+        "desc": "Exploiter l'intelligence artificielle pour automatiser les workflows, renforcer la cybersécurité et créer des solutions numériques intelligentes.",
+        "tags": ["Outils IA", "Prompt engineering", "Automatisation IA", "Applications LLM", "Workflows intelligents"],
+        "badge": "Automatisation intelligente"
+      },
+      {
+        "icon": "server",
+        "title": "Infrastructure numérique",
+        "desc": "Construire des infrastructures IT évolutives, fiables et résilientes, au service de la transformation numérique.",
+        "tags": ["Conception d'infrastructures", "Serveurs", "Virtualisation", "Supervision", "Haute disponibilité"],
+        "badge": "Des systèmes fiables"
+      },
+      {
+        "icon": "network",
+        "title": "Ingénierie systèmes & réseaux",
+        "desc": "Concevoir, déployer et optimiser des environnements systèmes et réseaux performants, fiables et sécurisés.",
+        "tags": ["Routage & commutation", "VLAN", "Windows Server", "Administration Linux", "Services réseau"],
+        "badge": "Des environnements connectés"
+      },
+      {
+        "icon": "bot",
+        "title": "Automatisation & DevOps",
+        "desc": "Automatiser les processus répétitifs et gagner en efficacité opérationnelle grâce au scripting, aux conteneurs et à l'orchestration des workflows.",
+        "tags": ["Docker", "n8n", "Git", "Bash", "Automatisation des processus"],
+        "badge": "L'efficacité à grande échelle"
+      },
+      {
+        "icon": "rocket",
+        "title": "Apprentissage continu",
+        "desc": "La tech évolue chaque jour, et moi avec. J'explore en continu les technologies émergentes pour rester à la pointe et construire de meilleures solutions.",
+        "tags": ["Veille", "Innovation", "Certifications", "Labs pratiques", "Open source"],
+        "badge": "Toujours en mouvement"
+      }
+    ]
+  },
+  "stack": {
+    "title": "Stack technique",
+    "subtitle": "Les technologies, plateformes et outils que j'utilise pour concevoir des solutions numériques sécurisées, fiables et intelligentes.",
+    "tooltipType": "Type",
+    "tooltipUse": "Cas d'usage",
+    "tooltipHint": "Voir l'usage en projet",
+    "modalUsedIn": "Contexte d'utilisation en projet",
+    "close": "Fermer",
+    "categories": [
+      {
+        "icon": "monitor",
+        "title": "Systèmes d'exploitation",
+        "tagline": "Le socle de serveurs résilients et d'environnements sécurisés.",
+        "items": [
+          { "name": "Linux", "type": "Operating System", "uses": ["Servers", "Infrastructure", "Cybersecurity", "Automation"] },
+          { "name": "Ubuntu", "type": "Système d'exploitation", "uses": ["Serveurs", "Hôtes Docker", "Labs"] },
+          { "name": "Red Hat", "type": "Système d'exploitation", "uses": ["Serveurs d'entreprise", "Administration", "Labs de certification"] },
+          { "name": "Windows Server", "type": "Système d'exploitation", "uses": ["Active Directory", "Services réseau", "Environnements d'entreprise"] },
+          { "name": "Kali Linux", "type": "OS de sécurité", "uses": ["Pentest", "Audits de sécurité", "Labs"] },
+          { "name": "Arch", "type": "Système d'exploitation", "uses": ["Systèmes sur mesure", "Maîtrise de Linux", "Postes de travail"] }
+        ]
+      },
+      {
+        "icon": "network",
+        "title": "Réseaux",
+        "tagline": "Des infrastructures rapides, fiables et connectées.",
+        "items": [
+          { "name": "Cisco", "type": "Plateforme réseau", "uses": ["Réseaux d'entreprise", "Routage & commutation", "Labs CCNA"] },
+          { "name": "TCP/IP", "type": "Suite de protocoles", "uses": ["Conception réseau", "Dépannage", "Analyse de paquets"] },
+          { "name": "Routing", "type": "Discipline réseau", "uses": ["Routage inter-VLAN", "Routes statiques", "Architecture d'entreprise"] },
+          { "name": "Switching", "type": "Discipline réseau", "uses": ["Architecture LAN", "Trunking", "STP"] },
+          { "name": "VLAN", "type": "Technologie réseau", "uses": ["Segmentation", "Réseau hospitalier", "Zones de sécurité"] },
+          { "name": "DNS", "type": "Service réseau", "uses": ["Résolution de noms", "Configuration serveur", "Infrastructure"] },
+          { "name": "DHCP", "type": "Service réseau", "uses": ["Adressage IP", "Configuration serveur", "Réseaux campus"] },
+          { "name": "VPN", "type": "Sécurité réseau", "uses": ["Accès distant sécurisé", "Interconnexion de sites", "Confidentialité"] }
+        ]
+      },
+      {
+        "icon": "shield",
+        "title": "Cybersécurité",
+        "tagline": "Protéger les systèmes et les données selon les meilleures pratiques actuelles.",
+        "items": [
+          { "name": "Wireshark", "type": "Analyseur de paquets", "uses": ["Analyse de trafic", "Forensique", "Dépannage"] },
+          { "name": "Nmap", "type": "Scanner réseau", "uses": ["Reconnaissance", "Scan de ports", "Lab honeypot"] },
+          { "name": "Metasploit", "type": "Framework d'exploitation", "uses": ["Simulation d'attaques", "Lab honeypot", "Tests de sécurité"] },
+          { "name": "Burp Suite", "type": "Outil de sécurité web", "uses": ["Tests web", "Interception de trafic", "Labs OWASP"] },
+          { "name": "OWASP", "type": "Standard de sécurité", "uses": ["Conception sécurisée", "Vulnérabilités web", "Bonnes pratiques"] },
+          { "name": "SIEM", "type": "Supervision de sécurité", "uses": ["Corrélation de logs", "Détection des menaces", "Workflows SOC"] },
+          { "name": "MITRE ATT&CK", "type": "Référentiel de menaces", "uses": ["Cartographie des attaques", "Threat intelligence", "Forensique"] },
+          { "name": "Honeypot", "type": "Technologie de leurre", "uses": ["Collecte de menaces", "Analyse d'attaques", "Recherche"] }
+        ]
+      },
+      {
+        "icon": "cloud",
+        "title": "Infrastructure & virtualisation",
+        "tagline": "Des environnements numériques évolutifs et résilients.",
+        "items": [
+          { "name": "Docker", "type": "Container Platform", "uses": ["IAOC", "Linux Lab", "AI Automation"] },
+          { "name": "VMware", "type": "Plateforme de virtualisation", "uses": ["Smart Datacenter", "Clusters HA", "Labs ESXi"] },
+          { "name": "Proxmox", "type": "Plateforme de virtualisation", "uses": ["Homelab", "Gestion de VM", "Conteneurs"] },
+          { "name": "VirtualBox", "type": "Outil de virtualisation", "uses": ["Labs RHEL", "Formation", "Tests"] },
+          { "name": "Hyper-V", "type": "Plateforme de virtualisation", "uses": ["Labs Windows", "Virtualisation serveur", "Tests"] },
+          { "name": "ESXi", "type": "Hyperviseur", "uses": ["Smart Datacenter", "Haute disponibilité", "Labs d'entreprise"] }
+        ]
+      },
+      {
+        "icon": "brain",
+        "title": "IA & automatisation",
+        "tagline": "Des opérations augmentées par l'automatisation intelligente.",
+        "items": [
+          { "name": "OpenAI", "type": "Plateforme IA", "uses": ["Workflows intelligents", "Assistants", "Prototypage"] },
+          { "name": "Ollama", "type": "Runtime LLM local", "uses": ["Smart Datacenter", "Analyse de logs par IA", "IA hors ligne"] },
+          { "name": "n8n", "type": "Plateforme d'automatisation", "uses": ["Workflows auto-réparateurs", "Alerting", "Orchestration"] },
+          { "name": "Prompt Engineering", "type": "Discipline IA", "uses": ["Applications LLM", "Automatisation", "Qualité d'analyse"] },
+          { "name": "LLMs", "type": "Technologie IA", "uses": ["Diagnostics", "Synthèse", "Aide à la décision"] }
+        ]
+      },
+      {
+        "icon": "code",
+        "title": "Programmation & scripting",
+        "tagline": "Des scripts et logiciels efficaces au service de la logique métier.",
+        "items": [
+          { "name": "Python", "type": "Langage de programmation", "uses": ["Automatisation", "Jeux & algorithmes", "Utilitaires"] },
+          { "name": "Bash", "type": "Scripting shell", "uses": ["Automatisation Linux", "Tâches serveur", "Labs"] },
+          { "name": "PowerShell", "type": "Scripting shell", "uses": ["Automatisation Windows", "Administration", "Scripting"] },
+          { "name": "SQL", "type": "Langage de requêtes", "uses": ["Bases de données", "Requêtes", "Journalisation"] }
+        ]
+      },
+      {
+        "icon": "wrench",
+        "title": "Développement & outils",
+        "tagline": "Un workflow et des environnements parfaitement outillés.",
+        "items": [
+          { "name": "Git", "type": "Gestion de versions", "uses": ["Gestion du code", "Collaboration", "Workflows CI"] },
+          { "name": "GitHub", "type": "Plateforme de code", "uses": ["Hébergement de projets", "Portfolio", "Open source"] },
+          { "name": "VS Code", "type": "Éditeur", "uses": ["Développement", "Scripting", "Documentation"] },
+          { "name": "Postman", "type": "Outil API", "uses": ["Tests d'API", "Webhooks d'automatisation", "Débogage"] },
+          { "name": "Figma", "type": "Outil de design", "uses": ["Maquettes UI", "Schémas", "Prototypage"] }
+        ]
+      },
+      {
+        "icon": "chart",
+        "title": "Supervision & analyse",
+        "tagline": "Haute disponibilité et visibilité totale sur les systèmes.",
+        "items": [
+          { "name": "Grafana", "type": "Tableaux de bord", "uses": ["Visualisation de métriques", "Dashboards", "Alerting"] },
+          { "name": "Zabbix", "type": "Système de supervision", "uses": ["Supervision d'infrastructure", "Disponibilité", "Alerting"] }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projets phares",
+    "subtitle": "Une sélection de projets d'ingénierie où je transforme des défis complexes en solutions sécurisées, évolutives et intelligentes.",
+    "viewCaseStudy": "Voir l'étude de cas",
+    "labels": {
+      "overview": "Vue d'ensemble",
+      "challenge": "Le défi",
+      "solution": "La solution",
+      "keyFeatures": "Fonctionnalités clés",
+      "metrics": "Métriques",
+      "techBadges": "Stack technique",
+      "results": "Résultats",
+      "highlights": "Points forts",
+      "tags": "Tags",
+      "viewOnGithub": "Voir sur GitHub",
+      "viewPost": "Voir le post LinkedIn",
+      "backToProjects": "Retour aux projets",
+      "nextProject": "Projet suivant",
+      "linkedinFallbackTitle": "Aperçu du post LinkedIn indisponible",
+      "linkedinFallbackText": "Le post intégré n'a pas pu être chargé ici. Vous pouvez le lire directement sur LinkedIn.",
+      "caseStudyCta": "Voir l'étude de cas",
+      "featured": "Projet phare"
+    },
+    "list": {
+      "smart-datacenter": {
+        "icon": "server",
+        "title": "Smart Datacenter",
+        "tagline": "Haute disponibilité & infrastructure auto-réparatrice grâce à l'IA",
+        "intro": "Une infrastructure résiliente où l'intelligence artificielle détecte, diagnostique et répare les services automatiquement, sans intervention humaine.",
+        "overview": "Un datacenter virtualisé de niveau entreprise, combinant haute disponibilité, Docker, IA, automatisation et résilience réseau, pour une reprise d'infrastructure totalement autonome.",
+        "challenge": "Dans les infrastructures traditionnelles, chaque panne exige une intervention manuelle : les interruptions s'allongent et les risques opérationnels augmentent.",
+        "solution": "J'ai conçu une plateforme auto-réparatrice pilotée par l'IA : supervision continue des services, analyse des logs par un LLM local et restauration automatique des applications en moins de 20 secondes.",
+        "features": ["Infrastructure VMware ESXi", "Microservices Docker", "Keepalived (VRRP)", "Analyse de logs par IA", "Ollama + Llama 3", "Automatisation n8n", "Alertes Telegram", "Journalisation Google Drive"],
+        "metrics": [
+          { "value": "20 sec", "label": "Temps de reprise" },
+          { "value": "2", "label": "Nœuds HA" },
+          { "value": "10+", "label": "Technologies intégrées" },
+          { "value": "100%", "label": "Automatisation" }
+        ],
+        "badges": ["VMware ESXi", "Ubuntu Server", "Docker", "Keepalived", "n8n", "Ollama", "Llama 3", "JavaScript", "Linux", "Networking"],
+        "results": ["Haute disponibilité", "Bascule automatique", "Diagnostic par IA", "Auto-réparation", "MTTR inférieur à 20 secondes"],
+        "featuresSimple": [],
+        "highlights": [],
+        "tags": []
+      },
+      "smart-medical-center": {
+        "icon": "hospital",
+        "title": "Smart Medical Center",
+        "tagline": "Réseau d'entreprise sécurisé",
+        "intro": "",
+        "overview": "Une architecture réseau hiérarchique et sécurisée pour un centre médical moderne : segmentation VLAN, optimisation VLSM, routage inter-VLAN et politiques de sécurité d'entreprise.",
+        "challenge": "Concevoir un réseau hospitalier évolutif, garantissant des communications sécurisées et la protection des données médicales sensibles.",
+        "solution": "Déploiement d'une infrastructure Cisco complète : segmentation VLAN, ACL, SSHv2, WPA2 et plan d'adressage VLSM optimisé.",
+        "features": [],
+        "metrics": [
+          { "value": "9", "label": "VLAN" },
+          { "value": "1", "label": "Switch cœur" },
+          { "value": "Secure", "label": "ACL" },
+          { "value": "Optimized", "label": "VLSM" }
+        ],
+        "badges": ["Cisco", "Packet Tracer", "VLAN", "ACL", "SSH", "VLSM", "DHCP", "Routing", "Switching"],
+        "results": [],
+        "featuresSimple": ["Segmentation réseau", "Contrôle d'accès", "Wi-Fi sécurisé", "Routage inter-VLAN", "Infrastructure hospitalière"],
+        "highlights": [],
+        "tags": []
+      },
+      "honeypot-infrastructure": {
+        "icon": "bug",
+        "title": "Honeypot Infrastructure",
+        "tagline": "Cyber-leurre & forensique",
+        "intro": "",
+        "overview": "Un environnement de leurre contrôlé, conçu pour simuler des cyberattaques, collecter du renseignement sur les menaces et mener des investigations forensiques sur des scénarios réels.",
+        "challenge": "",
+        "solution": "",
+        "features": [],
+        "metrics": [],
+        "badges": ["Cowrie", "Apache", "Hydra", "Metasploit", "Nmap", "Nikto", "Linux"],
+        "results": [],
+        "featuresSimple": [],
+        "highlights": ["Honeypot SSH", "Faux portail web", "Reconstruction de la chronologie des attaques", "Investigation numérique", "Cartographie MITRE", "Renseignement sur les menaces"],
+        "tags": []
+      },
+      "python-learning-lab": {
+        "icon": "code",
+        "title": "Python Learning Lab",
+        "tagline": "",
+        "intro": "",
+        "overview": "Une collection grandissante de projets Python : résolution de problèmes, automatisation, développement de jeux et fondamentaux de la programmation.",
+        "challenge": "",
+        "solution": "",
+        "features": [],
+        "metrics": [],
+        "badges": [],
+        "results": [],
+        "featuresSimple": [],
+        "highlights": [],
+        "tags": ["Automatisation", "Jeux", "Algorithmes", "Utilitaires", "Pratique"]
+      }
+    }
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "Vos idées, transformées en solutions numériques sécurisées, intelligentes et évolutives.",
+    "description": "De la conception d'infrastructures sécurisées à l'automatisation pilotée par l'IA, je livre des solutions pragmatiques qui allient technologie, innovation et bonnes pratiques de cybersécurité.",
+    "learnMore": "En savoir plus",
+    "scrollHint": "Faites défiler pour parcourir la galerie",
+    "overlay": {
+      "deepDive": "Vue d'ensemble & analyse détaillée",
+      "whatICanDo": "Ce que je peux faire pour vous",
+      "coreTech": "Technologies clés",
+      "related": "Projets associés",
+      "inquire": "Me contacter pour ce service",
+      "close": "Fermer"
+    },
+    "items": [
+      {
+        "icon": "shield",
+        "title": "Cybersécurité",
+        "desc": "Des infrastructures sécurisées de bout en bout : sécurité réseau, durcissement des systèmes, analyse des risques et bonnes pratiques de cybersécurité.",
+        "whatICanDo": [
+          "Auditer et durcir vos systèmes, réseaux et services face aux menaces actuelles",
+          "Déployer des environnements de leurre et une supervision de sécurité efficace",
+          "Appliquer la sécurité dès la conception, à chaque couche de votre infrastructure"
+        ],
+        "coreTech": ["Linux", "Kali Linux", "Wireshark", "Nmap", "OWASP", "SIEM"],
+        "related": [
+          { "slug": "honeypot-infrastructure", "label": "Honeypot Infrastructure" },
+          { "slug": "smart-datacenter", "label": "Smart Datacenter" }
+        ]
+      },
+      {
+        "icon": "server",
+        "title": "Infrastructure numérique",
+        "desc": "Des infrastructures évolutives et résilientes, pensées pour la fiabilité, la disponibilité et la croissance future.",
+        "whatICanDo": [
+          "Concevoir des architectures virtualisées à haute disponibilité, de A à Z",
+          "Planifier capacité, redondance et bascule pour vos services critiques",
+          "Documenter chaque couche pour une infrastructure exploitable et évolutive"
+        ],
+        "coreTech": ["VMware ESXi", "Proxmox", "Docker", "Keepalived", "Linux", "Zabbix"],
+        "related": [{ "slug": "smart-datacenter", "label": "Smart Datacenter" }]
+      },
+      {
+        "icon": "bot",
+        "title": "Automatisation",
+        "desc": "L'automatisation des tâches répétitives et des workflows opérationnels, avec des outils IA et des plateformes d'orchestration modernes.",
+        "whatICanDo": [
+          "Automatiser vos tâches opérationnelles répétitives par scripts et orchestration",
+          "Créer des workflows réactifs qui répondent aux incidents en temps réel",
+          "Relier supervision, alerting et remédiation dans un pipeline unique"
+        ],
+        "coreTech": ["n8n", "Bash", "Python", "Docker", "Telegram API", "Git"],
+        "related": [
+          { "slug": "smart-datacenter", "label": "Smart Datacenter" },
+          { "slug": "python-learning-lab", "label": "Python Learning Lab" }
+        ]
+      },
+      {
+        "icon": "brain",
+        "title": "Solutions IA",
+        "desc": "L'intégration de l'intelligence artificielle dans vos systèmes pour gagner en efficacité, automatiser les décisions et optimiser les opérations.",
+        "whatICanDo": [
+          "Intégrer des LLM locaux dans vos outils opérationnels, 100 % hors ligne",
+          "Concevoir des diagnostics assistés par IA pour vos logs, alertes et événements",
+          "Prototyper des workflows intelligents qui renforcent votre équipe"
+        ],
+        "coreTech": ["Ollama", "Llama 3", "OpenAI", "Prompt Engineering", "n8n", "JavaScript"],
+        "related": [{ "slug": "smart-datacenter", "label": "Smart Datacenter" }]
+      },
+      {
+        "icon": "monitor",
+        "title": "Systèmes & réseaux",
+        "desc": "La conception, le déploiement et l'administration de systèmes Windows et Linux sécurisés, ainsi que de réseaux d'entreprise.",
+        "whatICanDo": [
+          "Concevoir des architectures réseau d'entreprise segmentées et sécurisées",
+          "Déployer et administrer des systèmes Windows Server et Linux",
+          "Optimiser l'adressage, le routage et la commutation pour la performance"
+        ],
+        "coreTech": ["Cisco", "Windows Server", "Linux", "VLAN", "Routage & commutation", "DHCP / DNS"],
+        "related": [{ "slug": "smart-medical-center", "label": "Smart Medical Center" }]
+      },
+      {
+        "icon": "file",
+        "title": "Documentation technique",
+        "desc": "Une documentation professionnelle : schémas d'architecture, guides de déploiement et rapports techniques adaptés aux environnements d'entreprise.",
+        "whatICanDo": [
+          "Rédiger des documentations d'architecture, de déploiement et d'exploitation claires",
+          "Produire des rapports forensiques et d'incidents alignés sur les référentiels",
+          "Transformer des infrastructures complexes en schémas lisibles par tous"
+        ],
+        "coreTech": ["Markdown", "Schémas réseau", "MITRE ATT&CK", "Figma", "Reporting", "Git"],
+        "related": [
+          { "slug": "honeypot-infrastructure", "label": "Rapports forensiques & architecture réseau" }
+        ]
+      }
+    ]
+  },
+  "certifications": {
+    "title": "Formations & certifications",
+    "stats": [
+      { "value": 20, "suffix": "+", "label": "Certifications professionnelles" },
+      { "value": 4, "suffix": "+", "label": "Parcours de formation" },
+      { "value": 6, "suffix": "+", "label": "Domaines technologiques" }
+    ],
+    "statInfinite": "Apprentissage continu",
+    "filters": ["Tout", "Cybersécurité", "Réseaux", "Linux", "IA", "Soft skills"],
+    "pathLabel": "Parcours",
+    "labels": {
+      "issuedBy": "Délivré par",
+      "completion": "Obtention",
+      "category": "Catégorie",
+      "status": "Statut",
+      "totalModules": "Modules",
+      "credentialCollection": "Certificats obtenus",
+      "modules": "Modules de formation",
+      "technologies": "Technologies couvertes",
+      "outcomes": "Compétences acquises",
+      "skills": "Compétences",
+      "courses": "Formations",
+      "credentialId": "Référence du certificat",
+      "empty": "De nouveaux parcours sont en cours — revenez bientôt.",
+      "courseLabel": "Formation"
+    },
+    "statusCompleted": "Certifié",
+    "issueDate": "Juillet 2026",
+    "paths": [
+      {
+        "id": "ccna",
+        "num": "01",
+        "title": "CCNA 2024 – Parcours professionnel complet",
+        "subtitle": "Fondamentaux des réseaux Cisco",
+        "issuer": "Skillsoft",
+        "completion": "Juillet 2026",
+        "category": "Réseaux • Infrastructure • Technologies Cisco",
+        "filterKeys": ["Networking", "Cybersecurity"],
+        "totalModules": "12+",
+        "credentialCollection": "12 certificats professionnels",
+        "desc": "Un parcours CCNA 2024 complet : fondamentaux réseau, administration Cisco IOS, adressage IP, commutation, VLAN, réseaux sans fil, virtualisation et infrastructures d'entreprise. Une formation qui a consolidé ma capacité à concevoir, configurer, dépanner et sécuriser des réseaux modernes, selon les standards Cisco et les meilleures pratiques du secteur.",
+        "skills": ["Fondamentaux réseau", "IPv4 & IPv6", "Cisco IOS", "Commutation", "VLAN", "Trunking", "STP", "Réseaux sans fil", "Virtualisation serveur", "Conteneurs", "VRF", "Subnetting IP"],
+        "modules": [
+          { "num": "01", "title": "Fondamentaux réseau & modèle OSI", "credentialId": "SK-CCNA24-M01", "bullets": ["Couches des modèles OSI & TCP/IP", "Encapsulation des données et PDU", "Topologies et équipements réseau"] },
+          { "num": "02", "title": "Adressage IPv4 & subnetting", "credentialId": "SK-CCNA24-M02", "bullets": ["Classes et adressage IPv4", "Conception VLSM et sous-réseaux", "Plan d'adressage d'entreprise"] },
+          { "num": "03", "title": "Adressage IPv6 & transition", "credentialId": "SK-CCNA24-M03", "bullets": ["Types d'adresses IPv6", "Transition double pile", "Autoconfiguration SLAAC"] },
+          { "num": "04", "title": "Essentiels Cisco IOS", "credentialId": "SK-CCNA24-M04", "bullets": ["Navigation dans la CLI IOS", "Configuration initiale des équipements", "Gestion des configurations"] },
+          { "num": "05", "title": "Commutation & VLAN", "credentialId": "SK-CCNA24-M05", "bullets": ["Création et assignation de VLAN", "Ports access et trunk", "Commutation de niveau 2"] },
+          { "num": "06", "title": "Trunking & routage inter-VLAN", "credentialId": "SK-CCNA24-M06", "bullets": ["Trunking 802.1Q", "Router-on-a-stick", "Configuration SVI"] },
+          { "num": "07", "title": "Spanning Tree Protocol", "credentialId": "SK-CCNA24-M07", "bullets": ["Processus d'élection STP", "Améliorations RSTP", "PortFast et BPDU Guard"] },
+          { "num": "08", "title": "Fondamentaux du routage", "credentialId": "SK-CCNA24-M08", "bullets": ["Lecture de la table de routage", "Routes statiques et par défaut", "Logique de sélection de chemin"] },
+          { "num": "09", "title": "Réseaux sans fil", "credentialId": "SK-CCNA24-M09", "bullets": ["Architectures WLAN", "Sécurité WPA2", "Contrôleurs sans fil"] },
+          { "num": "10", "title": "Virtualisation & conteneurs", "credentialId": "SK-CCNA24-M10", "bullets": ["Virtualisation serveur", "Machines virtuelles et hyperviseurs", "Fondamentaux des conteneurs"] },
+          { "num": "11", "title": "VRF & segmentation réseau", "credentialId": "SK-CCNA24-M11", "bullets": ["Concepts VRF", "Isolation du plan de gestion", "Stratégies de segmentation"] },
+          { "num": "12", "title": "Infrastructure d'entreprise & dépannage", "credentialId": "SK-CCNA24-M12", "bullets": ["Principes d'architecture d'entreprise", "Méthodologie de dépannage", "Bonnes pratiques du secteur"] }
+        ],
+        "technologies": ["Cisco IOS", "IPv4", "IPv6", "TCP/IP", "Commutation", "Fondamentaux du routage", "VLAN", "Trunking", "STP", "VRF", "Conteneurs", "Virtualisation", "Sans fil", "Modèle OSI", "VLSM"],
+        "outcomes": ["Configurer des équipements Cisco", "Concevoir des réseaux d'entreprise", "Déployer la segmentation VLAN", "Maîtriser le Spanning Tree", "Administrer Cisco IOS", "Maîtriser le subnetting IP"],
+        "courses": []
+      },
+      {
+        "id": "rhel",
+        "num": "02",
+        "title": "Red Hat Enterprise Linux",
+        "subtitle": "Administration système Linux",
+        "issuer": "Skillsoft",
+        "completion": "Juillet 2026",
+        "category": "Linux • Administration système",
+        "filterKeys": ["Linux"],
+        "totalModules": "3 formations",
+        "credentialCollection": "",
+        "desc": "",
+        "skills": ["Administration Linux", "Bash", "RHEL", "VirtualBox", "Ligne de commande", "Gestion système"],
+        "modules": [],
+        "technologies": [],
+        "outcomes": [],
+        "courses": []
+      },
+      {
+        "id": "soft-skills",
+        "num": "03",
+        "title": "Compétences professionnelles & soft skills",
+        "subtitle": "",
+        "issuer": "Edraak",
+        "completion": "2025",
+        "category": "Développement professionnel",
+        "filterKeys": ["Soft Skills"],
+        "totalModules": "5 formations",
+        "credentialCollection": "",
+        "desc": "",
+        "skills": ["Leadership", "Communication", "Résolution de problèmes", "Créativité", "Prise de décision"],
+        "modules": [],
+        "technologies": [],
+        "outcomes": [],
+        "courses": ["Esprit critique", "Pensée créative", "Résolution de problèmes", "Gestion de projet", "Intelligence émotionnelle"]
+      },
+      {
+        "id": "design",
+        "num": "04",
+        "title": "Design & créativité",
+        "subtitle": "Canva",
+        "issuer": "Canva",
+        "completion": "",
+        "category": "Design",
+        "filterKeys": ["Soft Skills"],
+        "totalModules": "",
+        "credentialCollection": "",
+        "desc": "",
+        "skills": ["Design graphique", "Communication visuelle", "Design de contenu"],
+        "modules": [],
+        "technologies": [],
+        "outcomes": [],
+        "courses": ["Canva Essentials"]
+      }
+    ],
+    "outro": "La tech n'arrête jamais d'évoluer. Moi non plus. Chaque formation complétée renforce ma capacité à sécuriser les systèmes, automatiser l'infrastructure et concevoir des solutions numériques intelligentes."
+  },
+  "contact": {
+    "title": "Collaborons pour des projets sécurisés",
+    "subtitle": "Un projet, une collaboration ou une simple envie d'échanger ? Je suis toujours partant pour discuter cybersécurité, IA, infrastructures numériques et technologies innovantes.",
+    "description": "Je conçois des solutions numériques sécurisées, intelligentes et évolutives. Un projet, un stage, une mission freelance, une collaboration de recherche, ou simplement l'envie d'échanger des idées ? Écrivez-moi — construisons ensemble quelque chose qui compte.",
+    "availability": "Disponible pour : stages | missions freelance | projets open source | recherche | networking",
+    "labels": {
+      "location": "Localisation",
+      "email": "Email",
+      "phone": "Téléphone",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "instagram": "Instagram",
+      "availability": "Disponibilité"
+    },
+    "location": "Maroc",
+    "reveal": { "email": "Afficher l'email", "phone": "Afficher le téléphone", "revealedAria": "Coordonnée affichée" },
+    "cards": [
+      { "icon": "mail", "title": "M'écrire", "sub": "Réponse sous 24 h" },
+      { "icon": "linkedin", "title": "LinkedIn", "sub": "Développons notre réseau" },
+      { "icon": "github", "title": "GitHub", "sub": "Explorez mes projets" }
+    ],
+    "form": {
+      "name": "Nom complet",
+      "namePlaceholder": "Votre nom",
+      "email": "Adresse email",
+      "emailPlaceholder": "Votre email",
+      "subject": "Sujet",
+      "subjectDefault": "Collaboration sur un projet",
+      "message": "Message",
+      "messagePlaceholder": "Parlez-moi de votre projet, de votre opportunité ou de votre idée…",
+      "send": "Envoyer le message",
+      "sending": "Envoi en cours…",
+      "success": "Message envoyé avec succès"
+    }
+  },
+  "footer": {
+    "tagline": "Des infrastructures numériques sécurisées, intelligentes et résilientes.",
+    "navigate": "Navigation",
+    "connect": "Me suivre",
+    "rights": "© 2026 Badr Ben Rabbar. Tous droits réservés.",
+    "madeBy": "Design & développement : Badr Ben Rabbar"
+  },
+  "caseStudy": {
+    "notFound": "Projet introuvable"
+  }
+}
