@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import emailjs from "@emailjs/browser";
+import { useState, type FormEvent } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Eye, Loader2, Mail, MapPin, Send } from "lucide-react";
@@ -15,6 +16,10 @@ const ContactScene = dynamic(() => import("@/components/three/ContactScene"), {
 });
 
 type ContactDict = Dictionary["contact"];
+
+const EMAILJS_SERVICE_ID = "service_portfolio";
+const EMAILJS_TEMPLATE_ID = "template_365aoq5";
+const EMAILJS_PUBLIC_KEY = "SPNCy3vKQzGtaW4WI";
 
 /** Join fragments at call time so scrapers never see a raw address in the DOM/source bundle early. */
 const buildEmail = () => ["badre.benrabbar", "email.com"].join("@");
@@ -66,14 +71,27 @@ function CardIcon({ name, className }: { name: string; className: string }) {
 export default function Contact({ dict }: { dict: ContactDict }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (status !== "idle") return;
+
+    const form = e.currentTarget;
     setStatus("sending");
-    await new Promise((r) => setTimeout(r, 1300));
-    setStatus("sent");
-    (e.target as HTMLFormElement).reset();
-    setTimeout(() => setStatus("idle"), 5000);
+
+    try {
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, EMAILJS_PUBLIC_KEY);
+      setStatus("sent");
+      form.reset();
+
+      window.setTimeout(() => {
+        setStatus("idle");
+      }, 5000);
+    } catch (err) {
+      console.error(err);
+      alert("Failed to send message.");
+      setStatus("idle");
+    }
   };
 
   const infoLinks = [
