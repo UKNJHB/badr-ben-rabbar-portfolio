@@ -132,7 +132,7 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
             <div className="space-y-4">
               <a
                 href={resumeHref(locale)}
-                download="Badre_Ben_Rabbar_CV.pdf"
+                download="Badre Ben Rabbar CV.pdf"
                 hrefLang={locale}
                 lang={locale}
                 className="btn-secondary"

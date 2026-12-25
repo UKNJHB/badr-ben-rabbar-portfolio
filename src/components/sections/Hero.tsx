@@ -128,7 +128,7 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
               </a>
               <a
                 href={resumeHref(locale)}
-                download="Badre_Ben_Rabbar_CV.pdf"
+                download="Badre Ben Rabbar CV.pdf"
                 hrefLang={locale}
                 lang={locale}
                 className="btn-secondary"
