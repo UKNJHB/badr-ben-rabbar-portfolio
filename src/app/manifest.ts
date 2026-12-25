@@ -2,18 +2,16 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Badr Ben Rabbar — Cybersecurity & Digital Infrastructure",
-    short_name: "Badr Ben Rabbar",
+    name: "Badre Ben Rabbar — Digital Infrastructure Student",
+    short_name: "Badre Ben Rabbar",
     description:
-      "I build secure, scalable, and intelligent digital infrastructures by combining Cybersecurity, Artificial Intelligence, Network Engineering, and Automation.",
+      "Digital Infrastructure student from Laâyoune, Morocco, exploring systems administration, networking, cybersecurity, artificial intelligence, and technology entrepreneurship.",
     start_url: "/en",
     display: "standalone",
-    background_color: "#050816",
-    theme_color: "#050816",
+    background_color: "#ffffff",
+    theme_color: "#172c50",
     icons: [
-      { src: "/icon.png", sizes: "64x64", type: "image/png" },
-      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
     ],
   };
 }

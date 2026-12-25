@@ -1,10 +1,12 @@
 /**
- * Language-independent project data (URLs, slugs, ordering).
- * All user-facing copy lives in src/i18n/{en,fr}.json keyed by slug.
+ * Language-independent verified portfolio metadata, asset paths, and external URLs.
+ * Every LinkedIn URN below was verified against its Snowflake timestamp and PDF screenshot.
  */
 export const projectSlugs = [
   "smart-datacenter",
-  "smart-medical-center",
+  "clinic-suivi",
+  "noor-smart-vision",
+  "medical-network-infrastructure",
   "honeypot-infrastructure",
   "python-learning-lab",
 ] as const;
@@ -13,35 +15,73 @@ export type ProjectSlug = (typeof projectSlugs)[number];
 
 export interface ProjectMeta {
   slug: ProjectSlug;
-  /** Hero (full-width) showcase panel */
-  hero: boolean;
+  primary: boolean;
+  image?: string;
+  imageFit?: "cover" | "contain";
+  imageBg?: "default" | "dark" | "light" | "indigo";
+  gallery?: string[];
+  imageIsEvidence: boolean;
   github?: string;
-  /** urn:li:ugcPost:… identifier for the LinkedIn embed */
+  liveUrl?: string;
   linkedinUrn?: string;
+  linkedinUrl?: string;
 }
 
 export const projects: ProjectMeta[] = [
   {
     slug: "smart-datacenter",
-    hero: true,
+    primary: true,
+    image: "/assets/aistudio/image_11c177a4.png",
+    imageFit: "contain",
+    gallery: ["/assets/aistudio/image_531218e1.png"],
+    imageIsEvidence: false,
     github: "https://github.com/UKNJHB/PFM105.Smart-Datacenter-Self-Healing",
     linkedinUrn: "urn:li:ugcPost:7462261434413064192",
   },
   {
-    slug: "smart-medical-center",
-    hero: false,
+    slug: "clinic-suivi",
+    primary: true,
+    image: "/assets/aistudio/image_e5da60cb.png",
+    imageFit: "cover",
+    gallery: ["/assets/aistudio/image_7a151f6c.png"],
+    imageIsEvidence: true,
+    linkedinUrn: "urn:li:ugcPost:7538561655983476737",
+  },
+  {
+    slug: "noor-smart-vision",
+    primary: true,
+    image: "/assets/aistudio/image_2ee52425.png",
+    imageFit: "contain",
+    imageBg: "dark",
+    imageIsEvidence: false,
+    linkedinUrl: "https://www.linkedin.com/company/noor-smart-vision-assistant",
+  },
+  {
+    slug: "medical-network-infrastructure",
+    primary: true,
+    image: "/assets/aistudio/image_0fe1d3ae.png",
+    imageFit: "contain",
+    imageIsEvidence: false,
     github: "https://github.com/UKNJHB/SMC-Cisco-Project",
     linkedinUrn: "urn:li:ugcPost:7425642668006744064",
   },
   {
     slug: "honeypot-infrastructure",
-    hero: false,
-    linkedinUrn: "urn:li:ugcPost:7432486905004310529",
+    primary: false,
+    image: "/assets/aistudio/image_8620c131.png",
+    imageFit: "contain",
+    imageBg: "light",
+    imageIsEvidence: false,
   },
   {
     slug: "python-learning-lab",
-    hero: false,
+    primary: false,
+    image: "/assets/aistudio/image_f57448ed.png",
+    imageFit: "contain",
+    imageBg: "indigo",
+    imageIsEvidence: false,
     github: "https://github.com/UKNJHB/my-python-projects",
+    liveUrl: "https://uknjhb.github.io/my-python-projects/",
     linkedinUrn: "urn:li:ugcPost:7443052634430873601",
   },
 ];
@@ -54,15 +94,108 @@ export function linkedinPostUrl(urn: string): string {
   return `https://www.linkedin.com/feed/update/${urn}`;
 }
 
-export function linkedinEmbedUrl(urn: string): string {
-  return `https://www.linkedin.com/embed/feed/update/${urn}`;
+export type ExperienceCategory =
+  | "all"
+  | "hackathons"
+  | "conferences"
+  | "leadership"
+  | "entrepreneurship"
+  | "community";
+
+export interface ExperienceMeta {
+  id: string;
+  category: Exclude<ExperienceCategory, "all">;
+  image?: string;
+  imageAspect?: "landscape" | "square" | "banner";
+  imagePosition?: string;
+  imageFit?: "cover" | "contain";
+  linkedinUrn?: string;
+  secondaryLinkedinUrn?: string;
 }
+
+/**
+ * Verified Snowflake URN mapping from uploaded LinkedIn PDF:
+ * - 7517939121693302784 (2026-10-19): LCOY Morocco 2026 4-day reflection
+ * - 7517945888951119873 (2026-10-19): LCOY Morocco 2026 Official Delegate certificate (Page 1)
+ * - 7518056413789847552 (2026-10-19): LCOY Mock COP representing Egypt (Page 7)
+ * - 7521649785833984000 (2026-10-29): ASCIC 2026 Hackathon (Page 6)
+ * - 7528494437384122368 (2026-11-17): AI & Human Rights – CIDH Africa (Page 5)
+ * - 7538561655983476737 (2026-12-15): Clinic Suivi PIE entrepreneurial project (Page 4)
+ * - 7539396502272495616 (2026-12-17): AUSIM Regional Connect 2026 (Page 3)
+ * - 7539771017242607617 (2026-12-18): MasterClass AI – L'IA, de l'outil au système (Page 2)
+ */
+export const experiences: ExperienceMeta[] = [
+  {
+    id: "masterclass-ai-2026",
+    category: "conferences",
+    image: "/assets/experiences/ausim-masterclass-ai-2026.png",
+    imageAspect: "landscape",
+    imagePosition: "object-center",
+    linkedinUrn: "urn:li:ugcPost:7539771017242607617",
+  },
+  {
+    id: "ausim-regional-connect-2026",
+    category: "conferences",
+    image: "/assets/aistudio/image_a9054739.png",
+    imageAspect: "square",
+    imageFit: "contain",
+    linkedinUrn: "urn:li:ugcPost:7539396502272495616",
+  },
+  {
+    id: "clinic-suivi-pie-2026",
+    category: "entrepreneurship",
+    image: "/assets/aistudio/image_17b268bc.png",
+    imageAspect: "square",
+    imageFit: "contain",
+    linkedinUrn: "urn:li:ugcPost:7538561655983476737",
+  },
+  {
+    id: "cidh-ai-human-rights-2026",
+    category: "conferences",
+    image: "/assets/aistudio/image_9924103e.png",
+    imageAspect: "square",
+    imagePosition: "object-center",
+    linkedinUrn: "urn:li:ugcPost:7528494437384122368",
+  },
+  {
+    id: "ascic-2026",
+    category: "hackathons",
+    image: "/assets/experiences/ascic-2026-hackathon.png",
+    imageAspect: "landscape",
+    imagePosition: "object-center",
+    linkedinUrn: "urn:li:ugcPost:7521649785833984000",
+  },
+  {
+    id: "lcoy-mock-cop-2026",
+    category: "leadership",
+    image: "/assets/aistudio/image_28199bae.png",
+    imageAspect: "landscape",
+    imagePosition: "object-[center_30%]",
+    linkedinUrn: "urn:li:ugcPost:7518056413789847552",
+  },
+  {
+    id: "lcoy-morocco-2026",
+    category: "leadership",
+    image: "/assets/aistudio/image_bc27469d.png",
+    imageAspect: "square",
+    imagePosition: "object-[center_18%]",
+    linkedinUrn: "urn:li:ugcPost:7517945888951119873",
+    secondaryLinkedinUrn: "urn:li:ugcPost:7517939121693302784",
+  },
+];
 
 export const socials = {
   linkedin: "https://www.linkedin.com/in/badre-ben-rabbar-21b1a8284",
   github: "https://github.com/UKNJHB",
   instagram: "https://www.instagram.com/badr.ansa/",
-  linkedinDisplay: "www.linkedin.com/in/badre-ben-rabbar-21b1a8284",
+  linkedinDisplay: "linkedin.com/in/badre-ben-rabbar-21b1a8284",
   githubDisplay: "github.com/UKNJHB",
   instagramDisplay: "instagram.com/badr.ansa",
+  mcsLinkedin: "https://www.linkedin.com/company/mcs-morocco-cyber-security/",
+  mcsInstagram: "https://www.instagram.com/mcs_community_ma/",
+  mcsFacebook: "https://www.facebook.com/profile.php?id=61592575206109",
+  mcsWhatsapp: "https://chat.whatsapp.com/IasqxXyttpAFVzNbidHlq0",
 };
+
+export const PROFILE_IMAGE_PATH = "/assets/profile/badre-ben-rabbar.png";
+export const MCS_LOGO_PATH = "/assets/community/mcs-logo.png";

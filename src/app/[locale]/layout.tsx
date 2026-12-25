@@ -3,6 +3,7 @@ import { getDictionary, isLocale, locales, type Locale } from "@/lib/site";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LangSetter from "@/components/LangSetter";
+import GlobalCursorGlow from "@/components/GlobalCursorGlow";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -25,11 +26,12 @@ export default async function LocaleLayout({
     <LangSetter locale={locale as Locale}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[var(--accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--bg-primary)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-[var(--navy-solid)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--on-navy)]"
       >
         {dict.nav.skip}
       </a>
-      <Navbar locale={locale as Locale} nav={dict.nav} />
+      <GlobalCursorGlow />
+      <Navbar locale={locale as Locale} nav={dict.nav} specialties={dict.hero.specialties} />
       <main id="main" className="relative z-[1]">
         {children}
       </main>

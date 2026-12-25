@@ -1,194 +1,307 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Download, FolderKanban, Terminal } from "lucide-react";
-import { Stat } from "@/components/ui";
+import { useEffect, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
+import { ArrowDownRight, Download, Compass, ArrowRight } from "lucide-react";
+import { ZelligeStarMark } from "@/components/Zellige";
+import { HeroZelligeBackground } from "@/components/ZelligeBackground";
+import { PROFILE_IMAGE_PATH } from "@/lib/data";
 import { resumeHref, type Dictionary, type Locale } from "@/lib/site";
-
-const ShieldScene = dynamic(() => import("@/components/three/ShieldScene"), {
-  ssr: false,
-  loading: () => <div className="hud-pulse mx-auto h-40 w-40 rounded-full border border-[var(--border-card)]" />,
-});
 
 type HeroDict = Dictionary["hero"];
 
-const tagPositions = [
-  "top-[6%] left-[8%]",
-  "top-[14%] right-[4%]",
-  "top-[48%] -left-[2%]",
-  "bottom-[16%] right-[8%]",
-  "bottom-[4%] left-[24%]",
-];
-
-function useTypewriter(words: string[]) {
-  const [text, setText] = useState("");
-  useEffect(() => {
-    let word = 0;
-    let char = 0;
-    let deleting = false;
-    let timer: ReturnType<typeof setTimeout>;
-
-    const tick = () => {
-      const current = words[word];
-      if (!deleting) {
-        char++;
-        setText(current.slice(0, char));
-        if (char === current.length) {
-          deleting = true;
-          timer = setTimeout(tick, 1600);
-          return;
-        }
-        timer = setTimeout(tick, 75);
-      } else {
-        char--;
-        setText(current.slice(0, char));
-        if (char === 0) {
-          deleting = false;
-          word = (word + 1) % words.length;
-          timer = setTimeout(tick, 300);
-          return;
-        }
-        timer = setTimeout(tick, 38);
-      }
-    };
-    timer = setTimeout(tick, 500);
-    return () => clearTimeout(timer);
-  }, [words]);
-  return text;
-}
+const PORTRAIT_ORBS = [
+  { label: "AI", className: "-top-4 start-4 sm:-top-5 sm:-start-6", delay: 0, drift: -5 },
+  { label: "Cybersecurity", className: "top-6 -end-3 sm:top-8 sm:-end-10", delay: 0.06, drift: 6 },
+  { label: "Automation", className: "top-1/2 -start-4 -translate-y-1/2 sm:-start-14", delay: 0.12, drift: -6 },
+  { label: "Networks", className: "top-[58%] -end-3 sm:-end-12", delay: 0.18, drift: 5 },
+  { label: "Linux", className: "-bottom-3 start-8 sm:-bottom-5 sm:-start-4", delay: 0.24, drift: -4 },
+  { label: "Cloud", className: "-bottom-3 end-8 sm:-bottom-5 sm:-end-4", delay: 0.3, drift: 4 },
+] as const;
 
 export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict }) {
-  const typed = useTypewriter(dict.words);
-  const sectionRef = useRef<HTMLElement>(null);
-  const [mounted, setMounted] = useState(false);
-  const fallbackProgress = useMotionValue(0);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [showOrbs, setShowOrbs] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, { stiffness: 160, damping: 20 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 160, damping: 20 });
+
+  const handlePortraitMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rawRotateY.set(px * 9);
+    rawRotateX.set(-py * 9);
+  };
+
+  const handlePortraitLeave = () => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+  };
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: mounted ? sectionRef : undefined,
-    offset: ["start start", "end start"],
-  });
-  const activeProgress = mounted ? scrollYProgress : fallbackProgress;
-  // Hero shield smoothly shrinks/dims into the background as About approaches
-  const shieldScale = useTransform(activeProgress, [0, 1], [1, 0.55]);
-  const shieldOpacity = useTransform(activeProgress, [0, 0.85], [1, 0.12]);
-  const contentY = useTransform(activeProgress, [0, 1], [0, 60]);
-
-  const container = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } },
-  };
-  const item = {
-    hidden: { opacity: 0, y: 26 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
-  };
+    const id = window.setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % dict.phrases.length);
+    }, 3500);
+    return () => window.clearInterval(id);
+  }, [dict.phrases.length]);
 
   return (
     <section
-      ref={sectionRef}
+      id="home"
       aria-label={dict.name}
-      className="relative mx-auto flex min-h-screen max-w-7xl items-center px-4 pt-24 pb-16 sm:px-6 lg:pt-16"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36"
     >
-      <div className="grid w-full items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-        {/* ------- Left / main content ------- */}
-        <motion.div variants={container} initial="hidden" animate="show" style={{ y: contentY }}>
-          <motion.div variants={item}>
-            <span
-              role="status"
-              aria-label={dict.badgeAria}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--accent-primary)]/40 bg-[var(--bg-card)] px-4 py-1.5 text-sm font-medium backdrop-blur-md"
-            >
-              <Terminal className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden />
-              <span className="text-gradient font-semibold">{typed}</span>
-              <span className="caret-blink text-[var(--accent-primary)]" aria-hidden>|</span>
-            </span>
-          </motion.div>
+      {/* Layered animated Moroccan Zellige composition */}
+      <HeroZelligeBackground />
 
-          <motion.h1
-            variants={item}
-            className="font-heading mt-6 text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-[3.6rem]"
-          >
-            {dict.headingPre}{" "}
-            <span className="text-gradient">{dict.headingGradient}</span>{" "}
-            {dict.headingPost}
-          </motion.h1>
-
-          <motion.p variants={item} className="mt-6 text-lg sm:text-xl">
-            <strong className="font-heading font-bold text-[var(--accent-primary)]">{dict.name}</strong>
-          </motion.p>
-          <motion.p variants={item} className="text-secondary mt-1 text-sm font-medium tracking-wide sm:text-base">
-            {dict.role}
-          </motion.p>
-
-          <motion.p variants={item} className="text-secondary mt-6 max-w-xl leading-relaxed">
-            {dict.desc1}
-          </motion.p>
-          <motion.p variants={item} className="text-secondary mt-3 max-w-xl leading-relaxed">
-            {dict.desc2}
-          </motion.p>
-
-          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="#projects" className="btn-primary sm:min-w-[190px]">
-              <FolderKanban className="h-4 w-4" aria-hidden />
-              {dict.ctaProjects}
-            </a>
-            <a
-              href={resumeHref(locale)}
-              download
-              hrefLang={locale}
-              lang={locale}
-              className="btn-outline sm:min-w-[190px]"
-            >
-              <Download className="h-4 w-4" aria-hidden />
-              {dict.ctaResume}
-            </a>
-            <a
-              href="#contact"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)]"
-            >
-              {dict.ctaContact}
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
-            </a>
-          </motion.div>
-
+      <div className="relative z-[1] mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          {/* Primary typographic anchor */}
           <motion.div
-            variants={item}
-            className="mt-12 grid max-w-xl grid-cols-2 gap-6 sm:grid-cols-4"
-            aria-label="Statistics"
+            initial={{ opacity: 1, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="min-w-0"
           >
-            {dict.stats.map((s) => (
-              <Stat key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
-            ))}
-            <Stat value={0} label={dict.statInfinite} infinite />
-          </motion.div>
-        </motion.div>
+            <div className="mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[var(--text-secondary)]">
+              <ZelligeStarMark className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
+              <span className="font-medium text-[var(--accent-gold)]">{dict.location}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-medium text-[var(--text-primary)]">{dict.name}</span>
+            </div>
 
-        {/* ------- Right / 3D shield ------- */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.82 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.25 }}
-          style={{ scale: shieldScale, opacity: shieldOpacity }}
-          className="group relative mx-auto aspect-square w-full max-w-[540px]"
-        >
-          <div className="absolute inset-0 -z-0 rounded-full bg-[radial-gradient(circle_at_center,var(--glow-soft),transparent_62%)] blur-2xl" aria-hidden />
-          <ShieldScene />
-          {/* floating glass tags on hover */}
-          {dict.tags.map((tag, i) => (
-            <span
-              key={tag}
-              className={`glass animate-float absolute rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-primary)] opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${tagPositions[i % tagPositions.length]}`}
-              style={{ animationDelay: `${i * 0.7}s` }}
+            <h1 className="font-display text-[clamp(2.25rem,4.6vw,3.85rem)] leading-[1.08] font-bold tracking-tight text-[var(--text-primary)]">
+              {dict.headline}
+            </h1>
+
+            <p className="font-display mt-4 text-lg font-semibold text-[var(--accent-gold)] sm:text-xl">
+              {dict.subtitle}
+            </p>
+
+            {/* Accessible animated rotating phrases */}
+            <div
+              className="mt-4 h-7 overflow-hidden"
+              aria-live="polite"
+              aria-atomic="true"
             >
-              {tag}
-            </span>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={phraseIndex}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-display text-base font-medium text-[var(--text-primary)] sm:text-lg"
+                >
+                  {dict.phrases[phraseIndex]}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-6 max-w-xl space-y-3 text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              {Array.isArray(dict.description) ? (
+                dict.description.map((p, idx) => <p key={idx}>{p}</p>)
+              ) : (
+                <p>{dict.description}</p>
+              )}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="btn-primary">
+                {dict.ctaProjects}
+                <ArrowDownRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+              <a href="#journey" className="btn-secondary">
+                <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {dict.ctaJourney}
+              </a>
+              <a
+                href={resumeHref(locale)}
+                download="Badre_Ben_Rabbar_CV.pdf"
+                hrefLang={locale}
+                lang={locale}
+                className="btn-secondary"
+              >
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {dict.ctaCv}
+              </a>
+              <a href="#contact" className="btn-secondary">
+                {dict.ctaContact}
+                <ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent-gold)] rtl:rotate-180" aria-hidden="true" />
+              </a>
+            </div>
+
+            {dict.availability && (
+              <div className="mt-6 flex items-center gap-2.5 text-xs text-[var(--text-secondary)] sm:text-sm">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <motion.span
+                    animate={{ scale: [1, 1.6, 1], opacity: [0.8, 0.2, 0.8] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-gold)] opacity-75"
+                  />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-gold)]" />
+                </span>
+                <span className="font-medium tracking-tight">
+                  {dict.availability}
+                </span>
+              </div>
+            )}
+          </motion.div>
+
+          {/* Official uploaded portrait framed with dynamic gentle float, subtle 3D tilt & soft ambient glow behind */}
+          <motion.div
+            initial={{ opacity: 1, scale: 0.99 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setShowOrbs(true);
+            }}
+            onPointerMove={handlePortraitMove}
+            onPointerLeave={() => {
+              handlePortraitLeave();
+              setShowOrbs(false);
+            }}
+            onClick={() => setShowOrbs((v) => !v)}
+            style={{ perspective: 1000 }}
+            className="relative mx-auto w-full max-w-[400px] cursor-pointer lg:max-w-[420px]"
+          >
+            {/* Soft animated golden halo anchored directly behind the portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-12 z-0 flex items-center justify-center sm:-inset-16"
+            >
+              <div
+                className="zellige-anim-glow h-full w-full rounded-full blur-3xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(209, 174, 104, 0.38) 0%, rgba(198, 161, 91, 0.16) 45%, transparent 72%)",
+                }}
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              className="zellige-anim-breath pointer-events-none absolute -inset-6 -bottom-10 z-0 rounded-full blur-2xl"
+              style={{
+                background:
+                  "radial-gradient(circle at 65% 60%, var(--zellige-glow-b) 0%, transparent 68%)",
+              }}
+            />
+
+            <motion.div
+              animate={reducedMotion ? undefined : { y: [0, -7, 0] }}
+              transition={
+                reducedMotion
+                  ? undefined
+                  : { duration: 6.5, repeat: Infinity, ease: "easeInOut" }
+              }
+              style={
+                reducedMotion
+                  ? undefined
+                  : { rotateX, rotateY, transformStyle: "preserve-3d" }
+              }
+              className="relative z-[1] p-3 sm:p-4"
+            >
+              {/* Architectural hairline frame with subtle gold corner markers */}
+              <span
+                className="pointer-events-none absolute top-0 start-0 h-10 w-10 border-t-2 border-s-2 border-[var(--accent-gold)]"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute end-0 bottom-0 h-10 w-10 border-e-2 border-b-2 border-[var(--accent-gold)]"
+                aria-hidden="true"
+              />
+              <div className="arch-card overflow-hidden rounded-2xl">
+                <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[var(--bg-secondary)]">
+                  <img
+                    src={PROFILE_IMAGE_PATH}
+                    alt={dict.photoAlt}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.03]"
+                  />
+                </div>
+              </div>
+
+              {/* Golden glowing specialty star orbs emerging smoothly on hover/tap */}
+              <AnimatePresence>
+                {showOrbs &&
+                  PORTRAIT_ORBS.map((orb) => (
+                    <motion.span
+                      key={orb.label}
+                      aria-hidden="true"
+                      initial={
+                        reducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, scale: 0.45, y: 6 }
+                      }
+                      animate={
+                        reducedMotion
+                          ? { opacity: 1 }
+                          : {
+                              opacity: 1,
+                              scale: 1,
+                              y: [0, orb.drift, 0],
+                            }
+                      }
+                      exit={
+                        reducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, scale: 0.55, y: 4 }
+                      }
+                      transition={{
+                        opacity: { duration: 0.22, delay: orb.delay },
+                        scale: { duration: 0.28, delay: orb.delay, ease: [0.16, 1, 0.3, 1] },
+                        y: reducedMotion
+                          ? undefined
+                          : {
+                              duration: 3.4,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                              delay: orb.delay,
+                            },
+                      }}
+                      className={`pointer-events-none absolute z-20 inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-gold)]/70 bg-[var(--bg-card)]/95 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-[var(--text-primary)] shadow-[0_6px_20px_-6px_rgba(209,174,104,0.55)] backdrop-blur-sm ${orb.className}`}
+                    >
+                      <svg
+                        viewBox="0 0 16 16"
+                        className="h-3 w-3 shrink-0 text-[var(--accent-gold)] drop-shadow-[0_0_5px_rgba(209,174,104,0.85)]"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <rect x="3.5" y="3.5" width="9" height="9" />
+                        <rect x="3.5" y="3.5" width="9" height="9" transform="rotate(45 8 8)" />
+                      </svg>
+                      <span>{orb.label}</span>
+                    </motion.span>
+                  ))}
+              </AnimatePresence>
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Full-width quiet highlights strip below the hero split */}
+        <div className="mt-14 grid grid-cols-1 gap-6 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-3">
+          {dict.highlights.map((item) => (
+            <div key={item.label} className="min-w-0">
+              <p className="font-display text-2xl font-bold text-[var(--text-primary)] tabular-nums sm:text-[1.75rem]">
+                {item.value}
+              </p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-[13px]">
+                {item.label}
+              </p>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,36 +1,54 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Cairo, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-space",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const inter = Inter({
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cairo",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  title: {
+    default: "Badre Ben Rabbar — Digital Infrastructure Student | Systems & Networks",
+    template: "%s | Badre Ben Rabbar",
+  },
+  description:
+    "Badre Ben Rabbar – Digital Infrastructure student from Laâyoune, Morocco, exploring systems administration, networking, cybersecurity, artificial intelligence, and technology entrepreneurship.",
   icons: [
-    { rel: "icon", url: "/favicon.ico" },
-    { rel: "apple-touch-icon", url: "/icon.png" },
+    { rel: "icon", url: "/icon.svg", type: "image/svg+xml" },
+    { rel: "apple-touch-icon", url: "/icon.svg" },
   ],
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050816",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#101b30" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
-/** Runs before paint: restores persisted theme, else follows the OS. */
-const themeInit = `(function(){try{var t=localStorage.getItem('badr-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('theme-fade');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+/** Runs before paint: restores saved theme, otherwise defaults to light mode cleanly. */
+const themeInit = `(function(){try{var t=localStorage.getItem('badre-theme');if(t!=='light'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('theme-fade');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
 
 export default function RootLayout({
   children,
@@ -38,12 +56,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      dir="ltr"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable}`}
+      className={`${plusJakarta.variable} ${cairo.variable} ${ibmPlexMono.variable}`}
     >
       <body>
-        {/* Parser-blocking: sets data-theme before first paint — no theme flash */}
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         {children}
       </body>

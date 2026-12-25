@@ -1,39 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, Moon, ShieldCheck, Sun, X } from "lucide-react";
-import { locales, type Dictionary, type Locale } from "@/lib/site";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
+import { localeLabels, locales, type Dictionary, type Locale } from "@/lib/site";
 
 type Nav = Dictionary["nav"];
 
 const anchors = [
+  { id: "home", key: "home" },
   { id: "about", key: "about" },
-  { id: "journey", key: "journey" },
-  { id: "expertise", key: "expertise" },
-  { id: "stack", key: "stack" },
+  { id: "domains", key: "domains" },
   { id: "projects", key: "projects" },
-  { id: "services", key: "services" },
-  { id: "certifications", key: "certifications" },
+  { id: "experiences", key: "experiences" },
+  { id: "mcs", key: "mcs" },
+  { id: "credentials", key: "credentials" },
   { id: "contact", key: "contact" },
 ] as const;
 
-function ThemeToggle({ ariaLabel }: { ariaLabel: string }) {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+function subscribeTheme(callback: () => void) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    const current = document.documentElement.getAttribute("data-theme");
-    if (current === "light" || current === "dark") setTheme(current);
-  }, []);
+function getThemeSnapshot(): "light" | "dark" {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function getThemeServerSnapshot(): "light" | "dark" {
+  return "light";
+}
+
+function ThemeToggle({ ariaLabel }: { ariaLabel: string }) {
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("badr-theme", next);
+      localStorage.setItem("badre-theme", next);
     } catch {
       /* storage unavailable */
     }
@@ -44,36 +57,29 @@ function ThemeToggle({ ariaLabel }: { ariaLabel: string }) {
       type="button"
       onClick={toggle}
       aria-label={ariaLabel}
-      className="glass glow-track relative grid h-9 w-9 place-items-center rounded-full"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          initial={{ rotate: -90, opacity: 0 }}
-          animate={{ rotate: 0, opacity: 1 }}
-          exit={{ rotate: 90, opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="block"
-        >
-          {theme === "dark" ? (
-            <Sun className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden />
-          ) : (
-            <Moon className="h-4 w-4 text-[var(--accent-secondary)]" aria-hidden />
-          )}
-        </motion.span>
-      </AnimatePresence>
+      {theme === "dark" ? (
+        <Sun className="h-4 w-4" aria-hidden="true" />
+      ) : (
+        <Moon className="h-4 w-4" aria-hidden="true" />
+      )}
     </button>
   );
 }
 
-function LocalePill({ locale, ariaLabel }: { locale: Locale; ariaLabel: string }) {
+function LocaleSwitch({ locale, ariaLabel }: { locale: Locale; ariaLabel: string }) {
   const pathname = usePathname() ?? `/${locale}`;
   const hrefFor = (target: Locale) => {
-    const rest = pathname.replace(/^\/(en|fr)(?=\/|$)/, "");
+    const rest = pathname.replace(/^\/(en|fr|ar)(?=\/|$)/, "");
     return `/${target}${rest === "/" ? "" : rest}`;
   };
+
   return (
-    <div aria-label={ariaLabel} className="glass flex items-center rounded-full p-0.5 text-xs font-semibold">
+    <div
+      aria-label={ariaLabel}
+      className="flex shrink-0 items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-0.5 text-xs font-semibold"
+    >
       {locales.map((l) => (
         <Link
           key={l}
@@ -81,23 +87,67 @@ function LocalePill({ locale, ariaLabel }: { locale: Locale; ariaLabel: string }
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}
-          className={`rounded-full px-2.5 py-1.5 uppercase tracking-wide transition-colors ${
-            l === locale ? "text-gradient" : "text-secondary hover:text-[var(--text-primary)]"
+          className={`rounded-md px-2 py-1 whitespace-nowrap transition-colors ${
+            l === locale
+              ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
+              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           }`}
         >
-          {l}
+          {localeLabels[l]}
         </Link>
       ))}
     </div>
   );
 }
 
-export default function Navbar({ locale, nav }: { locale: Locale; nav: Nav }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+function NavbarSpecialtyRotator({ specialties = [] }: { specialties?: string[] }) {
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    if (!specialties || specialties.length <= 1) return;
+    const interval = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % specialties.length);
+    }, 3500);
+    return () => window.clearInterval(interval);
+  }, [specialties]);
+
+  if (!specialties || specialties.length === 0) return null;
+  const current = specialties[index] || specialties[0] || "";
+
+  return (
+    <div className="h-4 overflow-hidden max-w-[125px] min-[400px]:max-w-[170px] sm:max-w-[240px]" aria-live="polite">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={index}
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -5 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="block font-mono-tech text-[10px] sm:text-[11px] font-semibold text-[var(--accent-gold)] tracking-wide truncate"
+        >
+          {current}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export default function Navbar({ locale, nav, specialties }: { locale: Locale; nav: Nav; specialties?: string[] }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>("home");
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+      const offset = window.scrollY + 140;
+      let current = "home";
+      for (const a of anchors) {
+        const el = document.getElementById(a.id);
+        if (el && el.offsetTop <= offset) current = a.id;
+      }
+      setActiveId(current);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -107,69 +157,94 @@ export default function Navbar({ locale, nav }: { locale: Locale; nav: Nav }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass border-x-0 border-t-0" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        scrolled
+          ? "border-b border-[var(--border-subtle)] bg-[var(--surface-header)] backdrop-blur-md"
+          : "bg-[var(--bg-primary)]/85 backdrop-blur-sm"
       }`}
     >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href={`/${locale}`} className="group flex items-center gap-2.5">
-          <span className="relative grid h-9 w-9 place-items-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-card)]">
-            <ShieldCheck className="h-5 w-5 text-[var(--accent-primary)] transition-transform duration-300 group-hover:scale-110" aria-hidden />
-          </span>
-          <span className="font-heading text-sm font-bold tracking-wide sm:text-base">
-            Badr <span className="text-gradient">Ben Rabbar</span>
-          </span>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
+        <Link
+          href={`/${locale}#home`}
+          className="group flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap"
+          onClick={() => setOpen(false)}
+        >
+          <BrandLogo className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10" />
+          <div className="flex flex-col min-w-0">
+            <span className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)] sm:text-base leading-tight">
+              Badre<span className="hidden min-[420px]:inline"> Ben Rabbar</span>
+            </span>
+            {specialties && specialties.length > 0 && (
+              <NavbarSpecialtyRotator specialties={specialties} />
+            )}
+          </div>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {anchors.map((a) => (
-            <li key={a.id}>
+        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
+          {anchors.map((a) => {
+            const active = activeId === a.id;
+            return (
               <a
+                key={a.id}
                 href={linkHref(a.id)}
-                className="rounded-full px-3 py-2 text-[13px] font-medium text-secondary transition-colors hover:text-[var(--accent-primary)]"
+                className={`relative px-3 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  active
+                    ? "text-[var(--text-primary)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
               >
                 {nav[a.key]}
+                {active && (
+                  <span
+                    className="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-[var(--accent-gold)]"
+                    aria-hidden="true"
+                  />
+                )}
               </a>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
+        </nav>
 
-        <div className="flex items-center gap-2">
-          <LocalePill locale={locale} ariaLabel={nav.ariaLang} />
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <LocaleSwitch locale={locale} ariaLabel={nav.ariaLang} />
           <ThemeToggle ariaLabel={nav.ariaTheme} />
           <button
             type="button"
-            aria-label="Menu"
+            aria-label={open ? nav.menuClose : nav.menuOpen}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="glass glow-track grid h-9 w-9 place-items-center rounded-full lg:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)] xl:hidden"
           >
-            {open ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
+            {open ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
           </button>
         </div>
-      </nav>
+      </div>
 
       <AnimatePresence>
         {open && (
           <motion.nav
             aria-label="Mobile"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            className="glass mx-4 mb-4 rounded-2xl p-4 lg:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 pt-2 pb-5 shadow-lg xl:hidden"
           >
-            <ul className="grid gap-1">
-              {anchors.map((a, i) => (
-                <motion.li key={a.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}>
+            <ul className="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">
+              {anchors.map((a) => (
+                <li key={a.id}>
                   <a
                     href={linkHref(a.id)}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-secondary transition-colors hover:bg-[var(--chip-bg)] hover:text-[var(--accent-primary)]"
+                    className={`flex min-h-[44px] items-center rounded-lg px-4 text-sm font-medium transition-colors ${
+                      activeId === a.id
+                        ? "bg-[var(--bg-secondary)] font-semibold text-[var(--accent-gold)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
                   >
                     {nav[a.key]}
                   </a>
-                </motion.li>
+                </li>
               ))}
             </ul>
           </motion.nav>

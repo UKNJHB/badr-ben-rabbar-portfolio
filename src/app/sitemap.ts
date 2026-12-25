@@ -6,7 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
-  // Locale homepages with hreflang alternates
   for (const locale of locales) {
     entries.push({
       url: `${siteUrl}/${locale}`,
@@ -17,13 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           en: `${siteUrl}/en`,
           fr: `${siteUrl}/fr`,
+          ar: `${siteUrl}/ar`,
           "x-default": `${siteUrl}/en`,
         },
       },
     });
   }
 
-  // Project case studies in both locales (resume PDFs intentionally excluded)
   for (const slug of projectSlugs) {
     for (const locale of locales) {
       entries.push({
@@ -35,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           languages: {
             en: `${siteUrl}/en/projects/${slug}`,
             fr: `${siteUrl}/fr/projects/${slug}`,
+            ar: `${siteUrl}/ar/projects/${slug}`,
             "x-default": `${siteUrl}/en/projects/${slug}`,
           },
         },

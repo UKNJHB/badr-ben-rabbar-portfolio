@@ -1,147 +1,358 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useScroll, useSpring } from "framer-motion";
-import { Calendar, MapPin, Star } from "lucide-react";
-import { DictIcon, GlowTrack, SectionHeading } from "@/components/ui";
+import { useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import {
+  BookOpen,
+  ChevronDown,
+  Compass,
+  GraduationCap,
+  Server,
+  Users,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import { SectionHeading } from "@/components/ui";
+import { ZelligeStarMark } from "@/components/Zellige";
 import type { Dictionary } from "@/lib/site";
 
 type JourneyDict = Dictionary["journey"];
-type Node = JourneyDict["nodes"][number];
 
-function TimelineNode({ node, index }: { node: Node; index: number }) {
-  const isLeft = node.side === "left";
-  const xFrom = isLeft ? -56 : 56;
-  const isFuture = node.mode === "future";
-  const isHighlight = node.mode === "highlight";
-
-  return (
-    <div className="relative grid items-center gap-4 md:grid-cols-2 md:gap-0">
-      {/* spine dot */}
-      <span
-        className={`absolute top-1/2 left-5 z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 md:left-1/2 ${
-          node.mode === "now"
-            ? "pulse-dot border-[var(--accent-primary)] bg-[var(--accent-primary)]"
-            : isFuture
-              ? "border-dashed border-[var(--accent-secondary)] bg-[var(--bg-primary)]"
-              : "border-[var(--accent-primary)] bg-[var(--bg-primary)]"
-        }`}
-        aria-hidden
-      />
-
-      <motion.article
-        initial={{ opacity: 0, x: xFrom }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.65, ease: "easeOut", delay: 0.05 * index }}
-        whileHover={{ y: -6, rotateX: 1.5, rotateY: isLeft ? 1.5 : -1.5 }}
-        className={`ml-12 md:ml-0 ${
-          isLeft ? "md:col-start-1 md:pr-14" : "md:col-start-2 md:pl-14"
-        }`}
-      >
-        <GlowTrack
-          className={`glass glass-hover rounded-2xl p-6 ${
-            isHighlight
-              ? "border-[var(--accent-primary)] shadow-[0_0_32px_var(--glow-soft)]"
-              : ""
-          } ${isFuture ? "border-dashed" : ""}`}
-        >
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[var(--border-card)] bg-[var(--chip-bg)]">
-              <DictIcon name={node.icon} className="h-5 w-5 text-[var(--accent-primary)]" />
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="chip inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
-                <Calendar className="h-3 w-3" aria-hidden />
-                {node.date}
-              </span>
-              {node.badge && (
-                <span className="pulse-dot rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "var(--gradient-accent)" }}>
-                  {node.badge}
-                </span>
-              )}
-              {isFuture && <Star className="h-4 w-4 text-[var(--accent-secondary)]" aria-hidden />}
-            </div>
-          </div>
-          <h3 className="font-heading mt-3.5 text-base leading-snug font-semibold sm:text-lg">
-            {node.title}
-          </h3>
-          {node.school && (
-            <p className="text-secondary mt-1.5 flex items-center gap-1.5 text-sm">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent-secondary)]" aria-hidden />
-              {node.school}
-            </p>
-          )}
-          <p className="text-secondary mt-3 text-sm leading-relaxed">{node.desc}</p>
-        </GlowTrack>
-      </motion.article>
-    </div>
-  );
-}
+const ICON_MAP: Record<string, LucideIcon> = {
+  graduation: GraduationCap,
+  university: BookOpen,
+  server: Server,
+  wrench: Wrench,
+  users: Users,
+  compass: Compass,
+};
 
 export default function Journey({ dict }: { dict: JourneyDict }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-  const fallbackProgress = useMotionValue(0);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [openId, setOpenId] = useState<string | null>("cmc-diploma");
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
-    target: mounted ? ref : undefined,
-    offset: ["start 75%", "end 60%"],
+    target: timelineRef,
+    offset: ["start 75%", "end 65%"],
   });
-  const activeProgress = mounted ? scrollYProgress : fallbackProgress;
-  const spine = useSpring(activeProgress, { stiffness: 60, damping: 20 });
+  const lineScale = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const toggle = (id: string) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
 
   return (
-    <section id="journey" aria-label={dict.title} className="relative mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 sm:py-28">
-      <SectionHeading title={dict.title} subtitle={dict.subtitle} />
-
-      <div ref={ref} className="relative space-y-14 py-4">
-        {/* dormant spine */}
-        <div className="absolute inset-y-0 left-5 w-px bg-[var(--border-card)] md:left-1/2" aria-hidden />
-        {/* scroll-progressive glowing fill */}
-        <motion.div
-          className="absolute inset-y-0 left-5 w-px origin-top md:left-1/2"
+    <section
+      id="journey"
+      aria-label={dict.title}
+      className="relative scroll-mt-20 overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] py-20 sm:py-24"
+    >
+      {/* Calm anchored minimal Moroccan geometric texture */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="zellige-mask-edges absolute inset-0 opacity-65">
+          <div className="zellige-minimal absolute inset-0" />
+        </div>
+        {/* Forward-looking golden ambient wash behind the FUTURE destination */}
+        <div
+          className="zellige-anim-breath absolute -bottom-28 inset-x-0 mx-auto h-[380px] w-[540px] max-w-full rounded-full blur-3xl"
           style={{
-            scaleY: spine,
-            background: "var(--gradient-accent)",
-            boxShadow: "0 0 16px var(--glow-soft)",
+            background:
+              "radial-gradient(circle, var(--zellige-glow-a) 0%, transparent 70%)",
           }}
-          aria-hidden
         />
-
-        {dict.nodes.map((node, i) => (
-          <TimelineNode key={node.title} node={node} index={i} />
-        ))}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="mx-auto mt-20 max-w-2xl"
-      >
-        <GlowTrack className="glass glass-hover rounded-3xl p-8 text-center">
-          <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl" style={{ background: "var(--gradient-accent)" }}>
-            <DictIcon name="rocket" className="h-6 w-6 text-white" />
-          </div>
-          <h3 className="font-heading text-xl font-bold">
-            <span className="text-gradient">{dict.whatsNextTitle}</span>
-          </h3>
-          <ul className="mt-5 flex flex-wrap justify-center gap-2.5">
-            {dict.whatsNext.map((item) => (
-              <li key={item.text} className="chip inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium">
-                <DictIcon name={item.icon} className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-                {item.text}
-              </li>
-            ))}
-          </ul>
-        </GlowTrack>
-      </motion.div>
+      <div className="relative z-[1] mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeading
+          kicker={dict.kicker}
+          title={dict.title}
+          subtitle={dict.subtitle}
+        />
+
+        {/* Interactive vertical timeline */}
+        <div ref={timelineRef} className="relative mt-12">
+          {/* Base rail (start-aligned on mobile, centered on desktop) */}
+          <div
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 start-6 w-px bg-[var(--border-subtle)] md:start-1/2 md:-translate-x-1/2 rtl:md:translate-x-1/2"
+          />
+
+          {/* Scroll-driven animated gold progress rail */}
+          <motion.div
+            aria-hidden="true"
+            style={
+              reducedMotion
+                ? undefined
+                : { scaleY: lineScale, transformOrigin: "top" }
+            }
+            className="absolute top-2 bottom-2 start-6 w-[2px] rounded-full bg-gradient-to-b from-[var(--navy-solid)] via-[var(--accent-gold)] to-[var(--accent-gold)] md:start-1/2 md:-translate-x-1/2 rtl:md:translate-x-1/2 dark:from-[#5D82BF] dark:via-[var(--accent-gold)] dark:to-[#E8CB86]"
+          />
+
+          <ol className="space-y-8 sm:space-y-10">
+            {dict.milestones.map((m, idx) => {
+              const Icon = ICON_MAP[m.icon] ?? Compass;
+              const isExpanded = openId === m.id;
+              const isEven = idx % 2 === 0;
+              const isFuture = m.isFuture;
+
+              if (isFuture) {
+                return (
+                  <motion.li
+                    key={m.id}
+                    initial={{ opacity: 1, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative pt-4 md:pt-8"
+                  >
+                    {/* Refined glowing gold destination node */}
+                    <div className="absolute top-4 start-6 z-[2] -translate-x-1/2 md:start-1/2 rtl:translate-x-1/2">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -inset-2.5 rounded-full bg-[var(--accent-gold)]/25 blur-md ${
+                          reducedMotion ? "" : "zellige-anim-glow"
+                        }`}
+                      />
+                      <span className="relative grid h-11 w-11 place-items-center rounded-full border-2 border-[var(--accent-gold)] bg-[var(--bg-primary)] text-[var(--accent-gold)] shadow-lg shadow-[#D1AE68]/25">
+                        <ZelligeStarMark className="h-5 w-5" />
+                      </span>
+                    </div>
+
+                    {/* Centered forward-looking FUTURE card */}
+                    <div className="ps-16 md:mx-auto md:max-w-2xl md:ps-0 md:pt-16">
+                      <div
+                        className={`arch-card relative overflow-hidden rounded-2xl border transition-all duration-300 ${
+                          isExpanded
+                            ? "border-[var(--accent-gold)] shadow-[0_0_32px_-12px_rgba(209,174,104,0.45)]"
+                            : "border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)] hover:shadow-[0_0_26px_-14px_rgba(209,174,104,0.38)]"
+                        }`}
+                      >
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                          style={{
+                            background:
+                              "linear-gradient(to right, transparent 0%, var(--accent-gold) 50%, transparent 100%)",
+                          }}
+                        />
+
+                        <button
+                          type="button"
+                          onClick={() => toggle(m.id)}
+                          aria-expanded={isExpanded}
+                          aria-controls={`journey-panel-${m.id}`}
+                          className="w-full p-6 text-start transition-colors hover:bg-[var(--accent-gold-soft)]/30 sm:p-7"
+                        >
+                          <div className="flex items-start justify-between gap-4">
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-[var(--accent-gold)]">
+                                <span className="font-mono-tech tracking-wider">
+                                  {m.period}
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-medium text-[var(--text-secondary)]">
+                                  {dict.futureTag}
+                                </span>
+                              </div>
+                              <h3 className="font-display mt-2 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+                                {m.title}
+                              </h3>
+                              <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
+                                {m.institution}
+                              </p>
+                            </div>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className={`mt-1 h-5 w-5 shrink-0 text-[var(--accent-gold)] transition-transform duration-200 ${
+                                isExpanded ? "rotate-180" : ""
+                              }`}
+                            />
+                          </div>
+
+                          <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+                            {m.summary}
+                          </p>
+
+                          <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)]">
+                            <span>
+                              {isExpanded ? dict.collapseLabel : dict.expandLabel}
+                            </span>
+                          </p>
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isExpanded && (
+                            <motion.div
+                              id={`journey-panel-${m.id}`}
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{
+                                duration: reducedMotion ? 0 : 0.28,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                              className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60"
+                            >
+                              <div className="p-6 sm:px-7">
+                                <p className="font-display mb-3 text-xs font-semibold tracking-wide text-[var(--accent-gold)]">
+                                  {m.detailsTitle}
+                                </p>
+                                <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                                  {m.details.map((item) => (
+                                    <li
+                                      key={item}
+                                      className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]"
+                                    >
+                                      <span
+                                        aria-hidden="true"
+                                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
+                                      />
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                  </motion.li>
+                );
+              }
+
+              return (
+                <motion.li
+                  key={m.id}
+                  initial={{ opacity: 1, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.45,
+                    delay: Math.min(idx * 0.04, 0.16),
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="relative grid md:grid-cols-2 md:gap-12"
+                >
+                  {/* Central timeline milestone icon node */}
+                  <div className="absolute top-5 start-6 z-[2] -translate-x-1/2 md:start-1/2 rtl:translate-x-1/2">
+                    <span
+                      className={`grid h-10 w-10 place-items-center rounded-full border transition-all duration-300 ${
+                        isExpanded
+                          ? "border-[var(--accent-gold)] bg-[var(--navy-solid)] text-[var(--accent-gold)] shadow-[0_0_20px_-4px_rgba(209,174,104,0.55)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
+                          : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--accent-gold)]"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </div>
+
+                  {/* Alternating card column on desktop */}
+                  <div
+                    className={`ps-16 md:ps-0 ${
+                      isEven ? "md:col-start-1 md:pe-6" : "md:col-start-2 md:ps-6"
+                    }`}
+                  >
+                    <article
+                      className={`arch-card overflow-hidden rounded-2xl transition-all duration-300 ${
+                        isExpanded
+                          ? "border-[var(--accent-gold)] shadow-[0_0_26px_-14px_rgba(209,174,104,0.42)]"
+                          : "arch-card-hover"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggle(m.id)}
+                        aria-expanded={isExpanded}
+                        aria-controls={`journey-panel-${m.id}`}
+                        className="w-full p-5 text-start transition-colors hover:bg-[var(--bg-secondary)]/40 sm:p-6"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="font-mono-tech text-xs font-semibold text-[var(--accent-gold)]">
+                              {m.period}
+                            </p>
+                            <h3 className="font-display mt-1.5 text-base font-bold leading-snug text-[var(--text-primary)] sm:text-lg">
+                              {m.title}
+                            </h3>
+                            <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
+                              {m.institution}
+                            </p>
+                          </div>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className={`mt-1 h-4 w-4 shrink-0 text-[var(--accent-gold)] transition-transform duration-200 ${
+                              isExpanded ? "rotate-180" : ""
+                            }`}
+                          />
+                        </div>
+
+                        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                          {m.summary}
+                        </p>
+
+                        <p className="mt-3 text-xs font-semibold text-[var(--text-muted)]">
+                          {isExpanded ? dict.collapseLabel : dict.expandLabel}
+                        </p>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.div
+                            id={`journey-panel-${m.id}`}
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{
+                              duration: reducedMotion ? 0 : 0.25,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55"
+                          >
+                            <div className="p-5 sm:px-6">
+                              <p className="font-display mb-2.5 text-xs font-semibold text-[var(--accent-gold)]">
+                                {m.detailsTitle}
+                              </p>
+                              <ul className="space-y-2">
+                                {m.details.map((item) => (
+                                  <li
+                                    key={item}
+                                    className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]"
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
+                                    />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </article>
+                  </div>
+                </motion.li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

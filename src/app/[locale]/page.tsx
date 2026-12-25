@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, locales, ogLocale, siteUrl, type Locale } from "@/lib/site";
-import { socials } from "@/lib/data";
+import { PROFILE_IMAGE_PATH, socials } from "@/lib/data";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Journey from "@/components/sections/Journey";
-import Expertise from "@/components/sections/Expertise";
-import TechStack from "@/components/sections/TechStack";
+import Domains from "@/components/sections/Domains";
 import Projects from "@/components/sections/Projects";
-import Services from "@/components/sections/Services";
-import Certifications from "@/components/sections/Certifications";
+import Experiences from "@/components/sections/Experiences";
+import McsCommunity from "@/components/sections/McsCommunity";
+import Credentials from "@/components/sections/Credentials";
 import Contact from "@/components/sections/Contact";
 
 export function generateStaticParams() {
@@ -26,10 +26,9 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  const other: Locale = locale === "en" ? "fr" : "en";
 
   return {
-    title: dict.meta.homeTitle,
+    title: { absolute: dict.meta.homeTitle },
     description: dict.meta.homeDesc,
     verification: process.env.GOOGLE_SITE_VERIFICATION
       ? { google: process.env.GOOGLE_SITE_VERIFICATION }
@@ -39,6 +38,7 @@ export async function generateMetadata({
       languages: {
         en: `${siteUrl}/en`,
         fr: `${siteUrl}/fr`,
+        ar: `${siteUrl}/ar`,
         "x-default": `${siteUrl}/en`,
       },
     },
@@ -47,14 +47,11 @@ export async function generateMetadata({
       url: `${siteUrl}/${locale}`,
       title: dict.meta.homeTitle,
       description: dict.meta.homeDesc,
-      siteName: "Badr Ben Rabbar",
+      siteName: "Badre Ben Rabbar",
       locale: ogLocale[locale],
-      alternateLocale: [ogLocale[other]],
       images: [
         {
-          url: `${siteUrl}/og-image.jpg`,
-          width: 1200,
-          height: 630,
+          url: `${siteUrl}${PROFILE_IMAGE_PATH}`,
           alt: dict.meta.ogImageAlt,
         },
       ],
@@ -63,36 +60,33 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: dict.meta.homeTitle,
       description: dict.meta.homeDesc,
-      images: [`${siteUrl}/og-image.jpg`],
+      images: [`${siteUrl}${PROFILE_IMAGE_PATH}`],
     },
   };
 }
 
 function jsonLd(locale: Locale) {
-  const person = {
+  return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Badr Ben Rabbar",
-    jobTitle: "Digital Infrastructure Specialist",
+    name: "Badre Ben Rabbar",
+    jobTitle: "Digital Infrastructure Student",
     url: `${siteUrl}/${locale}`,
-    image: `${siteUrl}/images/profile.jpg`,
+    image: `${siteUrl}${PROFILE_IMAGE_PATH}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Laâyoune",
+      addressCountry: "MA",
+    },
     sameAs: [socials.linkedin, socials.github, socials.instagram],
     knowsAbout: [
+      "Digital Infrastructure",
+      "Systems Administration",
+      "Network Engineering",
       "Cybersecurity",
       "Artificial Intelligence",
-      "Digital Infrastructure",
-      "Networking",
     ],
   };
-  const website = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Badr Ben Rabbar — Cybersecurity & Digital Infrastructure",
-    url: siteUrl,
-    inLanguage: ["en", "fr"],
-    author: { "@id": `${siteUrl}/#person` },
-  };
-  return [person, website];
 }
 
 export default async function Home({
@@ -113,12 +107,12 @@ export default async function Home({
       <Hero locale={locale} dict={dict.hero} />
       <About dict={dict.about} />
       <Journey dict={dict.journey} />
-      <Expertise dict={dict.expertise} />
-      <TechStack dict={dict.stack} />
+      <Domains dict={dict.domains} />
       <Projects dict={dict.projects} locale={locale} />
-      <Services dict={dict.services} locale={locale} />
-      <Certifications dict={dict.certifications} />
-      <Contact dict={dict.contact} />
+      <Experiences dict={dict.experiences} />
+      <McsCommunity dict={dict.mcs} />
+      <Credentials dict={dict.credentials} />
+      <Contact locale={locale} dict={dict.contact} availability={dict.hero.availability} />
     </>
   );
 }

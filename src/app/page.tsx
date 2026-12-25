@@ -1,9 +1,12 @@
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import LocaleLayout from "@/app/[locale]/layout";
+import Home from "@/app/[locale]/page";
 
-/** Root URL → locale-prefixed URL, honouring the browser's language. */
+/** Render the primary English portfolio directly at / with HTTP 200 so iframe previews never stall on redirects. */
 export default async function RootPage() {
-  const h = await headers();
-  const al = (h.get("accept-language") ?? "").toLowerCase();
-  redirect(/(^|[,;\s])fr\b/.test(al) ? "/fr" : "/en");
+  const params = Promise.resolve({ locale: "en" });
+  return (
+    <LocaleLayout params={params}>
+      <Home params={params} />
+    </LocaleLayout>
+  );
 }

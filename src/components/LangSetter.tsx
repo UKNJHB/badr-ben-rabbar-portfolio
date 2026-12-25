@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import type { Locale } from "@/lib/site";
+import { MotionConfig } from "framer-motion";
+import { isRtl, type Locale } from "@/lib/site";
 
-/** Keeps <html lang> in sync with the active locale route. */
+/** Keeps <html lang> and <html dir> in sync with the active locale route (including Arabic RTL). */
 export default function LangSetter({
   locale,
   children,
@@ -13,6 +14,12 @@ export default function LangSetter({
 }) {
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.documentElement.dir = isRtl(locale) ? "rtl" : "ltr";
   }, [locale]);
-  return <>{children}</>;
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div dir={isRtl(locale) ? "rtl" : "ltr"}>{children}</div>
+    </MotionConfig>
+  );
 }
