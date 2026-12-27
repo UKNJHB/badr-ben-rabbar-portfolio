@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Badre Ben Rabbar",
   },
   description:
-    "Badre Ben Rabbar – Digital Infrastructure student from Laâyoune, Morocco, exploring systems administration, networking, cybersecurity, artificial intelligence, and technology entrepreneurship.",
+    "Badre Ben Rabbar (BadrSec) – Digital Infrastructure student in Laâyoune, Morocco focused on systems & network administration, Linux, Windows Server, Active Directory, network security, and cybersecurity.",
   icons: [
     { rel: "icon", url: "/icon.svg", type: "image/svg+xml" },
     { rel: "apple-touch-icon", url: "/icon.svg" },

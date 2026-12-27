@@ -81,10 +81,15 @@ function jsonLd(locale: Locale) {
     sameAs: [socials.linkedin, socials.github, socials.instagram],
     knowsAbout: [
       "Digital Infrastructure",
-      "Systems Administration",
-      "Network Engineering",
+      "IT Infrastructure",
+      "Systems & Network Administration",
+      "Linux Administration",
+      "Windows Server",
+      "Active Directory",
+      "Network Infrastructure",
+      "Network Security",
+      "Infrastructure Security",
       "Cybersecurity",
-      "Artificial Intelligence",
     ],
   };
 }

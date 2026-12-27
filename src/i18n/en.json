@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Badre Ben Rabbar — Digital Infrastructure Student | Systems & Networks",
-    "homeDesc": "Badre Ben Rabbar – Digital Infrastructure student from Laâyoune, Morocco, exploring systems administration, networking, cybersecurity, artificial intelligence, and technology entrepreneurship.",
+    "homeTitle": "Badre Ben Rabbar — Digital Infrastructure | Systems & Network Administration",
+    "homeDesc": "Badre Ben Rabbar (BadrSec) – Digital Infrastructure student in Laâyoune, Morocco focused on systems & network administration, Linux, Windows Server, Active Directory, network security, and cybersecurity.",
     "titleTemplate": "%s | Badre Ben Rabbar",
     "ogImageAlt": "Badre Ben Rabbar — Digital Infrastructure Student from Laâyoune, Morocco"
   },
@@ -18,7 +18,8 @@
     "ariaLang": "Language switcher",
     "ariaTheme": "Toggle light or dark theme",
     "menuOpen": "Open navigation menu",
-    "menuClose": "Close navigation menu"
+    "menuClose": "Close navigation menu",
+    "backToTop": "Back to top"
   },
   "hero": {
     "location": "Morocco · Open to Opportunities Nationwide",
@@ -107,6 +108,12 @@
     "expandLabel": "View details",
     "collapseLabel": "Hide details",
     "futureTag": "Upcoming Destination · Long-Term Goal",
+    "types": {
+      "education": "Education",
+      "experience": "Projects & Practice",
+      "community": "Community & Activities",
+      "goal": "Long-Term Goal"
+    },
     "milestones": [
       {
         "id": "bac-2024",
@@ -208,29 +215,17 @@
   },
   "domains": {
     "kicker": "Current Focus",
-    "title": "Technical Domains",
-    "subtitle": "An honest view of what I am studying, practicing in labs, applying in projects, and actively exploring.",
-    "allFilter": "All Domains",
+    "title": "Technical Skills",
+    "subtitle": "An honest view of what I am studying, practicing in labs, applying in projects, and actively exploring — with no fabricated skill percentages.",
+    "allFilter": "All Categories",
+    "exploringLabel": "Also currently exploring",
+    "exploringItems": ["AI Agents", "RAG concepts", "Prompt Engineering", "AI-assisted Security", "Responsible AI"],
+    "stageLegend": ["Project Experience", "Practiced", "Studied", "Exploring"],
     "categories": [
-      {
-        "id": "networking",
-        "title": "Network Engineering",
-        "description": "Core routing, switching, segmentation, and packet-level troubleshooting foundations.",
-        "items": [
-          { "name": "Routing and Switching", "stage": "Practiced" },
-          { "name": "VLANs", "stage": "Practiced" },
-          { "name": "IPv4 and IPv6", "stage": "Studied" },
-          { "name": "OSPF", "stage": "Practiced" },
-          { "name": "BGP", "stage": "Exploring" },
-          { "name": "ACLs", "stage": "Practiced" },
-          { "name": "VPN fundamentals", "stage": "Studied" },
-          { "name": "Cisco Packet Tracer", "stage": "Project Experience" }
-        ]
-      },
       {
         "id": "systems",
         "title": "Systems Administration",
-        "description": "Operating systems, directory services, reliable storage, and virtualized lab environments.",
+        "description": "Operating systems, directory services, resilient storage, and virtualized lab environments.",
         "items": [
           { "name": "Linux / Fedora", "stage": "Practiced" },
           { "name": "Windows Server", "stage": "Studied" },
@@ -239,44 +234,49 @@
           { "name": "LVM", "stage": "Project Experience" },
           { "name": "Virtualization", "stage": "Practiced" },
           { "name": "Linux command line", "stage": "Practiced" },
-          { "name": "Shell scripting", "stage": "Practiced" }
+          { "name": "Shell scripting (Bash)", "stage": "Practiced" }
         ]
       },
       {
-        "id": "cybersecurity",
-        "title": "Cybersecurity",
-        "description": "Defensive fundamentals, traffic inspection, access control, and community awareness.",
+        "id": "networking",
+        "title": "Network Administration",
+        "description": "Core routing, switching, VLAN segmentation, and IPv4/IPv6 addressing foundations.",
+        "items": [
+          { "name": "Routing and Switching", "stage": "Practiced" },
+          { "name": "VLANs", "stage": "Practiced" },
+          { "name": "IPv4 and IPv6", "stage": "Studied" },
+          { "name": "OSPF", "stage": "Practiced" },
+          { "name": "BGP", "stage": "Exploring" },
+          { "name": "ACLs", "stage": "Practiced" },
+          { "name": "VPN fundamentals", "stage": "Studied" }
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Infrastructure Security",
+        "description": "Defensive fundamentals, access control, traffic visibility, and controlled security labs.",
         "items": [
           { "name": "Network Security Fundamentals", "stage": "Studied" },
           { "name": "Access Control", "stage": "Practiced" },
           { "name": "VPN Security", "stage": "Studied" },
           { "name": "Network Monitoring", "stage": "Exploring" },
-          { "name": "Wireshark", "stage": "Practiced" },
           { "name": "Security Awareness", "stage": "Project Experience" },
           { "name": "Practical cybersecurity labs", "stage": "Practiced" }
         ]
       },
       {
-        "id": "automation",
-        "title": "Programming & Automation",
-        "description": "Scripting and structured data tools supporting labs, administration, and web utilities.",
+        "id": "tools",
+        "title": "Tools",
+        "description": "Simulation, inspection, scripting, virtualization, and container tools used across labs and coursework.",
         "items": [
+          { "name": "Cisco Packet Tracer", "stage": "Project Experience" },
+          { "name": "Wireshark", "stage": "Practiced" },
+          { "name": "VMware ESXi", "stage": "Project Experience" },
+          { "name": "Docker", "stage": "Project Experience" },
           { "name": "Python", "stage": "Project Experience" },
           { "name": "SQL", "stage": "Studied" },
-          { "name": "Bash", "stage": "Practiced" },
-          { "name": "PowerShell", "stage": "Exploring" }
-        ]
-      },
-      {
-        "id": "ai",
-        "title": "Artificial Intelligence",
-        "description": "Exploring how modern AI systems work responsibly alongside human decision-making.",
-        "items": [
-          { "name": "AI Agents", "stage": "Exploring" },
-          { "name": "RAG concepts", "stage": "Exploring" },
-          { "name": "Prompt Engineering", "stage": "Practiced" },
-          { "name": "AI-assisted Security", "stage": "Exploring" },
-          { "name": "Responsible AI", "stage": "Studied" }
+          { "name": "PowerShell", "stage": "Exploring" },
+          { "name": "Git", "stage": "Project Experience" }
         ]
       }
     ]
@@ -287,6 +287,11 @@
     "subtitle": "Practical academic, entrepreneurial, and lab projects documented honestly—distinguishing completed work from concepts in development.",
     "primaryLabel": "Core Projects",
     "additionalLabel": "Additional Documented Repositories",
+    "statusBadges": {
+      "completed": "Completed",
+      "in_progress": "In Progress",
+      "concept": "Concept"
+    },
     "labels": {
       "viewDetails": "View Project Details",
       "viewGithub": "View on GitHub",
@@ -294,11 +299,16 @@
       "viewPost": "View LinkedIn Post",
       "viewLinkedinPage": "LinkedIn Page",
       "backToProjects": "Back to Projects",
+      "prevProject": "Previous Project",
       "nextProject": "Next Project",
-      "problem": "Problem Addressed",
+      "problem": "Problem",
+      "architecture": "Architecture & Key Components",
       "objectives": "Objectives",
       "keyFeatures": "Key Features",
+      "implementation": "Implementation & Contribution",
+      "screenshots": "Screenshots & Visuals",
       "results": "Results",
+      "limitations": "Limitations & Context",
       "contribution": "My Contribution",
       "technologies": "Technologies & Tools",
       "status": "Current Status",
@@ -400,7 +410,7 @@
           "Self-Healing Recovery",
           "MTTR < 20 seconds"
         ],
-        "contribution": "Co-built with Rabab Nouamane as our PFM105 capstone project ('Gérer une infrastructure virtualisée') at CMC Laâyoune, supervised by Mme Hajar RHILMANE. Beyond our core coursework on VMware ESXi and Keepalived/VRRP, we independently learned and integrated the AIOps stack (Docker, n8n, Ollama + Llama 3).",
+        "contribution": "Co-built with Rabab Nouamane as our PFM105 capstone project ('Gérer une infrastructure virtualisée') at CMC Laâyoune, supervised by Mme Hajar RHILMANE. Beyond our core coursework on VMware ESXi and Keepalived/VRRP, we independently learned and integrated the automation and AI log-analysis stack (Docker, n8n, Ollama + Llama 3).",
         "contextNote": "Successfully defended during the 2025–2026 academic year at CMC Laâyoune. Source code and full documentation are publicly available on GitHub.",
         "technologies": ["VMware ESXi", "Ubuntu Server", "Docker", "Keepalived", "n8n", "Ollama", "Llama 3", "JavaScript", "Linux", "Networking"],
         "imageAlt": "Smart Datacenter PFM105 presentation cover: Orchestration d'un Datacenter Résilient under VMware ESXi with Docker and AI agents",
@@ -692,6 +702,9 @@
     "location": "Laâyoune, Morocco",
     "emailLabel": "Email",
     "revealEmail": "Show email address",
+    "copyEmail": "Copy email address",
+    "copiedEmail": "Copied",
+    "opensInNewTab": "opens in a new tab",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
     "cvLabel": "Download My CV",
@@ -704,6 +717,7 @@
       "subjectPlaceholder": "Collaboration, event, or question",
       "message": "Message",
       "messagePlaceholder": "Write your message here...",
+      "messageHint": "Please include at least 10 characters so I can respond helpfully.",
       "send": "Send Message",
       "sending": "Sending...",
       "success": "Thank you—your message has been sent.",

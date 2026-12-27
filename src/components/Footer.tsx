@@ -76,7 +76,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             {dict.hero?.availability && (
               <div className="flex items-center gap-2 pt-1 text-xs text-[var(--text-secondary)]">
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-gold)] opacity-75 animate-ping" />
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-gold)] opacity-75 animate-ping motion-reduce:animate-none" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-gold)]" />
                 </span>
                 <span className="font-medium tracking-tight">

@@ -88,13 +88,13 @@ export default function About({ dict }: { dict: AboutDict }) {
                 </AnimatePresence>
               </div>
 
-              {/* Subtle line indicator */}
+              {/* Subtle compositor-only line indicator */}
               <div className="mt-5 h-1 w-full bg-[var(--border-subtle)] rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-[var(--accent-gold)] rounded-full"
-                  initial={{ width: "0%" }}
-                  animate={{ width: `${((beliefIndex + 1) / beliefs.length) * 100}%` }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  className="h-full w-full origin-left rtl:origin-right bg-[var(--accent-gold)] rounded-full"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: beliefs.length > 0 ? (beliefIndex + 1) / beliefs.length : 0 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.5, ease: "easeOut" }}
                 />
               </div>
             </div>

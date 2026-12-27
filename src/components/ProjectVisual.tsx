@@ -43,7 +43,11 @@ export default function ProjectVisual({
             loading="lazy"
             referrerPolicy="no-referrer"
             className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-              imageIsEvidence ? "object-contain bg-[#0B132B] p-2" : "object-cover object-center"
+              imageIsEvidence
+                ? "object-contain bg-[#0B132B] p-2"
+                : imageFit === "contain"
+                ? "object-contain p-2"
+                : "object-cover object-center"
             }`}
           />
         </div>

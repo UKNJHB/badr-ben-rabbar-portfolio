@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LangSetter from "@/components/LangSetter";
 import GlobalCursorGlow from "@/components/GlobalCursorGlow";
+import ScrollEnhancements from "@/components/ScrollEnhancements";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -31,6 +32,7 @@ export default async function LocaleLayout({
         {dict.nav.skip}
       </a>
       <GlobalCursorGlow />
+      <ScrollEnhancements backToTopLabel={dict.nav.backToTop} />
       <Navbar locale={locale as Locale} nav={dict.nav} specialties={dict.hero.specialties} />
       <main id="main" className="relative z-[1]">
         {children}

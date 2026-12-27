@@ -110,7 +110,8 @@ export default function Credentials({ dict }: { dict: CredDict }) {
                       type="button"
                       onClick={() => toggleOne(col.id)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 p-5 text-start transition-colors hover:bg-[var(--bg-secondary)]/60"
+                      aria-controls={`cred-panel-${col.id}`}
+                      className="flex min-h-[44px] w-full items-center justify-between gap-4 p-5 text-start transition-colors hover:bg-[var(--bg-secondary)]/60"
                     >
                       <div className="min-w-0">
                         <h4 className="font-display text-base font-bold text-[var(--text-primary)]">
@@ -131,12 +132,14 @@ export default function Credentials({ dict }: { dict: CredDict }) {
                     <AnimatePresence initial={false}>
                       {isOpen && (
                         <motion.div
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/40 px-5 py-4"
+                          id={`cred-panel-${col.id}`}
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/40"
                         >
+                          <div className="px-5 py-4">
                           <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
                             {col.items.map((topic, i) => (
                               <li
@@ -150,6 +153,7 @@ export default function Credentials({ dict }: { dict: CredDict }) {
                               </li>
                             ))}
                           </ul>
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>

@@ -13,9 +13,12 @@ export const projectSlugs = [
 
 export type ProjectSlug = (typeof projectSlugs)[number];
 
+export type ProjectStatusKey = "completed" | "in_progress" | "concept";
+
 export interface ProjectMeta {
   slug: ProjectSlug;
   primary: boolean;
+  statusKey: ProjectStatusKey;
   image?: string;
   imageFit?: "cover" | "contain";
   imageBg?: "default" | "dark" | "light" | "indigo";
@@ -31,6 +34,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: "smart-datacenter",
     primary: true,
+    statusKey: "completed",
     image: "/assets/aistudio/image_11c177a4.png",
     imageFit: "contain",
     gallery: ["/assets/aistudio/image_531218e1.png"],
@@ -41,6 +45,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: "clinic-suivi",
     primary: true,
+    statusKey: "completed",
     image: "/assets/aistudio/image_e5da60cb.png",
     imageFit: "cover",
     gallery: ["/assets/aistudio/image_7a151f6c.png"],
@@ -50,6 +55,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: "noor-smart-vision",
     primary: true,
+    statusKey: "concept",
     image: "/assets/aistudio/image_2ee52425.png",
     imageFit: "contain",
     imageBg: "dark",
@@ -59,6 +65,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: "medical-network-infrastructure",
     primary: true,
+    statusKey: "completed",
     image: "/assets/aistudio/image_0fe1d3ae.png",
     imageFit: "contain",
     imageIsEvidence: false,
@@ -68,6 +75,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: "honeypot-infrastructure",
     primary: false,
+    statusKey: "completed",
     image: "/assets/aistudio/image_8620c131.png",
     imageFit: "contain",
     imageBg: "light",
@@ -76,6 +84,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: "python-learning-lab",
     primary: false,
+    statusKey: "in_progress",
     image: "/assets/aistudio/image_f57448ed.png",
     imageFit: "contain",
     imageBg: "indigo",

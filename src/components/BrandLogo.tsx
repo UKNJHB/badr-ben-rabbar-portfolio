@@ -1,6 +1,6 @@
 /**
- * Distinctive geometric BB personal monogram inside an architectural shield
- * incorporating Moroccan eight-pointed star (Rub el Hizb) geometry.
+ * Moroccan Zellige (Rub el Hizb / eight-pointed Khatam star) geometric emblem
+ * with crisp centered BB monogram, replacing the previous shield silhouette.
  * Automatically adapts between Light Mode (#172C50 / #C6A15B) and Dark Mode (#17263E / #D1AE68).
  */
 export default function BrandLogo({ className = "h-9 w-9" }: { className?: string }) {
@@ -12,32 +12,54 @@ export default function BrandLogo({ className = "h-9 w-9" }: { className?: strin
       className={className}
       aria-hidden="true"
     >
-      {/* Outer architectural shield */}
-      <path
-        d="M24 2.5L42 9.2V23.2C42 33.9 34.4 41.7 24 45.5C13.6 41.7 6 33.9 6 23.2V9.2L24 2.5Z"
-        className="fill-[var(--navy-solid)] stroke-[var(--accent-gold)]"
-        strokeWidth="1.6"
+      {/* Outer gold border of interlocking 8-pointed Moroccan star */}
+      <g className="stroke-[var(--accent-gold)]" strokeWidth="3.2" strokeLinejoin="round">
+        <rect x="9.8" y="9.8" width="28.4" height="28.4" rx="2.4" />
+        <rect
+          x="9.8"
+          y="9.8"
+          width="28.4"
+          height="28.4"
+          rx="2.4"
+          transform="rotate(45 24 24)"
+        />
+      </g>
+
+      {/* Solid architectural star body masking interior overlaps */}
+      <g className="fill-[var(--navy-solid)]">
+        <rect x="9.8" y="9.8" width="28.4" height="28.4" rx="2.4" />
+        <rect
+          x="9.8"
+          y="9.8"
+          width="28.4"
+          height="28.4"
+          rx="2.4"
+          transform="rotate(45 24 24)"
+        />
+      </g>
+
+      {/* Subtle inner octagonal Zellige hairline groove */}
+      <polygon
+        points="24,9.6 34.2,13.8 38.4,24 34.2,34.2 24,38.4 13.8,34.2 9.6,24 13.8,13.8"
+        className="stroke-[var(--accent-gold)]"
+        strokeWidth="0.9"
+        strokeOpacity="0.45"
         strokeLinejoin="round"
       />
 
-      {/* Subtle Moroccan eight-pointed star frame behind monogram */}
-      <g opacity="0.34" className="stroke-[var(--accent-gold)]" strokeWidth="1">
-        <rect x="16" y="15.5" width="16" height="16" />
-        <rect x="16" y="15.5" width="16" height="16" transform="rotate(45 24 23.5)" />
-      </g>
-
-      {/* Geometric BB monogram — crisp architectural lines */}
+      {/* Crisp geometric BB monogram centered within the Zellige star */}
       <path
-        d="M15 16.5H20.4C22.1 16.5 23.2 17.5 23.2 19C23.2 20.1 22.6 20.9 21.7 21.3C22.9 21.7 23.6 22.6 23.6 24C23.6 25.8 22.3 27 20.3 27H15V16.5ZM17.4 18.6V20.5H19.9C20.6 20.5 21 20.1 21 19.55C21 18.95 20.6 18.6 19.9 18.6H17.4ZM17.4 22.4V24.9H20.1C20.9 24.9 21.35 24.45 21.35 23.65C21.35 22.85 20.9 22.4 20.1 22.4H17.4Z"
+        d="M14.4 18.6H19.5C21.2 18.6 22.3 19.6 22.3 21.2C22.3 22.3 21.7 23.1 20.8 23.5C22 23.9 22.7 24.8 22.7 26.3C22.7 28.1 21.4 29.4 19.4 29.4H14.4V18.6ZM16.8 20.6V22.6H19.1C19.8 22.6 20.2 22.2 20.2 21.6C20.2 21 19.8 20.6 19.1 20.6H16.8ZM16.8 24.5V27.3H19.3C20.1 27.3 20.6 26.8 20.6 25.9C20.6 25 20.1 24.5 19.3 24.5H16.8Z"
         fill="#FFFFFF"
       />
       <path
-        d="M25.6 16.5H31C32.7 16.5 33.8 17.5 33.8 19C33.8 20.1 33.2 20.9 32.3 21.3C33.5 21.7 34.2 22.6 34.2 24C34.2 25.8 32.9 27 30.9 27H25.6V16.5ZM28 18.6V20.5H30.5C31.2 20.5 31.6 20.1 31.6 19.55C31.6 18.95 31.2 18.6 30.5 18.6H28ZM28 22.4V24.9H30.7C31.5 24.9 31.95 24.45 31.95 23.65C31.95 22.85 31.5 22.4 30.7 22.4H28Z"
+        d="M25.3 18.6H30.4C32.1 18.6 33.2 19.6 33.2 21.2C33.2 22.3 32.6 23.1 31.7 23.5C32.9 23.9 33.6 24.8 33.6 26.3C33.6 28.1 32.3 29.4 30.3 29.4H25.3V18.6ZM27.7 20.6V22.6H30C30.7 22.6 31.1 22.2 31.1 21.6C31.1 21 30.7 20.6 30 20.6H27.7ZM27.7 24.5V27.3H30.2C31 27.3 31.5 26.8 31.5 25.9C31.5 25 31 24.5 30.2 24.5H27.7Z"
         className="fill-[var(--accent-gold)]"
       />
 
-      {/* Base diamond keystone accent */}
-      <path d="M24 32.2L26.4 34.6L24 37L21.6 34.6L24 32.2Z" className="fill-[var(--accent-gold)]" />
+      {/* Minimal cardinal Zellige star keystone dots */}
+      <circle cx="24" cy="13.2" r="1.15" className="fill-[var(--accent-gold)]" />
+      <circle cx="24" cy="34.8" r="1.15" className="fill-[var(--accent-gold)]" />
     </svg>
   );
 }

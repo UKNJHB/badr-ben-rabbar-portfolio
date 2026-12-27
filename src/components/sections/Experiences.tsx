@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
 import { LinkedinIcon } from "@/components/BrandIcons";
@@ -36,7 +36,11 @@ function ExperienceModal({
   labels: ExperiencesDict["labels"];
   onClose: () => void;
 }) {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -46,6 +50,7 @@ function ExperienceModal({
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      previouslyFocused?.focus();
     };
   }, [onClose]);
 
@@ -88,10 +93,11 @@ function ExperienceModal({
             </p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label={labels.close}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -200,6 +206,10 @@ export default function Experiences({ dict }: { dict: ExperiencesDict }) {
         >
           {FILTER_ORDER.map((cat) => {
             const active = filter === cat;
+            const count =
+              cat === "all"
+                ? experiences.length
+                : experiences.filter((e) => e.category === cat).length;
             return (
               <button
                 key={cat}
@@ -207,13 +217,16 @@ export default function Experiences({ dict }: { dict: ExperiencesDict }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(cat)}
-                className={`min-h-[38px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-[40px] sm:min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
                   active
                     ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
                     : "border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
-                {dict.filters[cat]}
+                <span>{dict.filters[cat]}</span>
+                <span className="font-mono-tech text-[10px] opacity-70 tabular-nums">
+                  {count}
+                </span>
               </button>
             );
           })}

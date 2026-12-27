@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { BrainCircuit, Code2, Network, Server, Shield, type LucideIcon } from "lucide-react";
+import { Network, Server, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
 import { SectionHeading, revealProps } from "@/components/ui";
 import { ZelligeSectionBackdrop } from "@/components/ZelligeBackground";
 import type { Dictionary } from "@/lib/site";
@@ -10,11 +10,10 @@ import type { Dictionary } from "@/lib/site";
 type DomainsDict = Dictionary["domains"];
 
 const DOMAIN_ICONS: Record<string, LucideIcon> = {
-  networking: Network,
   systems: Server,
-  cybersecurity: Shield,
-  automation: Code2,
-  ai: BrainCircuit,
+  networking: Network,
+  security: ShieldCheck,
+  tools: Wrench,
 };
 
 export default function Domains({ dict }: { dict: DomainsDict }) {
@@ -51,7 +50,7 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
               role="tab"
               aria-selected={selected === "all"}
               onClick={() => setSelected("all")}
-              className={`min-h-[38px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+              className={`min-h-[40px] sm:min-h-[38px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
                 selected === "all"
                   ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
                   : "border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -68,7 +67,7 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelected(cat.id)}
-                  className={`min-h-[38px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`min-h-[40px] sm:min-h-[38px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
                     active
                       ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
                       : "border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -81,19 +80,16 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Balanced 2x2 grid for the 4 core technical skill categories */}
+        <div className="grid gap-6 md:grid-cols-2">
           {visible.map((cat, idx) => {
-            const Icon = DOMAIN_ICONS[cat.id] ?? Shield;
+            const Icon = DOMAIN_ICONS[cat.id] ?? Server;
             return (
               <motion.article
                 key={cat.id}
                 {...revealProps}
                 transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.2) }}
-                className={`arch-card arch-card-hover flex h-full flex-col rounded-2xl p-6 ${
-                  selected === "all" && visible.length === 5 && idx === 4
-                    ? "md:col-span-2 lg:col-span-1"
-                    : ""
-                }`}
+                className="arch-card arch-card-hover flex h-full flex-col rounded-2xl p-6"
               >
                 <div className="mb-4 flex items-start gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--bg-secondary)] text-[var(--accent-gold)]">
@@ -128,6 +124,23 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
               </motion.article>
             );
           })}
+        </div>
+
+        {/* Quiet honest footer preserving AI exploration topics & stage legend */}
+        <div className="mt-8 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
+          {dict.exploringItems && dict.exploringItems.length > 0 && (
+            <p className="leading-relaxed">
+              <span className="font-semibold text-[var(--text-primary)]">
+                {dict.exploringLabel}:
+              </span>{" "}
+              {dict.exploringItems.join(" · ")}
+            </p>
+          )}
+          {dict.stageLegend && dict.stageLegend.length > 0 && (
+            <p className="font-mono-tech shrink-0 text-[11px] opacity-85">
+              {dict.stageLegend.join(" · ")}
+            </p>
+          )}
         </div>
       </div>
     </section>

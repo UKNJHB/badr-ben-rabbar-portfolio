@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Badre Ben Rabbar — Étudiant en Infrastructure Digitale | Systèmes & Réseaux",
-    "homeDesc": "Badre Ben Rabbar – Étudiant en Infrastructure Digitale à Laâyoune, Maroc, explorant l'administration systèmes, les réseaux, la cybersécurité, l'intelligence artificielle et l'entrepreneuriat technologique.",
+    "homeTitle": "Badre Ben Rabbar — Infrastructure Digitale | Administration Systèmes & Réseaux",
+    "homeDesc": "Badre Ben Rabbar (BadrSec) – Étudiant en Infrastructure Digitale à Laâyoune, Maroc, axé sur l'administration systèmes et réseaux, Linux, Windows Server, Active Directory, la sécurité réseau et la cybersécurité.",
     "titleTemplate": "%s | Badre Ben Rabbar",
     "ogImageAlt": "Badre Ben Rabbar — Étudiant en Infrastructure Digitale à Laâyoune, Maroc"
   },
@@ -18,7 +18,8 @@
     "ariaLang": "Changer de langue",
     "ariaTheme": "Basculer entre le mode clair et sombre",
     "menuOpen": "Ouvrir le menu de navigation",
-    "menuClose": "Fermer le menu de navigation"
+    "menuClose": "Fermer le menu de navigation",
+    "backToTop": "Retour en haut"
   },
   "hero": {
     "location": "Maroc · Ouvert aux opportunités à l'échelle nationale",
@@ -107,6 +108,12 @@
     "expandLabel": "Voir les détails",
     "collapseLabel": "Masquer les détails",
     "futureTag": "Destination à venir · Objectif à long terme",
+    "types": {
+      "education": "Formation",
+      "experience": "Projets & Pratique",
+      "community": "Communauté & Activités",
+      "goal": "Objectif à long terme"
+    },
     "milestones": [
       {
         "id": "bac-2024",
@@ -208,25 +215,13 @@
   },
   "domains": {
     "kicker": "Axes actuels",
-    "title": "Domaines techniques",
-    "subtitle": "Un aperçu honnête de ce que j'étudie, pratique en laboratoire, applique en projet et explore activement.",
-    "allFilter": "Tous les domaines",
+    "title": "Compétences techniques",
+    "subtitle": "Un aperçu honnête de ce que j'étudie, pratique en laboratoire, applique en projet et explore activement — sans pourcentages fictifs.",
+    "allFilter": "Toutes les catégories",
+    "exploringLabel": "Également en exploration",
+    "exploringItems": ["Agents IA", "Concepts RAG", "Prompt Engineering", "Sécurité assistée par IA", "IA responsable"],
+    "stageLegend": ["Expérience projet", "Pratiqué", "Étudié", "En exploration"],
     "categories": [
-      {
-        "id": "networking",
-        "title": "Ingénierie réseau",
-        "description": "Bases du routage, de la commutation, de la segmentation et de la simulation réseau.",
-        "items": [
-          { "name": "Routage et commutation", "stage": "Pratiqué" },
-          { "name": "VLANs", "stage": "Pratiqué" },
-          { "name": "IPv4 et IPv6", "stage": "Étudié" },
-          { "name": "OSPF", "stage": "Pratiqué" },
-          { "name": "BGP", "stage": "En exploration" },
-          { "name": "ACLs", "stage": "Pratiqué" },
-          { "name": "Fondamentaux VPN", "stage": "Étudié" },
-          { "name": "Cisco Packet Tracer", "stage": "Expérience projet" }
-        ]
-      },
       {
         "id": "systems",
         "title": "Administration systèmes",
@@ -239,44 +234,49 @@
           { "name": "LVM", "stage": "Expérience projet" },
           { "name": "Virtualisation", "stage": "Pratiqué" },
           { "name": "Ligne de commande Linux", "stage": "Pratiqué" },
-          { "name": "Scripts Shell", "stage": "Pratiqué" }
+          { "name": "Scripts Shell (Bash)", "stage": "Pratiqué" }
         ]
       },
       {
-        "id": "cybersecurity",
-        "title": "Cybersécurité",
-        "description": "Fondamentaux défensifs, inspection de trafic, contrôle d'accès et sensibilisation.",
+        "id": "networking",
+        "title": "Administration réseaux",
+        "description": "Routage, commutation, segmentation VLAN et adressage IPv4/IPv6.",
+        "items": [
+          { "name": "Routage et commutation", "stage": "Pratiqué" },
+          { "name": "VLANs", "stage": "Pratiqué" },
+          { "name": "IPv4 et IPv6", "stage": "Étudié" },
+          { "name": "OSPF", "stage": "Pratiqué" },
+          { "name": "BGP", "stage": "En exploration" },
+          { "name": "ACLs", "stage": "Pratiqué" },
+          { "name": "Fondamentaux VPN", "stage": "Étudié" }
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Sécurité des infrastructures",
+        "description": "Fondamentaux défensifs, contrôle d'accès, supervision et laboratoires contrôlés.",
         "items": [
           { "name": "Fondamentaux de sécurité réseau", "stage": "Étudié" },
           { "name": "Contrôle d'accès", "stage": "Pratiqué" },
           { "name": "Sécurité VPN", "stage": "Étudié" },
           { "name": "Supervision réseau", "stage": "En exploration" },
-          { "name": "Wireshark", "stage": "Pratiqué" },
           { "name": "Sensibilisation sécurité", "stage": "Expérience projet" },
           { "name": "Labs pratiques de cybersécurité", "stage": "Pratiqué" }
         ]
       },
       {
-        "id": "automation",
-        "title": "Programmation & Automatisation",
-        "description": "Langages de script et données pour accompagner les labs et l'administration.",
+        "id": "tools",
+        "title": "Outils",
+        "description": "Outils de simulation, d'analyse, de virtualisation, de conteneurisation et de script.",
         "items": [
+          { "name": "Cisco Packet Tracer", "stage": "Expérience projet" },
+          { "name": "Wireshark", "stage": "Pratiqué" },
+          { "name": "VMware ESXi", "stage": "Expérience projet" },
+          { "name": "Docker", "stage": "Expérience projet" },
           { "name": "Python", "stage": "Expérience projet" },
           { "name": "SQL", "stage": "Étudié" },
-          { "name": "Bash", "stage": "Pratiqué" },
-          { "name": "PowerShell", "stage": "En exploration" }
-        ]
-      },
-      {
-        "id": "ai",
-        "title": "Intelligence artificielle",
-        "description": "Découverte des systèmes d'IA modernes et de leur usage responsable.",
-        "items": [
-          { "name": "Agents IA", "stage": "En exploration" },
-          { "name": "Concepts RAG", "stage": "En exploration" },
-          { "name": "Prompt Engineering", "stage": "Pratiqué" },
-          { "name": "Sécurité assistée par IA", "stage": "En exploration" },
-          { "name": "IA responsable", "stage": "Étudié" }
+          { "name": "PowerShell", "stage": "En exploration" },
+          { "name": "Git", "stage": "Expérience projet" }
         ]
       }
     ]
@@ -287,6 +287,11 @@
     "subtitle": "Projets académiques, entrepreneuriaux et laboratoires documentés honnêtement—en distinguant clairement les réalisations livrées des concepts en développement.",
     "primaryLabel": "Projets principaux",
     "additionalLabel": "Autres dépôts documentés",
+    "statusBadges": {
+      "completed": "Terminé",
+      "in_progress": "En cours",
+      "concept": "Concept"
+    },
     "labels": {
       "viewDetails": "Voir les détails",
       "viewGithub": "Voir sur GitHub",
@@ -294,11 +299,16 @@
       "viewPost": "Voir le post LinkedIn",
       "viewLinkedinPage": "Page LinkedIn",
       "backToProjects": "Retour aux projets",
+      "prevProject": "Projet précédent",
       "nextProject": "Projet suivant",
       "problem": "Problématique",
+      "architecture": "Architecture & Composants clés",
       "objectives": "Objectifs",
       "keyFeatures": "Fonctionnalités clés",
+      "implementation": "Implémentation & Contribution",
+      "screenshots": "Captures & Visuels",
       "results": "Résultats",
+      "limitations": "Limites & Contexte",
       "contribution": "Ma contribution",
       "technologies": "Technologies & Outils",
       "status": "Statut actuel",
@@ -320,7 +330,7 @@
           "Intégrer un suivi financier privé réservé exclusivement au médecin.",
           "Itérer à partir des retours directs du client."
         ],
-        "contribution": "Visite terrain et analyse des besoins au cabinet du Dr Doumou Aâmara à Laâyoune dans le cadre du module PIE (Projet d'Initiative Entrepreneuriale) au CMC, conception du flux, développement de l'interface PWA et intégration des retours jusqu'à la version finale acceptée.",
+        "contribution": "Visite terrain et analyse des besoins au cabinet du Dr Doumou Aâmara à Laâyoune dans le cadre du module PIE (Projet d'Initiative Entrepreneuriale) à la CMC, conception du flux, développement de l'interface PWA et intégration des retours jusqu'à la version finale acceptée.",
         "contextNote": "Aucune donnée privée du cabinet ni information patient n'est exposée ici. Lettre de recommandation obtenue du médecin.",
         "technologies": ["React 19", "TypeScript", "Vite", "PWA", "Supabase"],
         "imageAlt": "Équipe d'accueil du cabinet utilisant l'application Clinic Suivi le 11 décembre 2026",
@@ -362,7 +372,7 @@
           "Vision future : Cloud Hybride (objectif 99,99%)"
         ],
         "contribution": "Conception, simulation et configuration en autonomie au-delà des exigences classiques du module sur Cisco Packet Tracer, sous l'encadrement de Mme Hajar RHILMANE à la CMC Laâyoune.",
-        "contextNote": "Projet de fin de module M103 (« Conception de Réseau Informatique »). La cyber-résilience (NGFW/IDS/IPS), l'IoT médical et le Cloud Hybride correspondent à la vision future « Smart Hospital » prévue en 2ème année (non encore déployés).",
+        "contextNote": "Projet de fin de module M103 (« Conception de Réseau Informatique »). La cyber-résilience (NGFW/IDS/IPS), l'IoT médical et le Cloud Hybride correspondent à la vision future « Smart Hospital » prévue en 2e année (non encore déployés).",
         "technologies": ["Cisco Packet Tracer", "Commutation L3", "VLANs", "ACLs", "SSHv2", "Adressage IPv4"],
         "imageAlt": "Couverture PFM M103 Smart Medical Center : Infrastructure Réseau Sécurisée du Centre Médical SMC"
       },
@@ -400,7 +410,7 @@
           "Reprise Self-Healing",
           "MTTR < 20 secondes"
         ],
-        "contribution": "Co-réalisé en binôme avec Rabab Nouamane dans le cadre du Projet de Fin de Module PFM105 (« Gérer une infrastructure virtualisée ») à la CMC Laâyoune, encadré par Mme Hajar RHILMANE. Au-delà du programme initial (VMware ESXi, Keepalived/VRRP), nous avons appris en autonomie la couche AIOps (Docker, n8n, Ollama + Llama 3).",
+        "contribution": "Co-réalisé en binôme avec Rabab Nouamane dans le cadre du Projet de Fin de Module PFM105 (« Gérer une infrastructure virtualisée ») à la CMC Laâyoune, encadré par Mme Hajar RHILMANE. Au-delà du programme initial (VMware ESXi, Keepalived/VRRP), nous avons appris en autonomie la pile d'automatisation et d'analyse de logs par IA (Docker, n8n, Ollama + Llama 3).",
         "contextNote": "Projet soutenu avec succès durant l'année universitaire 2025–2026 à la CMC Laâyoune. Le code source et la documentation sont accessibles sur GitHub.",
         "technologies": ["VMware ESXi", "Ubuntu Server", "Docker", "Keepalived", "n8n", "Ollama", "Llama 3", "JavaScript", "Linux", "Réseaux"],
         "imageAlt": "Couverture du projet Smart Datacenter PFM105 : Orchestration d'un Datacenter Résilient sous VMware ESXi avec Docker et agents IA",
@@ -570,7 +580,7 @@
     "tagline": "Learn. Connect. Secure.",
     "description": "MCS est une initiative communautaire dédiée à l'apprentissage technique, la sensibilisation à la cybersécurité, la collaboration et le développement des talents.",
     "memberCount": "500+",
-    "memberLabel": "Membres au sein de la communauté",
+    "memberLabel": "Membres de la communauté au Maroc",
     "logoAlt": "Logo officiel de MCS Morocco Cyber Security Community",
     "pillarsTitle": "Axes de la communauté",
     "pillars": [
@@ -610,7 +620,7 @@
         "title": "Introduction to Critical Infrastructure Protection (ICIP)",
         "issuer": "OPSWAT",
         "issued": "Octobre 2026",
-        "validity": "Valide jusqu'à octobre 2027",
+        "validity": "Valide jusqu'en octobre 2027",
         "expired": false
       },
       {
@@ -646,7 +656,7 @@
       {
         "id": "ccna-modules",
         "title": "Modules Cisco CCNA 2024",
-        "subtitle": "18 modules d'étude complétés (non-certification CCNA)",
+        "subtitle": "18 modules d'étude complétés (ne constitue pas une certification CCNA)",
         "items": [
           "Composants et topologies réseau",
           "TCP/IP et IPv4",
@@ -671,7 +681,7 @@
       {
         "id": "redhat-modules",
         "title": "Modules Red Hat / Linux",
-        "subtitle": "7 modules d'étude complétés (non-certification RHCSA)",
+        "subtitle": "7 modules d'étude complétés (ne constitue pas une certification RHCSA)",
         "items": [
           "Introduction à Red Hat Enterprise Linux",
           "Bases de la ligne de commande",
@@ -692,6 +702,9 @@
     "location": "Laâyoune, Maroc",
     "emailLabel": "E-mail",
     "revealEmail": "Afficher l'adresse e-mail",
+    "copyEmail": "Copier l'adresse e-mail",
+    "copiedEmail": "Copié",
+    "opensInNewTab": "s'ouvre dans un nouvel onglet",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
     "cvLabel": "Télécharger mon CV",
@@ -704,6 +717,7 @@
       "subjectPlaceholder": "Collaboration, événement ou question",
       "message": "Message",
       "messagePlaceholder": "Écrivez votre message ici...",
+      "messageHint": "Veuillez écrire au moins 10 caractères pour que je puisse répondre utilement.",
       "send": "Envoyer le message",
       "sending": "Envoi...",
       "success": "Merci — votre message a bien été envoyé.",

@@ -10,6 +10,7 @@ import {
   linkedinPostUrl,
   projectSlugs,
   projects,
+  type ProjectStatusKey,
 } from "@/lib/data";
 import { getDictionary, isLocale, locales, ogLocale, siteUrl } from "@/lib/site";
 
@@ -28,6 +29,7 @@ export async function generateMetadata({
   if (!isLocale(locale) || !isProjectSlug(slug)) return {};
   const dict = getDictionary(locale);
   const copy = dict.projects.list[slug];
+  const meta = projects.find((p) => p.slug === slug);
   const url = `${siteUrl}/${locale}/projects/${slug}`;
   const description = copy.shortDesc.slice(0, 158);
 
@@ -50,8 +52,33 @@ export async function generateMetadata({
       description,
       siteName: "Badre Ben Rabbar",
       locale: ogLocale[locale],
+      ...(meta?.image ? { images: [{ url: `${siteUrl}${meta.image}`, alt: copy.imageAlt }] } : {}),
     },
   };
+}
+
+function StatusBadge({ statusKey, label }: { statusKey: ProjectStatusKey; label: string }) {
+  const styles: Record<ProjectStatusKey, string> = {
+    completed:
+      "border-emerald-600/30 bg-emerald-600/10 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300",
+    in_progress:
+      "border-[var(--accent-gold)]/45 bg-[var(--accent-gold-soft)] text-[var(--text-primary)] dark:text-[var(--accent-gold)]",
+    concept:
+      "border-sky-600/30 bg-sky-600/10 text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300",
+  };
+  const dots: Record<ProjectStatusKey, string> = {
+    completed: "bg-emerald-600 dark:bg-emerald-400",
+    in_progress: "bg-[var(--accent-gold)]",
+    concept: "bg-sky-600 dark:bg-sky-400",
+  };
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap ${styles[statusKey]}`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${dots[statusKey]}`} aria-hidden="true" />
+      {label}
+    </span>
+  );
 }
 
 export default async function ProjectDetailPage({
@@ -65,28 +92,46 @@ export default async function ProjectDetailPage({
   const meta = projects.find((p) => p.slug === slug)!;
   const copy = dict.projects.list[slug];
   const labels = dict.projects.labels;
+  const badgeLabel = dict.projects.statusBadges[meta.statusKey];
 
   const idx = projects.findIndex((p) => p.slug === slug);
+  const prev = projects[(idx - 1 + projects.length) % projects.length];
+  const prevCopy = dict.projects.list[prev.slug];
   const next = projects[(idx + 1) % projects.length];
   const nextCopy = dict.projects.list[next.slug];
+
+  const hasFeatures = "keyFeatures" in copy && copy.keyFeatures.length > 0;
+  const hasResults = "results" in copy && copy.results.length > 0;
+  const hasGallery = meta.gallery && meta.gallery.length > 0;
+
+  const quickLinks = [
+    { id: "problem", label: labels.problem },
+    ...(hasFeatures ? [{ id: "architecture", label: labels.architecture }] : []),
+    { id: "technologies", label: labels.technologies },
+    { id: "implementation", label: labels.implementation },
+    ...(hasGallery ? [{ id: "screenshots", label: labels.screenshots }] : []),
+    { id: "results", label: labels.results },
+    { id: "limitations", label: labels.limitations },
+  ];
 
   return (
     <article className="bg-[var(--bg-primary)] pt-28 pb-20 sm:pt-32">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <Link
           href={`/${locale}#projects`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-gold)] hover:underline"
+          className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[var(--accent-gold)] hover:underline"
         >
           <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           {labels.backToProjects}
         </Link>
 
-        <header className="mt-8">
-          <p className="text-xs font-medium text-[var(--text-muted)]">
+        <header className="mt-6">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-[var(--text-muted)]">
+            <StatusBadge statusKey={meta.statusKey} label={badgeLabel} />
             <span>{copy.category}</span>
-            <span className="mx-2" aria-hidden="true">·</span>
+            <span aria-hidden="true">·</span>
             <span className="text-[var(--accent-gold)]">{copy.status}</span>
-          </p>
+          </div>
           <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {copy.title}
           </h1>
@@ -143,9 +188,25 @@ export default async function ProjectDetailPage({
               )}
             </div>
           )}
+
+          {/* Concise case-study section quick-jump index */}
+          <nav
+            aria-label={copy.title}
+            className="scrollbar-none mt-8 flex gap-2 overflow-x-auto border-t border-b border-[var(--border-subtle)] py-3 sm:flex-wrap"
+          >
+            {quickLinks.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="inline-flex min-h-[36px] shrink-0 items-center rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </header>
 
-        <div className="arch-card mt-10 overflow-hidden rounded-2xl">
+        <div className="arch-card mt-8 overflow-hidden rounded-2xl">
           <ProjectVisual
             slug={meta.slug}
             image={meta.image}
@@ -158,33 +219,14 @@ export default async function ProjectDetailPage({
           />
         </div>
 
-        {meta.gallery && meta.gallery.length > 0 && (
-          <div className="mt-6 grid gap-6">
-            {meta.gallery.map((src) => (
-              <figure key={src} className="arch-card overflow-hidden rounded-2xl bg-[var(--bg-secondary)]">
-                <img
-                  src={src}
-                  alt={"galleryAlt" in copy ? copy.galleryAlt : copy.title}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="max-h-[480px] w-full bg-[var(--bg-secondary)] object-contain"
-                />
-                <figcaption className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2.5 text-[11px] font-medium text-[var(--text-muted)]">
-                  {"galleryAlt" in copy ? copy.galleryAlt : labels.evidenceNote}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-
         {"metrics" in copy && copy.metrics.length > 0 && (
-          <section className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <section className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {copy.metrics.map((metric) => (
               <div
                 key={metric.label}
                 className="arch-card rounded-2xl p-5 text-center"
               >
-                <p className="font-display text-2xl font-bold text-[var(--accent-gold)] sm:text-3xl">
+                <p className="font-display text-2xl font-bold text-[var(--accent-gold)] tabular-nums sm:text-3xl">
                   {metric.value}
                 </p>
                 <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
@@ -197,9 +239,10 @@ export default async function ProjectDetailPage({
 
         <ZelligeDivider className="my-10" />
 
-        <div className="space-y-10">
-          <section>
-            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+        <div className="space-y-12">
+          {/* 1. Problem */}
+          <section id="problem" className="scroll-mt-24">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
               {labels.problem}
             </h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
@@ -207,30 +250,11 @@ export default async function ProjectDetailPage({
             </p>
           </section>
 
-          <section>
-            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-              {labels.objectives}
-            </h2>
-            <ul className="mt-3 space-y-2.5">
-              {copy.objectives.map((obj) => (
-                <li
-                  key={obj}
-                  className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)]"
-                >
-                  <CheckCircle2
-                    className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-gold)]"
-                    aria-hidden="true"
-                  />
-                  <span>{obj}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {"keyFeatures" in copy && copy.keyFeatures.length > 0 && (
-            <section>
-              <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                {labels.keyFeatures}
+          {/* 2. Architecture & Key Components */}
+          {hasFeatures && (
+            <section id="architecture" className="scroll-mt-24">
+              <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+                {labels.architecture}
               </h2>
               <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {copy.keyFeatures.map((feat) => (
@@ -249,11 +273,92 @@ export default async function ProjectDetailPage({
             </section>
           )}
 
-          {"results" in copy && copy.results.length > 0 && (
-            <section>
-              <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                {labels.results}
+          {/* 3. Technologies */}
+          <section
+            id="technologies"
+            className="scroll-mt-24 grid gap-6 border-t border-b border-[var(--border-subtle)] py-6 sm:grid-cols-2"
+          >
+            <div>
+              <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                {labels.technologies}
               </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {copy.technologies.join(" · ")}
+              </p>
+            </div>
+            <div>
+              <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                {labels.status}
+              </h2>
+              <p className="mt-2 text-sm font-medium text-[var(--accent-gold)]">
+                {badgeLabel} — {copy.status}
+              </p>
+            </div>
+          </section>
+
+          {/* 4. Implementation & Contribution */}
+          <section id="implementation" className="scroll-mt-24 space-y-5">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+              {labels.implementation}
+            </h2>
+            <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">
+              {copy.contribution}
+            </p>
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 p-5 sm:p-6">
+              <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                {labels.objectives}
+              </h3>
+              <ul className="mt-3 space-y-2.5">
+                {copy.objectives.map((obj) => (
+                  <li
+                    key={obj}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-secondary)]"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold)]"
+                      aria-hidden="true"
+                    />
+                    <span>{obj}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* 5. Screenshots & Visuals */}
+          {hasGallery && (
+            <section id="screenshots" className="scroll-mt-24 space-y-4">
+              <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+                {labels.screenshots}
+              </h2>
+              <div className="grid gap-6">
+                {meta.gallery!.map((src) => (
+                  <figure
+                    key={src}
+                    className="arch-card overflow-hidden rounded-2xl bg-[var(--bg-secondary)]"
+                  >
+                    <img
+                      src={src}
+                      alt={"galleryAlt" in copy ? copy.galleryAlt : copy.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="max-h-[520px] w-full bg-[var(--bg-secondary)] object-contain p-2"
+                    />
+                    <figcaption className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2.5 text-[11px] font-medium text-[var(--text-muted)]">
+                      {"galleryAlt" in copy ? copy.galleryAlt : labels.evidenceNote}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 6. Results */}
+          <section id="results" className="scroll-mt-24">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+              {labels.results}
+            </h2>
+            {hasResults ? (
               <ul className="mt-3 flex flex-wrap gap-2">
                 {copy.results.map((res) => (
                   <li
@@ -264,40 +369,20 @@ export default async function ProjectDetailPage({
                   </li>
                 ))}
               </ul>
-            </section>
-          )}
-
-          <section>
-            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
-              {labels.contribution}
-            </h2>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
-              {copy.contribution}
-            </p>
-          </section>
-
-          <section className="grid gap-6 border-t border-b border-[var(--border-subtle)] py-6 sm:grid-cols-2">
-            <div>
-              <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
-                {labels.technologies}
-              </h2>
-              <p className="mt-2 text-sm text-[var(--text-secondary)]">
-                {copy.technologies.join(" · ")}
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
-                {labels.status}
-              </h2>
-              <p className="mt-2 text-sm font-medium text-[var(--accent-gold)]">
+            ) : (
+              <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
                 {copy.status}
               </p>
-            </div>
+            )}
           </section>
 
-          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6">
-            <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
-              {labels.context}
+          {/* 7. Limitations & Context */}
+          <section
+            id="limitations"
+            className="scroll-mt-24 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6"
+          >
+            <h2 className="font-display text-base font-bold text-[var(--text-primary)]">
+              {labels.limitations}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
               {copy.contextNote}
@@ -307,20 +392,37 @@ export default async function ProjectDetailPage({
 
         <ZelligeDivider className="my-12" />
 
-        <Link
-          href={`/${locale}/projects/${next.slug}`}
-          className="arch-card arch-card-hover flex items-center justify-between gap-4 rounded-2xl p-6"
-        >
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-[var(--text-muted)]">
-              {labels.nextProject}
-            </p>
-            <p className="font-display mt-1 text-lg font-bold text-[var(--text-primary)]">
-              {nextCopy.title}
-            </p>
-          </div>
-          <ArrowRight className="h-5 w-5 shrink-0 text-[var(--accent-gold)] rtl:rotate-180" aria-hidden="true" />
-        </Link>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Link
+            href={`/${locale}/projects/${prev.slug}`}
+            className="arch-card arch-card-hover flex items-center gap-4 rounded-2xl p-6"
+          >
+            <ArrowLeft className="h-5 w-5 shrink-0 text-[var(--accent-gold)] rtl:rotate-180" aria-hidden="true" />
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-[var(--text-muted)]">
+                {labels.prevProject}
+              </p>
+              <p className="font-display mt-1 truncate text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                {prevCopy.title}
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            href={`/${locale}/projects/${next.slug}`}
+            className="arch-card arch-card-hover flex items-center justify-between gap-4 rounded-2xl p-6 text-end"
+          >
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-medium text-[var(--text-muted)]">
+                {labels.nextProject}
+              </p>
+              <p className="font-display mt-1 truncate text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                {nextCopy.title}
+              </p>
+            </div>
+            <ArrowRight className="h-5 w-5 shrink-0 text-[var(--accent-gold)] rtl:rotate-180" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </article>
   );

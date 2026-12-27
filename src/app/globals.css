@@ -311,7 +311,8 @@ h4 {
   .zellige-anim-spin-slow,
   .zellige-anim-spin-reverse,
   .zellige-anim-glow,
-  .zellige-anim-breath {
+  .zellige-anim-breath,
+  .btn-explore-glow::after {
     animation: none !important;
     will-change: auto !important;
   }
@@ -367,8 +368,56 @@ h4 {
   background-color: var(--navy-deep);
 }
 
+.btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
 :root[data-theme="dark"] .btn-primary:hover {
   background-color: var(--accent-gold-hover);
+}
+
+/* Signature Explore My Projects CTA: subtle intermittent border glow */
+@keyframes exploreBorderGlow {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.btn-explore-glow {
+  position: relative;
+  border-color: rgba(59, 130, 246, 0.55);
+  isolation: isolate;
+}
+
+.btn-explore-glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(0.5rem + 2px);
+  pointer-events: none;
+  border: 1.5px solid rgba(59, 130, 246, 0.72);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.16), 0 0 18px 2px rgba(37, 99, 235, 0.34);
+  opacity: 0.22;
+  animation: exploreBorderGlow 3.2s ease-in-out infinite;
+  z-index: -1;
+}
+
+.btn-explore-glow:hover::after {
+  opacity: 1;
+  animation-play-state: paused;
+}
+
+:root[data-theme="dark"] .btn-explore-glow {
+  border-color: rgba(234, 197, 108, 0.65);
+}
+
+:root[data-theme="dark"] .btn-explore-glow::after {
+  border-color: rgba(234, 197, 108, 0.85);
+  box-shadow: 0 0 0 2px rgba(209, 174, 104, 0.2), 0 0 20px 2px rgba(234, 197, 108, 0.36);
 }
 
 .btn-secondary {
@@ -397,6 +446,10 @@ h4 {
   transform: translateY(-1px);
   border-color: var(--accent-gold);
   background-color: var(--accent-gold-soft);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-gold-ghost {

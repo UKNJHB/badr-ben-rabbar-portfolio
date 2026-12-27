@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { localeLabels, locales, type Dictionary, type Locale } from "@/lib/site";
@@ -102,14 +102,15 @@ function LocaleSwitch({ locale, ariaLabel }: { locale: Locale; ariaLabel: string
 
 function NavbarSpecialtyRotator({ specialties = [] }: { specialties?: string[] }) {
   const [index, setIndex] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!specialties || specialties.length <= 1) return;
+    if (!specialties || specialties.length <= 1 || reducedMotion) return;
     const interval = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % specialties.length);
     }, 3500);
     return () => window.clearInterval(interval);
-  }, [specialties]);
+  }, [specialties, reducedMotion]);
 
   if (!specialties || specialties.length === 0) return null;
   const current = specialties[index] || specialties[0] || "";
@@ -119,10 +120,10 @@ function NavbarSpecialtyRotator({ specialties = [] }: { specialties?: string[] }
       <AnimatePresence mode="wait">
         <motion.span
           key={index}
-          initial={{ opacity: 0, y: 5 }}
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -5 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -5 }}
+          transition={{ duration: reducedMotion ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="block font-mono-tech text-[10px] sm:text-[11px] font-semibold text-[var(--accent-gold)] tracking-wide truncate"
         >
           {current}
@@ -136,6 +137,7 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
@@ -195,7 +197,9 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
               >
                 {nav[a.key]}
                 {active && (
-                  <span
+                  <motion.span
+                    layoutId={reducedMotion ? undefined : "nav-active-indicator"}
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     className="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-[var(--accent-gold)]"
                     aria-hidden="true"
                   />

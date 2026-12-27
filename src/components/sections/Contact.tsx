@@ -3,7 +3,7 @@
 import emailjs from "@emailjs/browser";
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Download, Eye, Loader2, Mail, MapPin, Send, AlertCircle } from "lucide-react";
+import { Check, CheckCircle2, Copy, Download, ExternalLink, Eye, Loader2, Mail, MapPin, Send, AlertCircle } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { SectionHeading, revealProps } from "@/components/ui";
 import { ZelligeSectionBackdrop } from "@/components/ZelligeBackground";
@@ -16,18 +16,37 @@ const EMAILJS_SERVICE_ID = "service_portfolio";
 const EMAILJS_TEMPLATE_ID = "template_365aoq5";
 const EMAILJS_PUBLIC_KEY = "SPNCy3vKQzGtaW4WI";
 
-/** Existing verified email address assembled at interaction time. */
-const buildEmail = () => ["badre.benrabbar", "email.com"].join("@");
+/** Official confirmed email address assembled at interaction time. */
+const buildEmail = () => ["badre.benrabbar", "gmail.com"].join("@");
 
 export default function Contact({ locale, dict, availability }: { locale: Locale; dict: ContactDict; availability?: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [emailRevealed, setEmailRevealed] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [messageError, setMessageError] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(buildEmail());
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2200);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
 
     const form = e.currentTarget;
+    const messageEl = form.elements.namedItem("message") as HTMLTextAreaElement | null;
+    if (messageEl && messageEl.value.trim().length < 10) {
+      setMessageError(true);
+      messageEl.focus();
+      return;
+    }
+    setMessageError(false);
     setStatus("sending");
 
     try {
@@ -74,22 +93,40 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                   </dt>
                   <dd className="min-w-0 overflow-hidden text-end">
                     {emailRevealed ? (
-                      <a
-                        href={`mailto:${buildEmail()}`}
-                        className="block truncate font-semibold text-[var(--accent-gold)] hover:underline"
-                      >
-                        {buildEmail()}
-                      </a>
+                      <div className="flex items-center justify-end gap-2">
+                        <a
+                          href={`mailto:${buildEmail()}`}
+                          className="min-w-0 truncate font-semibold text-[var(--accent-gold)] hover:underline"
+                        >
+                          {buildEmail()}
+                        </a>
+                        <button
+                          type="button"
+                          onClick={handleCopyEmail}
+                          aria-label={emailCopied ? dict.copiedEmail : dict.copyEmail}
+                          title={emailCopied ? dict.copiedEmail : dict.copyEmail}
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+                        >
+                          {emailCopied ? (
+                            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
                     ) : (
                       <button
                         type="button"
                         onClick={() => setEmailRevealed(true)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold)]"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold)]"
                       >
                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                         {dict.revealEmail}
                       </button>
                     )}
+                    <span className="sr-only" aria-live="polite">
+                      {emailCopied ? dict.copiedEmail : ""}
+                    </span>
                   </dd>
                 </div>
 
@@ -103,9 +140,11 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                       href={socials.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block truncate font-semibold text-[var(--accent-gold)] hover:underline"
+                      aria-label={`${dict.linkedinLabel} (${dict.opensInNewTab})`}
+                      className="inline-flex max-w-full items-center gap-1.5 font-semibold text-[var(--accent-gold)] hover:underline"
                     >
-                      {socials.linkedinDisplay}
+                      <span className="truncate">{socials.linkedinDisplay}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0 opacity-80" aria-hidden="true" />
                     </a>
                   </dd>
                 </div>
@@ -120,9 +159,11 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                       href={socials.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block truncate font-semibold text-[var(--accent-gold)] hover:underline"
+                      aria-label={`${dict.githubLabel} (${dict.opensInNewTab})`}
+                      className="inline-flex max-w-full items-center gap-1.5 font-semibold text-[var(--accent-gold)] hover:underline"
                     >
-                      {socials.githubDisplay}
+                      <span className="truncate">{socials.githubDisplay}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0 opacity-80" aria-hidden="true" />
                     </a>
                   </dd>
                 </div>
@@ -143,7 +184,7 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
               {availability && (
                 <div className="flex items-center gap-2.5 pt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
                   <span className="relative flex h-2.5 w-2.5 shrink-0">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-gold)] opacity-75 animate-ping" />
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-gold)] opacity-75 animate-ping motion-reduce:animate-none" />
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-gold)]" />
                   </span>
                   <span className="font-medium tracking-tight">
@@ -223,9 +264,23 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                     name="message"
                     required
                     rows={5}
+                    aria-invalid={messageError ? "true" : undefined}
+                    aria-describedby={messageError ? "cf-message-error" : undefined}
+                    onChange={() => {
+                      if (messageError) setMessageError(false);
+                    }}
                     placeholder={dict.form.messagePlaceholder}
                     className="w-full resize-y rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent-gold)]"
                   />
+                  {messageError && (
+                    <p
+                      id="cf-message-error"
+                      role="alert"
+                      className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-300"
+                    >
+                      {dict.form.messageHint}
+                    </p>
+                  )}
                 </div>
 
                 {status === "error" && (

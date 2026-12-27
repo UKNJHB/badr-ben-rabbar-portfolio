@@ -50,11 +50,12 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
   };
 
   useEffect(() => {
+    if (reducedMotion || dict.phrases.length <= 1) return;
     const id = window.setInterval(() => {
       setPhraseIndex((prev) => (prev + 1) % dict.phrases.length);
     }, 3500);
     return () => window.clearInterval(id);
-  }, [dict.phrases.length]);
+  }, [dict.phrases.length, reducedMotion]);
 
   return (
     <section
@@ -98,10 +99,10 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
               <AnimatePresence mode="wait">
                 <motion.p
                   key={phraseIndex}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
                   className="font-display text-base font-medium text-[var(--text-primary)] sm:text-lg"
                 >
                   {dict.phrases[phraseIndex]}
@@ -118,12 +119,12 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="btn-primary">
+              <a href="#projects" className="btn-primary btn-explore-glow group">
                 {dict.ctaProjects}
-                <ArrowDownRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowDownRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
               </a>
-              <a href="#journey" className="btn-secondary">
-                <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <a href="#journey" className="btn-secondary group">
+                <Compass className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:rotate-12" aria-hidden="true" />
                 {dict.ctaJourney}
               </a>
               <a
@@ -131,25 +132,27 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
                 download="Badre Ben Rabbar CV.pdf"
                 hrefLang={locale}
                 lang={locale}
-                className="btn-secondary"
+                className="btn-secondary group"
               >
-                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
                 {dict.ctaCv}
               </a>
-              <a href="#contact" className="btn-secondary">
+              <a href="#contact" className="btn-secondary group">
                 {dict.ctaContact}
-                <ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent-gold)] rtl:rotate-180" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent-gold)] transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
               </a>
             </div>
 
             {dict.availability && (
               <div className="mt-6 flex items-center gap-2.5 text-xs text-[var(--text-secondary)] sm:text-sm">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <motion.span
-                    animate={{ scale: [1, 1.6, 1], opacity: [0.8, 0.2, 0.8] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-gold)] opacity-75"
-                  />
+                  {!reducedMotion && (
+                    <motion.span
+                      animate={{ scale: [1, 1.6, 1], opacity: [0.8, 0.2, 0.8] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-gold)] opacity-75"
+                    />
+                  )}
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-gold)]" />
                 </span>
                 <span className="font-medium tracking-tight">

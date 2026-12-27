@@ -33,6 +33,13 @@ const ICON_MAP: Record<string, LucideIcon> = {
   compass: Compass,
 };
 
+function milestoneTypeKey(id: string, isFuture?: boolean): keyof JourneyDict["types"] {
+  if (isFuture) return "goal";
+  if (id === "mcs-2026") return "community";
+  if (id === "projects-2026") return "experience";
+  return "education";
+}
+
 export default function Journey({ dict }: { dict: JourneyDict }) {
   const [openId, setOpenId] = useState<string | null>("cmc-diploma");
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -283,9 +290,15 @@ export default function Journey({ dict }: { dict: JourneyDict }) {
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="font-mono-tech text-xs font-semibold text-[var(--accent-gold)]">
-                              {m.period}
-                            </p>
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                              <span className="font-mono-tech font-semibold text-[var(--accent-gold)]">
+                                {m.period}
+                              </span>
+                              <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>
+                              <span className="font-medium text-[var(--text-muted)]">
+                                {dict.types[milestoneTypeKey(m.id, m.isFuture)]}
+                              </span>
+                            </div>
                             <h3 className="font-display mt-1.5 text-base font-bold leading-snug text-[var(--text-primary)] sm:text-lg">
                               {m.title}
                             </h3>

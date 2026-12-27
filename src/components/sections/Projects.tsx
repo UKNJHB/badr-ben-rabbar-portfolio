@@ -7,10 +7,40 @@ import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import ProjectVisual from "@/components/ProjectVisual";
 import { SectionHeading, revealProps } from "@/components/ui";
 import { ZelligeSectionBackdrop } from "@/components/ZelligeBackground";
-import { projects } from "@/lib/data";
+import { projects, type ProjectStatusKey } from "@/lib/data";
 import type { Dictionary, Locale } from "@/lib/site";
 
 type ProjectsDict = Dictionary["projects"];
+
+function ProjectStatusBadge({
+  statusKey,
+  label,
+}: {
+  statusKey: ProjectStatusKey;
+  label: string;
+}) {
+  const styles: Record<ProjectStatusKey, string> = {
+    completed:
+      "border-emerald-600/30 bg-emerald-600/10 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300",
+    in_progress:
+      "border-[var(--accent-gold)]/45 bg-[var(--accent-gold-soft)] text-[var(--text-primary)] dark:text-[var(--accent-gold)]",
+    concept:
+      "border-sky-600/30 bg-sky-600/10 text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300",
+  };
+  const dots: Record<ProjectStatusKey, string> = {
+    completed: "bg-emerald-600 dark:bg-emerald-400",
+    in_progress: "bg-[var(--accent-gold)]",
+    concept: "bg-sky-600 dark:bg-sky-400",
+  };
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-0.5 text-[10px] font-semibold tracking-wide whitespace-nowrap ${styles[statusKey]}`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${dots[statusKey]}`} aria-hidden="true" />
+      {label}
+    </span>
+  );
+}
 
 export default function Projects({ dict, locale }: { dict: ProjectsDict; locale: Locale }) {
   const primaryProjects = projects.filter((p) => p.primary);
@@ -58,10 +88,12 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
                 </Link>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                    <span>{copy.category}</span>
-                    <span className="mx-1.5" aria-hidden="true">·</span>
-                    <span className="text-[var(--accent-gold)]">{copy.status}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[var(--text-muted)]">
+                    <span className="min-w-0">{copy.category}</span>
+                    <ProjectStatusBadge
+                      statusKey={meta.statusKey}
+                      label={dict.statusBadges[meta.statusKey]}
+                    />
                   </div>
 
                   <h3 className="font-display mt-2 text-lg font-bold text-[var(--text-primary)]">
@@ -81,10 +113,10 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
                   <div className="mt-auto flex flex-wrap items-center gap-4 pt-4">
                     <Link
                       href={caseHref}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold)]"
+                      className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold)]"
                     >
                       {dict.labels.viewDetails}
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5" aria-hidden="true" />
                     </Link>
                     {meta.linkedinUrl && (
                       <a
@@ -122,12 +154,14 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
               {dict.additionalLabel}
             </h3>
             <div className={additionalProjects.length === 1 ? "max-w-2xl" : "grid gap-6 md:grid-cols-2"}>
-              {additionalProjects.map((meta) => {
+              {additionalProjects.map((meta, idx) => {
                 const copy = dict.list[meta.slug];
                 const caseHref = `/${locale}/projects/${meta.slug}`;
                 return (
-                  <article
+                  <motion.article
                     key={meta.slug}
+                    {...revealProps}
+                    transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.2) }}
                     className="arch-card arch-card-hover group flex flex-col overflow-hidden rounded-2xl"
                   >
                     <Link href={caseHref} className="block border-b border-[var(--border-subtle)]">
@@ -144,10 +178,12 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
                       />
                     </Link>
                     <div className="flex flex-1 flex-col p-5">
-                      <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                        <span>{copy.category}</span>
-                        <span className="mx-1.5" aria-hidden="true">·</span>
-                        <span className="text-[var(--accent-gold)]">{copy.status}</span>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[var(--text-muted)]">
+                        <span className="min-w-0">{copy.category}</span>
+                        <ProjectStatusBadge
+                          statusKey={meta.statusKey}
+                          label={dict.statusBadges[meta.statusKey]}
+                        />
                       </div>
                       <h4 className="font-display mt-2 text-lg font-bold text-[var(--text-primary)]">
                         <Link href={caseHref} className="transition-colors hover:text-[var(--accent-gold)]">
@@ -163,20 +199,20 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
                       <div className="mt-auto flex flex-wrap items-center gap-4 pt-4">
                         <Link
                           href={caseHref}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold)]"
+                          className="group/link inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold)]"
                         >
                           {dict.labels.viewDetails}
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5" aria-hidden="true" />
                         </Link>
                         {meta.liveUrl && (
                           <a
                             href={meta.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-gold)] transition-colors hover:underline"
+                            className="group/link inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-gold)] transition-colors hover:underline"
                           >
                             {dict.labels.viewLive}
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5" aria-hidden="true" />
                           </a>
                         )}
                         {meta.github && (
@@ -192,7 +228,7 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
                         )}
                       </div>
                     </div>
-                  </article>
+                  </motion.article>
                 );
               })}
             </div>
