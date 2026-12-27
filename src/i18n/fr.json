@@ -102,17 +102,17 @@
     ]
   },
   "journey": {
-    "kicker": "Parcours & Formation",
-    "title": "Formation & Parcours",
-    "subtitle": "Des bases scientifiques à l'infrastructure digitale pratique, à l'engagement communautaire et à mes ambitions en cybersécurité et IA.",
+    "kicker": "Parcours académique",
+    "title": "Formation",
+    "subtitle": "Mon parcours académique, des bases scientifiques à ma formation actuelle en infrastructure digitale et à mon ambition d'études supérieures.",
     "expandLabel": "Voir les détails",
     "collapseLabel": "Masquer les détails",
-    "futureTag": "Destination à venir · Objectif à long terme",
+    "currentBadge": "ACTUEL",
+    "futureTag": "Futur – Progression académique envisagée",
     "types": {
       "education": "Formation",
-      "experience": "Projets & Pratique",
-      "community": "Communauté & Activités",
-      "goal": "Objectif à long terme"
+      "current": "Formation actuelle",
+      "goal": "Objectif académique futur"
     },
     "milestones": [
       {
@@ -149,47 +149,14 @@
         "id": "cmc-diploma",
         "period": "2025–2027",
         "icon": "server",
-        "title": "Diplôme de Technicien Spécialisé – Infrastructure Digitale (Systèmes & Réseaux)",
-        "institution": "Cité des Métiers et des Compétences (CMC) · Laâyoune, Maroc",
-        "summary": "Formation technique de dernière année centrée sur l'administration systèmes, les réseaux d'entreprise, la virtualisation et la sécurité.",
-        "detailsTitle": "Formation technique axée sur :",
+        "title": "Diplôme de Technicien Spécialisé en Infrastructure Digitale",
+        "institution": "CMC · Laâyoune, Maroc · Option : Systèmes & Réseaux",
+        "summary": "Formation actuelle axée sur l'infrastructure digitale, l'administration systèmes, les réseaux, la virtualisation et les fondamentaux de la sécurité.",
+        "detailsTitle": "Informations sur la formation",
         "details": [
-          "Administration Systèmes (Linux & Windows Server)",
-          "Infrastructure Réseau, Routage & Commutation",
-          "Virtualisation et Gestion du Stockage",
-          "Fondamentaux de la Sécurité Réseau",
-          "Administration d'Infrastructure Digitale"
-        ],
-        "isFuture": false
-      },
-      {
-        "id": "projects-2026",
-        "period": "2026–Présent",
-        "icon": "wrench",
-        "title": "Projets pratiques & Exploration technologique",
-        "institution": "Projets concrets · Laboratoires techniques · Apprentissage pratique",
-        "summary": "Transformer les connaissances techniques en expérience concrète à travers des projets d'infrastructure, Linux, réseaux, cybersécurité et IA.",
-        "detailsTitle": "Travaux sélectionnés :",
-        "details": [
-          "Clinic Suivi – Solution de gestion administrative pour cliniques.",
-          "NOOR – Concept de technologie d'assistance pour les personnes malvoyantes.",
-          "Medical Network Infrastructure – Projet Cisco Packet Tracer.",
-          "RAID 5 & LVM – Gestion du stockage Linux sous Fedora."
-        ],
-        "isFuture": false
-      },
-      {
-        "id": "mcs-2026",
-        "period": "2026–Présent",
-        "icon": "users",
-        "title": "Engagement communautaire & Tech",
-        "institution": "Fondateur & Directeur communautaire · MCS | Morocco Cyber Security",
-        "summary": "Développement d'une communauté d'apprentissage en cybersécurité, partage de ressources techniques et sensibilisation pratique.",
-        "detailsTitle": "Au-delà de la formation",
-        "details": [
-          "Participation aux événements tech, hackathons, ateliers et initiatives entrepreneuriales pour élargir mon réseau et mes compétences.",
-          "Partage de ressources structurées et sensibilisation à la cybersécurité.",
-          "Promotion de l'apprentissage pratique et collaboratif."
+          "Statut : Formation en cours (2025–2027)",
+          "Établissement : Cité des Métiers et des Compétences (CMC), Laâyoune",
+          "Option : Systèmes & Réseaux"
         ],
         "isFuture": false
       },
@@ -197,17 +164,14 @@
         "id": "future-goal",
         "period": "FUTUR",
         "icon": "compass",
-        "title": "Spécialiste en Cybersécurité & Infrastructure Digitale",
-        "institution": "Cap professionnel à long terme",
-        "summary": "Mon objectif à long terme est de bâtir une carrière au croisement de la cybersécurité, de l'infrastructure digitale et de l'intelligence artificielle, en concevant des environnements numériques sûrs, fiables et intelligents.",
-        "detailsTitle": "La suite ?",
+        "title": "Études d'ingénieur en Cybersécurité & Intelligence Artificielle",
+        "institution": "Futur – Progression académique envisagée",
+        "summary": "Mon ambition académique est de poursuivre mes études supérieures en cybersécurité et intelligence artificielle, avec l'objectif à long terme de devenir Ingénieur d’État.",
+        "detailsTitle": "Précision sur l'objectif",
         "details": [
-          "Cybersécurité avancée & Ethical Hacking",
-          "Sécurité de l'IA & Systèmes intelligents",
-          "Infrastructure Linux & Windows",
-          "Cloud & Virtualisation",
-          "Sécurité réseau & Automatisation",
-          "Développement de solutions technologiques concrètes"
+          "Progression académique envisagée — ni inscription actuelle ni diplôme obtenu",
+          "Domaines visés : Cybersécurité et Intelligence Artificielle",
+          "Objectif académique à long terme : Ingénieur d’État"
         ],
         "isFuture": true
       }
@@ -216,67 +180,85 @@
   "domains": {
     "kicker": "Axes actuels",
     "title": "Compétences techniques",
-    "subtitle": "Un aperçu honnête de ce que j'étudie, pratique en laboratoire, applique en projet et explore activement — sans pourcentages fictifs.",
+    "subtitle": "Structurées autour de ma 2e année de Technicien Spécialisé en Infrastructure Digitale (Systèmes & Réseaux) — en distinguant la pratique en lab/projet des cours actuels, sans pourcentages arbitraires.",
     "allFilter": "Toutes les catégories",
-    "exploringLabel": "Également en exploration",
-    "exploringItems": ["Agents IA", "Concepts RAG", "Prompt Engineering", "Sécurité assistée par IA", "IA responsable"],
-    "stageLegend": ["Expérience projet", "Pratiqué", "Étudié", "En exploration"],
+    "statusLabels": {
+      "practiced": "Pratiqué",
+      "studying": "En étude"
+    },
+    "statusLegend": {
+      "practiced": "Pratiqué en labs et projets",
+      "studying": "En cours d'étude (OFPPT 2e année)"
+    },
+    "curriculumLabel": "Programme OFPPT 2e année",
+    "curriculumModules": [
+      "Administration Windows",
+      "Administration Cloud",
+      "SDN",
+      "Administration Linux",
+      "Infrastructure réseau",
+      "Sécurité de l'infrastructure digitale"
+    ],
     "categories": [
       {
         "id": "systems",
         "title": "Administration systèmes",
-        "description": "Systèmes d'exploitation, annuaires, stockage résilient et environnements virtualisés.",
+        "description": "Serveurs Linux et Windows, annuaires, services réseau essentiels et stockage résilient.",
         "items": [
-          { "name": "Linux / Fedora", "stage": "Pratiqué" },
-          { "name": "Windows Server", "stage": "Étudié" },
-          { "name": "Active Directory", "stage": "Étudié" },
-          { "name": "RAID", "stage": "Expérience projet" },
-          { "name": "LVM", "stage": "Expérience projet" },
-          { "name": "Virtualisation", "stage": "Pratiqué" },
-          { "name": "Ligne de commande Linux", "stage": "Pratiqué" },
-          { "name": "Scripts Shell (Bash)", "stage": "Pratiqué" }
+          { "name": "Linux (Fedora, Ubuntu Server, fondamentaux RHEL)", "status": "practiced" },
+          { "name": "Windows Server", "status": "studying" },
+          { "name": "Active Directory", "status": "studying" },
+          { "name": "DNS, DHCP", "status": "studying" },
+          { "name": "RAID 5, LVM", "status": "practiced" }
         ]
       },
       {
         "id": "networking",
         "title": "Administration réseaux",
-        "description": "Routage, commutation, segmentation VLAN et adressage IPv4/IPv6.",
+        "description": "Adressage, commutation, routage dynamique, agrégation de liens, filtrage et interconnexion.",
         "items": [
-          { "name": "Routage et commutation", "stage": "Pratiqué" },
-          { "name": "VLANs", "stage": "Pratiqué" },
-          { "name": "IPv4 et IPv6", "stage": "Étudié" },
-          { "name": "OSPF", "stage": "Pratiqué" },
-          { "name": "BGP", "stage": "En exploration" },
-          { "name": "ACLs", "stage": "Pratiqué" },
-          { "name": "Fondamentaux VPN", "stage": "Étudié" }
+          { "name": "TCP/IP, IPv4, IPv6", "status": "studying" },
+          { "name": "VLAN, Trunking", "status": "practiced" },
+          { "name": "Routage statique, OSPF", "status": "practiced" },
+          { "name": "EtherChannel", "status": "studying" },
+          { "name": "NAT/PAT, ACL", "status": "practiced" },
+          { "name": "VPN IPsec", "status": "studying" }
+        ]
+      },
+      {
+        "id": "virtualization",
+        "title": "Virtualisation & Cloud",
+        "description": "Hyperviseurs, machines virtuelles, conteneurisation et fondamentaux de l'infrastructure cloud.",
+        "items": [
+          { "name": "VMware ESXi", "status": "practiced" },
+          { "name": "Machines virtuelles", "status": "practiced" },
+          { "name": "Docker, Docker Compose", "status": "practiced" },
+          { "name": "Fondamentaux d'infrastructure Cloud", "status": "studying" }
         ]
       },
       {
         "id": "security",
         "title": "Sécurité des infrastructures",
-        "description": "Fondamentaux défensifs, contrôle d'accès, supervision et laboratoires contrôlés.",
+        "description": "Segmentation, filtrage d'accès, bases du durcissement, déception défensive et fondamentaux sécurité.",
         "items": [
-          { "name": "Fondamentaux de sécurité réseau", "stage": "Étudié" },
-          { "name": "Contrôle d'accès", "stage": "Pratiqué" },
-          { "name": "Sécurité VPN", "stage": "Étudié" },
-          { "name": "Supervision réseau", "stage": "En exploration" },
-          { "name": "Sensibilisation sécurité", "stage": "Expérience projet" },
-          { "name": "Labs pratiques de cybersécurité", "stage": "Pratiqué" }
+          { "name": "Segmentation réseau", "status": "practiced" },
+          { "name": "Pare-feu & ACL", "status": "practiced" },
+          { "name": "Sécurité VPN", "status": "studying" },
+          { "name": "Fondamentaux de durcissement système", "status": "practiced" },
+          { "name": "Honeypot Cowrie", "status": "practiced" },
+          { "name": "Fondamentaux de sécurité d'infrastructure", "status": "studying" }
         ]
       },
       {
         "id": "tools",
-        "title": "Outils",
-        "description": "Outils de simulation, d'analyse, de virtualisation, de conteneurisation et de script.",
+        "title": "Scripts & Outils",
+        "description": "Ligne de commande, bases du scripting, simulation réseau et gestion de versions.",
         "items": [
-          { "name": "Cisco Packet Tracer", "stage": "Expérience projet" },
-          { "name": "Wireshark", "stage": "Pratiqué" },
-          { "name": "VMware ESXi", "stage": "Expérience projet" },
-          { "name": "Docker", "stage": "Expérience projet" },
-          { "name": "Python", "stage": "Expérience projet" },
-          { "name": "SQL", "stage": "Étudié" },
-          { "name": "PowerShell", "stage": "En exploration" },
-          { "name": "Git", "stage": "Expérience projet" }
+          { "name": "Fondamentaux Python", "status": "practiced" },
+          { "name": "Ligne de commande Linux", "status": "practiced" },
+          { "name": "Fondamentaux PowerShell", "status": "studying" },
+          { "name": "Cisco Packet Tracer", "status": "practiced" },
+          { "name": "Git & GitHub", "status": "practiced" }
         ]
       }
     ]

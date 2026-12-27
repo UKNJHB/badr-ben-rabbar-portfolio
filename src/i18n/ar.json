@@ -102,17 +102,17 @@
     ]
   },
   "journey": {
-    "kicker": "التكوين والمسار",
-    "title": "التكوين والمسار",
-    "subtitle": "من الأساس العلمي إلى مشاريع البنية التحتية الرقمية، وبناء المجتمع التقني، والطموحات المستقبلية في الأمن السيبراني والذكاء الاصطناعي.",
+    "kicker": "المسار الأكاديمي",
+    "title": "التعليم والتكوين",
+    "subtitle": "تدرّجي الأكاديمي من الأساس العلمي إلى تكويني الحالي في البنية التحتية الرقمية وطموحي المستقبلي لمواصلة الدراسة العليا.",
     "expandLabel": "عرض التفاصيل",
     "collapseLabel": "إخفاء التفاصيل",
-    "futureTag": "وجهة مستقبلية · هدف طويل المدى",
+    "currentBadge": "الآن",
+    "futureTag": "المستقبل – مسار أكاديمي مخطط",
     "types": {
       "education": "التعليم والتكوين",
-      "experience": "مشاريع وممارسة",
-      "community": "المجتمع والأنشطة",
-      "goal": "هدف طويل المدى"
+      "current": "التكوين الحالي",
+      "goal": "هدف أكاديمي مستقبلي"
     },
     "milestones": [
       {
@@ -149,47 +149,14 @@
         "id": "cmc-diploma",
         "period": "2025–2027",
         "icon": "server",
-        "title": "دبلوم تقني متخصص – البنية التحتية الرقمية (الأنظمة والشبكات)",
-        "institution": "مدينة المهن والكفاءات (CMC) · العيون، المغرب",
-        "summary": "تكوين تقني في سنته الأخيرة يركز على إدارة الأنظمة والشبكات والمحاكاة الافتراضية وأساسيات الأمن.",
-        "detailsTitle": "يركز التكوين التقني على:",
+        "title": "دبلوم تقني متخصص في البنية التحتية الرقمية",
+        "institution": "CMC · العيون، المغرب · تخصص: الأنظمة والشبكات",
+        "summary": "برنامج تكوين حالي يركز على البنية التحتية الرقمية وإدارة الأنظمة والشبكات والمحاكاة الافتراضية وأساسيات الأمن.",
+        "detailsTitle": "معلومات التكوين",
         "details": [
-          "إدارة الأنظمة (Linux وWindows Server)",
-          "البنية التحتية للشبكات والتوجيه والتبديل",
-          "المحاكاة الافتراضية وإدارة التخزين",
-          "أساسيات أمن الشبكات",
-          "إدارة البنية التحتية الرقمية"
-        ],
-        "isFuture": false
-      },
-      {
-        "id": "projects-2026",
-        "period": "2026–الآن",
-        "icon": "wrench",
-        "title": "بناء المشاريع واستكشاف التقنية",
-        "institution": "مشاريع عملية · مختبرات تقنية · تعلّم تطبيقي",
-        "summary": "تحويل المعرفة التقنية إلى خبرة عملية عبر مشاريع البنية التحتية وإدارة Linux ومختبرات الشبكات واستكشاف الأمن السيبراني وحلول الذكاء الاصطناعي.",
-        "detailsTitle": "أعمال مختارة:",
-        "details": [
-          "Clinic Suivi – حل لإدارة المهام الإدارية في العيادات.",
-          "NOOR – فكرة تقنية مساعدة للأشخاص ذوي الإعاقة البصرية.",
-          "Medical Network Infrastructure – مشروع شبكة طبية عبر Cisco Packet Tracer.",
-          "RAID 5 & LVM – إدارة تخزين Linux على نظام Fedora."
-        ],
-        "isFuture": false
-      },
-      {
-        "id": "mcs-2026",
-        "period": "2026–الآن",
-        "icon": "users",
-        "title": "بناء المجتمع والانخراط التقني",
-        "institution": "مؤسس ومدير المجتمع · MCS | Morocco Cyber Security",
-        "summary": "بناء مجتمع لتعلّم الأمن السيبراني ومشاركة الموارد التقنية وتشجيع التعلّم العملي والمساهمة في التوعية السيبرانية.",
-        "detailsTitle": "خارج قاعة الدراسة",
-        "details": [
-          "المشاركة في الفعاليات التقنية والهاكاثونات وورش العمل ومبادرات ريادة الأعمال لتوسيع المعرفة وشبكة العلاقات.",
-          "مشاركة موارد تعليمية منظمة والتوعية العملية بالأمن السيبراني.",
-          "تشجيع التعاون العملي بين الطلبة والمهتمين."
+          "الحالة: التكوين الحالي (2025–2027)",
+          "المؤسسة: مدينة المهن والكفاءات (CMC)، العيون",
+          "التخصص: الأنظمة والشبكات"
         ],
         "isFuture": false
       },
@@ -197,17 +164,14 @@
         "id": "future-goal",
         "period": "المستقبل",
         "icon": "compass",
-        "title": "أخصائي في الأمن السيبراني والبنية التحتية الرقمية",
-        "institution": "التوجّه المهني طويل المدى",
-        "summary": "هدفي طويل المدى هو بناء مسيرة مهنية عند تقاطع الأمن السيبراني والبنية التحتية الرقمية والذكاء الاصطناعي، عبر تطوير بيئات رقمية آمنة وموثوقة وذكية ومواصلة النمو من خلال المشاريع الواقعية والتعاون والتحديات التقنية.",
-        "detailsTitle": "ماذا بعد؟",
+        "title": "دراسات الهندسة في الأمن السيبراني والذكاء الاصطناعي",
+        "institution": "المستقبل – مسار أكاديمي مخطط",
+        "summary": "طموحي الأكاديمي هو مواصلة دراستي العليا في الأمن السيبراني والذكاء الاصطناعي، بهدف طويل المدى يتمثل في أن أصبح مهندس دولة (Ingénieur d’État).",
+        "detailsTitle": "توضيح الهدف الأكاديمي",
         "details": [
-          "الأمن السيبراني المتقدم والاختراق الأخلاقي",
-          "أمن الذكاء الاصطناعي والأنظمة الذكية",
-          "بنية Linux وWindows التحتية",
-          "الحوسبة السحابية والمحاكاة الافتراضية",
-          "أمن الشبكات والأتمتة",
-          "بناء حلول تقنية عملية"
+          "مسار أكاديمي مخطط — وليس تسجيلاً حالياً أو شهادة محصَّل عليها",
+          "المجالات المستهدفة: الأمن السيبراني والذكاء الاصطناعي",
+          "الهدف الأكاديمي طويل المدى: مهندس دولة (Ingénieur d’État)"
         ],
         "isFuture": true
       }
@@ -216,67 +180,85 @@
   "domains": {
     "kicker": "مجالات التركيز",
     "title": "المهارات التقنية",
-    "subtitle": "نظرة صادقة على ما أدرسه وأمارسه في المختبرات وأطبّقه في المشاريع وأستكشفه حالياً — دون نسب مئوية مصطنعة.",
+    "subtitle": "منظمة وفق مساري في السنة الثانية لتقني متخصص في البنية التحتية الرقمية (الأنظمة والشبكات) — مع تمييز واضح بين ما مارسته عملياً وما أدرسه حالياً، دون نسب مئوية مصطنعة.",
     "allFilter": "جميع الفئات",
-    "exploringLabel": "قيد الاستكشاف أيضاً",
-    "exploringItems": ["وكلاء الذكاء الاصطناعي", "مفاهيم RAG", "هندسة الأوامر", "الأمن المدعوم بالذكاء الاصطناعي", "الذكاء الاصطناعي المسؤول"],
-    "stageLegend": ["خبرة مشروع", "ممارسة", "دراسة", "استكشاف"],
+    "statusLabels": {
+      "practiced": "ممارسة",
+      "studying": "قيد الدراسة"
+    },
+    "statusLegend": {
+      "practiced": "ممارسة في المختبرات والمشاريع",
+      "studying": "قيد الدراسة (السنة الثانية OFPPT)"
+    },
+    "curriculumLabel": "منهاج السنة الثانية OFPPT",
+    "curriculumModules": [
+      "إدارة Windows",
+      "إدارة السحابة",
+      "SDN",
+      "إدارة Linux",
+      "البنية التحتية للشبكات",
+      "أمن البنية التحتية الرقمية"
+    ],
     "categories": [
       {
         "id": "systems",
         "title": "إدارة الأنظمة",
-        "description": "أنظمة التشغيل وخدمات الدليل وإدارة التخزين والمحاكاة الافتراضية.",
+        "description": "خوادم Linux وWindows وخدمات الدليل والخدمات الأساسية والتخزين المرن.",
         "items": [
-          { "name": "Linux / Fedora", "stage": "ممارسة" },
-          { "name": "Windows Server", "stage": "دراسة" },
-          { "name": "Active Directory", "stage": "دراسة" },
-          { "name": "RAID", "stage": "خبرة مشروع" },
-          { "name": "LVM", "stage": "خبرة مشروع" },
-          { "name": "المحاكاة الافتراضية", "stage": "ممارسة" },
-          { "name": "سطر أوامر Linux", "stage": "ممارسة" },
-          { "name": "برمجة Shell (Bash)", "stage": "ممارسة" }
+          { "name": "Linux (Fedora, Ubuntu Server, RHEL fundamentals)", "status": "practiced" },
+          { "name": "Windows Server", "status": "studying" },
+          { "name": "Active Directory", "status": "studying" },
+          { "name": "DNS, DHCP", "status": "studying" },
+          { "name": "RAID 5, LVM", "status": "practiced" }
         ]
       },
       {
         "id": "networking",
         "title": "إدارة الشبكات",
-        "description": "أساسيات التوجيه والتبديل وتقسيم VLAN وعنونة IPv4/IPv6.",
+        "description": "العنونة والتبديل والتوجيه الديناميكي وتجميع الروابط والتصفية والربط بين المواقع.",
         "items": [
-          { "name": "التوجيه والتبديل", "stage": "ممارسة" },
-          { "name": "VLANs", "stage": "ممارسة" },
-          { "name": "IPv4 وIPv6", "stage": "دراسة" },
-          { "name": "OSPF", "stage": "ممارسة" },
-          { "name": "BGP", "stage": "استكشاف" },
-          { "name": "ACLs", "stage": "ممارسة" },
-          { "name": "أساسيات VPN", "stage": "دراسة" }
+          { "name": "TCP/IP, IPv4, IPv6", "status": "studying" },
+          { "name": "VLAN, Trunking", "status": "practiced" },
+          { "name": "Static Routing, OSPF", "status": "practiced" },
+          { "name": "EtherChannel", "status": "studying" },
+          { "name": "NAT/PAT, ACL", "status": "practiced" },
+          { "name": "VPN IPsec", "status": "studying" }
+        ]
+      },
+      {
+        "id": "virtualization",
+        "title": "المحاكاة الافتراضية والسحابة",
+        "description": "برامج التشغيل الافتراضية والحاويات وأساسيات البنية التحتية السحابية.",
+        "items": [
+          { "name": "VMware ESXi", "status": "practiced" },
+          { "name": "Virtual Machines", "status": "practiced" },
+          { "name": "Docker, Docker Compose", "status": "practiced" },
+          { "name": "Cloud Infrastructure Fundamentals", "status": "studying" }
         ]
       },
       {
         "id": "security",
         "title": "أمن البنية التحتية",
-        "description": "الأساسيات الدفاعية والتحكم في الوصول والمراقبة والمختبرات المعزولة.",
+        "description": "تقسيم الشبكة والتحكم في الوصول وأساسيات التحصين والمصائد الدفاعية ومفاهيم الأمن.",
         "items": [
-          { "name": "أساسيات أمن الشبكات", "stage": "دراسة" },
-          { "name": "التحكم في الوصول", "stage": "ممارسة" },
-          { "name": "أمن VPN", "stage": "دراسة" },
-          { "name": "مراقبة الشبكات", "stage": "استكشاف" },
-          { "name": "التوعية الأمنية", "stage": "خبرة مشروع" },
-          { "name": "مختبرات أمن سيبراني عملية", "stage": "ممارسة" }
+          { "name": "Network Segmentation", "status": "practiced" },
+          { "name": "Firewall & ACL", "status": "practiced" },
+          { "name": "VPN Security", "status": "studying" },
+          { "name": "System Hardening Fundamentals", "status": "practiced" },
+          { "name": "Cowrie Honeypot", "status": "practiced" },
+          { "name": "Infrastructure Security Fundamentals", "status": "studying" }
         ]
       },
       {
         "id": "tools",
-        "title": "الأدوات",
-        "description": "أدوات المحاكاة والفحص والمحاكاة الافتراضية والحاويات والبرمجة النصية.",
+        "title": "البرمجة النصية والأدوات",
+        "description": "أدوات سطر الأوامر وأساسيات البرمجة النصية ومحاكاة الشبكات وإدارة الإصدارات.",
         "items": [
-          { "name": "Cisco Packet Tracer", "stage": "خبرة مشروع" },
-          { "name": "Wireshark", "stage": "ممارسة" },
-          { "name": "VMware ESXi", "stage": "خبرة مشروع" },
-          { "name": "Docker", "stage": "خبرة مشروع" },
-          { "name": "Python", "stage": "خبرة مشروع" },
-          { "name": "SQL", "stage": "دراسة" },
-          { "name": "PowerShell", "stage": "استكشاف" },
-          { "name": "Git", "stage": "خبرة مشروع" }
+          { "name": "Python Fundamentals", "status": "practiced" },
+          { "name": "Linux Command Line", "status": "practiced" },
+          { "name": "PowerShell Fundamentals", "status": "studying" },
+          { "name": "Cisco Packet Tracer", "status": "practiced" },
+          { "name": "Git & GitHub", "status": "practiced" }
         ]
       }
     ]

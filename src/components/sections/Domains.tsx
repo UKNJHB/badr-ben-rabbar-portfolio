@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Network, Server, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
+import {
+  BookOpen,
+  Cloud,
+  Network,
+  Server,
+  ShieldCheck,
+  Terminal,
+  type LucideIcon,
+} from "lucide-react";
 import { SectionHeading, revealProps } from "@/components/ui";
 import { ZelligeSectionBackdrop } from "@/components/ZelligeBackground";
 import type { Dictionary } from "@/lib/site";
@@ -12,9 +20,34 @@ type DomainsDict = Dictionary["domains"];
 const DOMAIN_ICONS: Record<string, LucideIcon> = {
   systems: Server,
   networking: Network,
+  virtualization: Cloud,
   security: ShieldCheck,
-  tools: Wrench,
+  tools: Terminal,
 };
+
+function statusStyles(status: string): string {
+  if (status === "practiced") {
+    return "border-[var(--accent-gold)]/50 bg-[var(--accent-gold-soft)]/55 text-[var(--text-primary)] dark:text-[var(--accent-gold)]";
+  }
+  return "border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]";
+}
+
+function StatusDot({ status }: { status: string }) {
+  if (status === "practiced") {
+    return (
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className="h-1.5 w-1.5 shrink-0 rounded-full border border-[var(--text-muted)]"
+    />
+  );
+}
 
 export default function Domains({ dict }: { dict: DomainsDict }) {
   const [selected, setSelected] = useState<string>("all");
@@ -23,6 +56,8 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
     selected === "all"
       ? dict.categories
       : dict.categories.filter((cat) => cat.id === selected);
+
+  const isFiltered = selected !== "all";
 
   return (
     <section
@@ -39,57 +74,87 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
             subtitle={dict.subtitle}
           />
 
-          {/* Interactive category filter controls */}
-          <div
-            role="tablist"
-            aria-label={dict.title}
-            className="scrollbar-none -mx-4 mb-10 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 lg:mb-12"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selected === "all"}
-              onClick={() => setSelected("all")}
-              className={`min-h-[40px] sm:min-h-[38px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
-                selected === "all"
-                  ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
-                  : "border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
+          {/* Compact learning status key */}
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-xs lg:mb-12">
+            <span
+              className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-medium ${statusStyles("practiced")}`}
             >
-              {dict.allFilter}
-            </button>
-            {dict.categories.map((cat) => {
-              const active = selected === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelected(cat.id)}
-                  className={`min-h-[40px] sm:min-h-[38px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
-                    active
-                      ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
-                      : "border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {cat.title}
-                </button>
-              );
-            })}
+              <StatusDot status="practiced" />
+              <span>{dict.statusLegend.practiced}</span>
+            </span>
+            <span
+              className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-medium ${statusStyles("studying")}`}
+            >
+              <StatusDot status="studying" />
+              <span>{dict.statusLegend.studying}</span>
+            </span>
           </div>
         </div>
 
-        {/* Balanced 2x2 grid for the 4 core technical skill categories */}
-        <div className="grid gap-6 md:grid-cols-2">
+        {/* Category filter tabs */}
+        <div
+          role="tablist"
+          aria-label={dict.title}
+          className="scrollbar-none -mx-4 mb-8 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selected === "all"}
+            onClick={() => setSelected("all")}
+            className={`min-h-[40px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-[38px] ${
+              selected === "all"
+                ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
+                : "border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            {dict.allFilter}
+          </button>
+          {dict.categories.map((cat) => {
+            const active = selected === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelected(cat.id)}
+                className={`min-h-[40px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-[38px] ${
+                  active
+                    ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {cat.title}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Balanced 5-category grid: 3 across on row 1, 2 equal cards on row 2 */}
+        <div
+          className={
+            isFiltered
+              ? "mx-auto max-w-2xl"
+              : "grid gap-6 md:grid-cols-2 lg:grid-cols-6"
+          }
+        >
           {visible.map((cat, idx) => {
             const Icon = DOMAIN_ICONS[cat.id] ?? Server;
+            const spanClass = isFiltered
+              ? ""
+              : idx < 3
+                ? "lg:col-span-2"
+                : "lg:col-span-3";
+            const tabletSpan =
+              !isFiltered && idx === 4 ? "md:col-span-2" : "";
+
             return (
               <motion.article
                 key={cat.id}
                 {...revealProps}
-                transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.2) }}
-                className="arch-card arch-card-hover flex h-full flex-col rounded-2xl p-6"
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.16) }}
+                className={`arch-card arch-card-hover flex h-full flex-col rounded-2xl p-5 sm:p-6 ${tabletSpan} ${spanClass}`}
               >
                 <div className="mb-4 flex items-start gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--bg-secondary)] text-[var(--accent-gold)]">
@@ -105,42 +170,52 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
                   </div>
                 </div>
 
-                {/* Clean hairline rows with honest learning-stage labels (zero percentages) */}
+                {/* Clean hairline rows with honest status indicators (no percentages) */}
                 <ul className="mt-2 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
-                  {cat.items.map((item) => (
-                    <li
-                      key={item.name}
-                      className="flex items-center justify-between gap-3 py-2.5 text-sm"
-                    >
-                      <span className="min-w-0 font-medium text-[var(--text-primary)]">
-                        {item.name}
-                      </span>
-                      <span className="shrink-0 text-xs font-medium whitespace-nowrap text-[var(--text-muted)]">
-                        {item.stage}
-                      </span>
-                    </li>
-                  ))}
+                  {cat.items.map((item) => {
+                    const label =
+                      item.status === "practiced"
+                        ? dict.statusLabels.practiced
+                        : dict.statusLabels.studying;
+
+                    return (
+                      <li
+                        key={item.name}
+                        className="flex items-center justify-between gap-3 py-2.5 text-sm"
+                      >
+                        <span
+                          dir="ltr"
+                          className="min-w-0 text-start font-medium text-[var(--text-primary)] [unicode-bidi:isolate]"
+                        >
+                          {item.name}
+                        </span>
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${statusStyles(item.status)}`}
+                        >
+                          <StatusDot status={item.status} />
+                          <span>{label}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </motion.article>
             );
           })}
         </div>
 
-        {/* Quiet honest footer preserving AI exploration topics & stage legend */}
-        <div className="mt-8 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
-          {dict.exploringItems && dict.exploringItems.length > 0 && (
-            <p className="leading-relaxed">
-              <span className="font-semibold text-[var(--text-primary)]">
-                {dict.exploringLabel}:
-              </span>{" "}
-              {dict.exploringItems.join(" · ")}
-            </p>
-          )}
-          {dict.stageLegend && dict.stageLegend.length > 0 && (
-            <p className="font-mono-tech shrink-0 text-[11px] opacity-85">
-              {dict.stageLegend.join(" · ")}
-            </p>
-          )}
+        {/* Quiet 2nd-year OFPPT curriculum strip */}
+        <div className="mt-8 flex flex-col gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 px-5 py-4 text-xs sm:flex-row sm:items-start sm:gap-4">
+          <div className="flex shrink-0 items-center gap-2 font-semibold text-[var(--text-primary)]">
+            <BookOpen
+              className="h-4 w-4 text-[var(--accent-gold)]"
+              aria-hidden="true"
+            />
+            <span>{dict.curriculumLabel}</span>
+          </div>
+          <p className="leading-relaxed text-[var(--text-secondary)]">
+            {dict.curriculumModules.join(" · ")}
+          </p>
         </div>
       </div>
     </section>

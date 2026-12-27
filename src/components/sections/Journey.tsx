@@ -14,8 +14,6 @@ import {
   Compass,
   GraduationCap,
   Server,
-  Users,
-  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
@@ -28,15 +26,12 @@ const ICON_MAP: Record<string, LucideIcon> = {
   graduation: GraduationCap,
   university: BookOpen,
   server: Server,
-  wrench: Wrench,
-  users: Users,
   compass: Compass,
 };
 
 function milestoneTypeKey(id: string, isFuture?: boolean): keyof JourneyDict["types"] {
   if (isFuture) return "goal";
-  if (id === "mcs-2026") return "community";
-  if (id === "projects-2026") return "experience";
+  if (id === "cmc-diploma") return "current";
   return "education";
 }
 
@@ -167,10 +162,9 @@ export default function Journey({ dict }: { dict: JourneyDict }) {
                           <div className="flex items-start justify-between gap-4">
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-[var(--accent-gold)]">
-                                <span className="font-mono-tech tracking-wider">
+                                <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-gold)]/55 bg-[var(--accent-gold-soft)] px-2 py-0.5 font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-gold)]">
                                   {m.period}
                                 </span>
-                                <span aria-hidden="true">·</span>
                                 <span className="font-medium text-[var(--text-secondary)]">
                                   {dict.futureTag}
                                 </span>
@@ -178,9 +172,11 @@ export default function Journey({ dict }: { dict: JourneyDict }) {
                               <h3 className="font-display mt-2 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
                                 {m.title}
                               </h3>
-                              <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
-                                {m.institution}
-                              </p>
+                              {m.institution && m.institution !== dict.futureTag && (
+                                <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
+                                  {m.institution}
+                                </p>
+                              )}
                             </div>
                             <ChevronDown
                               aria-hidden="true"
@@ -290,14 +286,31 @@ export default function Journey({ dict }: { dict: JourneyDict }) {
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-                              <span className="font-mono-tech font-semibold text-[var(--accent-gold)]">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                              <span
+                                dir="ltr"
+                                className="font-mono-tech font-semibold text-[var(--accent-gold)] [unicode-bidi:isolate]"
+                              >
                                 {m.period}
                               </span>
-                              <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>
-                              <span className="font-medium text-[var(--text-muted)]">
-                                {dict.types[milestoneTypeKey(m.id, m.isFuture)]}
-                              </span>
+                              {m.id === "cmc-diploma" ? (
+                                <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-gold)]/55 bg-[var(--accent-gold-soft)] px-2 py-0.5 font-mono-tech text-[10px] font-bold tracking-wider text-[var(--text-primary)] dark:text-[var(--accent-gold)]">
+                                  <span
+                                    aria-hidden="true"
+                                    className={`h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)] ${
+                                      reducedMotion ? "" : "animate-pulse"
+                                    }`}
+                                  />
+                                  {dict.currentBadge}
+                                </span>
+                              ) : (
+                                <>
+                                  <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>
+                                  <span className="font-medium text-[var(--text-muted)]">
+                                    {dict.types[milestoneTypeKey(m.id, m.isFuture)]}
+                                  </span>
+                                </>
+                              )}
                             </div>
                             <h3 className="font-display mt-1.5 text-base font-bold leading-snug text-[var(--text-primary)] sm:text-lg">
                               {m.title}
