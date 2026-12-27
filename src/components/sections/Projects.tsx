@@ -65,13 +65,19 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
           {primaryProjects.map((meta, idx) => {
             const copy = dict.list[meta.slug];
             const caseHref = `/${locale}/projects/${meta.slug}`;
+            const spanWide =
+              primaryProjects.length % 2 === 1 && idx === primaryProjects.length - 1;
+            const liveLabel =
+              "liveLabel" in copy && typeof copy.liveLabel === "string"
+                ? copy.liveLabel
+                : dict.labels.viewLive;
 
             return (
               <motion.article
                 key={meta.slug}
                 {...revealProps}
                 transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.2) }}
-                className="arch-card arch-card-hover group flex h-full flex-col overflow-hidden rounded-2xl"
+                className={`arch-card arch-card-hover group flex h-full flex-col overflow-hidden rounded-2xl ${spanWide ? "md:col-span-2" : ""}`}
               >
                 <Link href={caseHref} className="block border-b border-[var(--border-subtle)]">
                   <ProjectVisual
@@ -102,6 +108,12 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
                     </Link>
                   </h3>
 
+                  {"subtitle" in copy && typeof copy.subtitle === "string" && (
+                    <p className="mt-1 text-xs font-medium text-[var(--accent-gold)]">
+                      {copy.subtitle}
+                    </p>
+                  )}
+
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {copy.shortDesc}
                   </p>
@@ -118,6 +130,17 @@ export default function Projects({ dict, locale }: { dict: ProjectsDict; locale:
                       {dict.labels.viewDetails}
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5" aria-hidden="true" />
                     </Link>
+                    {meta.liveUrl && (
+                      <a
+                        href={meta.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-gold)] transition-colors hover:underline"
+                      >
+                        {liveLabel}
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5" aria-hidden="true" />
+                      </a>
+                    )}
                     {meta.linkedinUrl && (
                       <a
                         href={meta.linkedinUrl}

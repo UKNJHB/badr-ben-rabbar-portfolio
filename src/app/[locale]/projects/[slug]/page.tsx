@@ -139,7 +139,12 @@ export default async function ProjectDetailPage({
           <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {copy.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          {"subtitle" in copy && typeof copy.subtitle === "string" && (
+            <p className="font-display mt-3 text-lg font-medium text-[var(--accent-gold)] sm:text-xl">
+              {copy.subtitle}
+            </p>
+          )}
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
             {copy.shortDesc}
           </p>
 
@@ -152,7 +157,9 @@ export default async function ProjectDetailPage({
                   rel="noopener noreferrer"
                   className="btn-primary"
                 >
-                  {labels.viewLive}
+                  {"liveLabel" in copy && typeof copy.liveLabel === "string"
+                    ? copy.liveLabel
+                    : labels.viewLive}
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}

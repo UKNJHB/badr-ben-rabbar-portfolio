@@ -7,6 +7,7 @@ export const projectSlugs = [
   "clinic-suivi",
   "noor-smart-vision",
   "medical-network-infrastructure",
+  "universal-ai-workforce",
   "honeypot-infrastructure",
   "python-learning-lab",
 ] as const;
@@ -21,7 +22,7 @@ export interface ProjectMeta {
   statusKey: ProjectStatusKey;
   image?: string;
   imageFit?: "cover" | "contain";
-  imageBg?: "default" | "dark" | "light" | "indigo";
+  imageBg?: "default" | "dark" | "light" | "indigo" | "charcoal";
   gallery?: string[];
   imageIsEvidence: boolean;
   github?: string;
@@ -73,6 +74,17 @@ export const projects: ProjectMeta[] = [
     linkedinUrn: "urn:li:ugcPost:7425642668006744064",
   },
   {
+    slug: "universal-ai-workforce",
+    primary: true,
+    statusKey: "in_progress",
+    image: "/assets/projects/universal-ai-workforce.png",
+    imageFit: "contain",
+    imageBg: "charcoal",
+    imageIsEvidence: false,
+    github: "https://github.com/UKNJHB/universal-ai-workforce",
+    liveUrl: "https://udify.app/workflow/jWyIFM4ctM0cZtUv",
+  },
+  {
     slug: "honeypot-infrastructure",
     primary: false,
     statusKey: "completed",
@@ -120,10 +132,12 @@ export interface ExperienceMeta {
   imageFit?: "cover" | "contain";
   linkedinUrn?: string;
   secondaryLinkedinUrn?: string;
+  github?: string;
 }
 
 /**
  * Verified Snowflake URN mapping from uploaded LinkedIn PDF:
+ * - 7447321410701651968: EST Laâyoune Web Platform Development Challenge
  * - 7517939121693302784 (2026-10-19): LCOY Morocco 2026 4-day reflection
  * - 7517945888951119873 (2026-10-19): LCOY Morocco 2026 Official Delegate certificate (Page 1)
  * - 7518056413789847552 (2026-10-19): LCOY Mock COP representing Egypt (Page 7)
@@ -190,6 +204,31 @@ export const experiences: ExperienceMeta[] = [
     imagePosition: "object-[center_18%]",
     linkedinUrn: "urn:li:ugcPost:7517945888951119873",
     secondaryLinkedinUrn: "urn:li:ugcPost:7517939121693302784",
+  },
+  {
+    id: "est-laayoune-challenge-2026",
+    category: "hackathons",
+    image: "/assets/experiences/est-laayoune-challenge.png",
+    imageAspect: "landscape",
+    imagePosition: "object-center",
+    linkedinUrn: "urn:li:ugcPost:7447321410701651968",
+    github: "https://github.com/UKNJHB/EST.Laayoune",
+  },
+  {
+    id: "caedel-bootcamp-2025",
+    category: "entrepreneurship",
+    image: "/assets/experiences/caedel-bootcamp-2025.png",
+    imageAspect: "landscape",
+    imagePosition: "object-center",
+    linkedinUrn: "urn:li:ugcPost:7319735450049400832",
+  },
+  {
+    id: "public-speaking-lycee-2022",
+    category: "leadership",
+    image: "/assets/aistudio/image_498aad12.png",
+    imageAspect: "landscape",
+    imagePosition: "object-center",
+    linkedinUrn: "urn:li:ugcPost:7218143319556583424",
   },
 ];
 

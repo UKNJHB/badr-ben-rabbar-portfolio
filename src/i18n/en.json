@@ -44,6 +44,8 @@
     "ctaCv": "Download My CV",
     "ctaContact": "Get in touch",
     "availability": "Available for: Internships · Freelance Projects · Open Source Collaboration · Research Opportunities · Networking",
+    "internshipBadge": "Open to Internship Opportunities",
+    "internshipDate": "March 2027",
     "specialties": [
       "System Administration",
       "Network Administration",
@@ -449,6 +451,42 @@
         "contextNote": "Explore both the source code on GitHub and the live website at uknjhb.github.io/my-python-projects.",
         "technologies": ["Python", "Automation", "Games", "Algorithms", "Utilities", "Git"],
         "imageAlt": "Python Learning Projects banner by Badre Ben Rabbar"
+      },
+      "universal-ai-workforce": {
+        "title": "Universal AI Workforce",
+        "subtitle": "A 7-Agent AI Workforce with Independent Quality Assurance.",
+        "liveLabel": "Live Dify Prototype",
+        "category": "AI Agents / Workflow Automation",
+        "status": "Prototype",
+        "shortDesc": "A multi-agent AI workflow built with Dify that coordinates seven specialized AI agents to transform project ideas into structured, risk-checked execution plans with an independent PASS/FAIL QA Veto Gate.",
+        "problem": "Single-prompt AI outputs often mix unverified assumptions with execution and launch advice. Without a dedicated quality-assurance gate, teams risk acting on fabricated claims or publishing premature marketing copy.",
+        "objectives": [
+          "Coordinate seven specialized AI nodes sequentially inside a Dify Workflow DSL (YAML).",
+          "Enforce an independent PASS/FAIL review before any downstream marketing or launch output is produced.",
+          "Require a Human-in-the-Loop approval checklist and structured final reporting before taking action.",
+          "Support fast provider/model switching via a Python CLI script and optional local execution with Dify and Ollama."
+        ],
+        "keyFeatures": [
+          "1. Ops Planner — scope, constraints, and requirements",
+          "2. Market & Solutions Researcher — domain context and unverified-claim tagging",
+          "3. Business & Strategy Planner — realistic, prioritized strategy options",
+          "4. Execution Builder — actionable roadmap, calendar, and KPIs",
+          "5. QA & Reviewer — independent QA Auditor with strict PASS/FAIL verdict",
+          "QA Veto Gate (IF/ELSE) — routes FAIL directly to MARKETING BLOCKED BY QA GATE",
+          "6. Growth & Marketing Specialist — draft launch content (only if QA passes)",
+          "7. Memory & Reporter — structured final report & Human-in-the-Loop checklist",
+          "Dify workflow DSL (YAML) with local Dify + Ollama execution option",
+          "Python CLI script (scripts/switch_model.py) for bulk model/provider switching"
+        ],
+        "results": [
+          "Laâyoune healthcare clinic operations reference case study",
+          "NOOR Smart Glasses stress-test (FAIL blocks premature claims when evidence is missing)",
+          "MCS Weekly Threat Intelligence workflow concept (CVEs, CISA KEV & DGSSI bulletins)"
+        ],
+        "contribution": "Designed and authored the 7-agent Dify workflow YAML (universal_ai_workforce_medical_clinic.yml), the QA Veto Gate branching logic, the bulk model-switching Python CLI (scripts/switch_model.py), the documentation and validation checklists, and the interactive Dify Cloud prototype.",
+        "contextNote": "This project is an interactive prototype in progress—not a finished commercial product or production-scale deployment. The clinic, NOOR, and MCS examples are documented use cases and validation scenarios rather than independently certified production deployments. Verification note: the workflow YAML and live Dify canvas label node 7 '7. Memory & Reporter', while the repository README conceptually refers to this stage as 'Executive Synthesizer'; this portfolio uses the verified YAML/canvas name.",
+        "technologies": ["Dify", "AI Agents", "Python", "YAML", "Ollama", "Workflow Automation"],
+        "imageAlt": "Universal AI Workforce Dify workflow showing Start, all 7 agents (1. Ops Planner through 7. Memory & Reporter), the QA Veto Gate, the MARKETING BLOCKED BY QA GATE branch, and End"
       }
     }
   },
@@ -467,6 +505,7 @@
     "labels": {
       "viewPost": "View LinkedIn Post",
       "viewSecondPost": "View Reflection Post",
+      "viewGithub": "View Source Code",
       "readMore": "View Details",
       "close": "Close",
       "organizations": "Organizations",
@@ -475,6 +514,28 @@
       "photoCaption": "Original photograph from LinkedIn publication"
     },
     "items": {
+      "caedel-bootcamp-2025": {
+        "title": "Innovative Projects Support Program – CAEDEL",
+        "categoryLabel": "Entrepreneurship Training / Innovation Program",
+        "role": "Participant",
+        "date": "April 18–19, 2025",
+        "location": "Innovation Hub, Marrakech, Morocco",
+        "summary": "Participated in a two-day training program organized by CAEDEL in collaboration with experienced professionals, focused on innovation, entrepreneurship, and developing viable projects.",
+        "details": "The program covered Design Thinking & Creative Thinking (Tarik Zahrane), Scientific Research to Marketing (Ilyas Azzioui), Business Model Development (Younes Ennaciri), and Pitching & Presentation Skills (Oumaima Banouar). This was my second participation in a startup project competition (such as Future Pioneers with my team at the time), strengthening my entrepreneurial mindset and project development approach.",
+        "organizations": ["CAEDEL", "Innovation Hub Marrakech"],
+        "imageAlt": "CAEDEL Innovative Projects Support Program bootcamp in Marrakech"
+      },
+      "est-laayoune-challenge-2026": {
+        "title": "EST Laâyoune – Web Platform Development Challenge",
+        "categoryLabel": "Hackathons & Competitions",
+        "role": "Participant & Developer",
+        "date": "April 2026",
+        "location": "EST Laâyoune, Morocco",
+        "summary": "Participated in a two-day challenge to develop a modern web platform for École Supérieure de Technologie de Laâyoune (EST Laâyoune), representing CMC Laâyoune.",
+        "details": "Examined the repository source code and architecture (Next.js App Router, Tailwind CSS, Zustand, TanStack Query, and master prompt documentation) during the two-day challenge. Focused on AI-assisted development and prompt engineering, analytical review of existing institutional platforms, security-oriented thinking, and independent technical problem-solving.",
+        "organizations": ["EST Laâyoune", "CMC Laâyoune"],
+        "imageAlt": "EST Laâyoune web platform development challenge workspace and participants"
+      },
       "masterclass-ai-2026": {
         "title": "MasterClass AI – L'IA, de l'outil au système",
         "categoryLabel": "Conferences & Events",
@@ -552,6 +613,17 @@
         "details": "Grateful to Youth Organization For International Cooperation (YOFIC), Association Aïcha, and Foundation Dar Si Hmad for the conference. Built lasting connections with youth from across Morocco and strengthened my commitment to impact-driven innovation.",
         "organizations": ["LCOY Morocco", "Youth Organization For International Cooperation (YOFIC)", "Association Aïcha", "Foundation Dar Si Hmad"],
         "imageAlt": "Badre Ben Rabbar receiving his Official Delegate Certificate of Participation at LCOY Morocco 2026 in Guelmim"
+      },
+      "public-speaking-lycee-2022": {
+        "title": "Public Speaking & Self-Discipline Experience",
+        "categoryLabel": "Youth Leadership & Personal Development",
+        "role": "Public Speaker",
+        "date": "March 2022",
+        "location": "Lycée Hassan II · Laâyoune, Morocco",
+        "summary": "Delivered a public speaking presentation on self-discipline and personal growth before a large school audience, marking an unforgettable early milestone in public communication.",
+        "details": "\"Public speaker. Is the best thing to grow yourself. I pass a best experience that I never forget, is to speak before many people.\" In March 2022 at Lycée Hassan II, I shared ideas on self-discipline (الانضباط الذاتي) and personal development. Speaking publicly and connecting with an audience strengthened my confidence and communication skills.",
+        "organizations": ["Lycée Hassan II"],
+        "imageAlt": "Badre Ben Rabbar delivering a public speaking presentation on self-discipline (الانضباط الذاتي) at Lycée Hassan II in March 2022"
       }
     }
   },
@@ -690,6 +762,11 @@
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
     "cvLabel": "Download My CV",
+    "internship": {
+      "badge": "Open to Internship Opportunities",
+      "description": "Seeking an internship starting March 2027 in Systems & Networks Administration, IT Infrastructure, or Cybersecurity.",
+      "cta": "Send an internship inquiry"
+    },
     "form": {
       "name": "Name",
       "namePlaceholder": "Your name",

@@ -484,6 +484,21 @@ h4 {
   }
 }
 
+@keyframes softGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(198, 161, 91, 0.2);
+    border-color: rgba(198, 161, 91, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(209, 174, 104, 0.6);
+    border-color: rgba(209, 174, 104, 0.9);
+  }
+}
+
+.internship-badge-glow {
+  animation: softGlow 3.5s ease-in-out infinite;
+}
+
 .scrollbar-none {
   scrollbar-width: none;
 }

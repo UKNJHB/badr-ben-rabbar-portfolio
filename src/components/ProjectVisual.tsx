@@ -20,7 +20,7 @@ export default function ProjectVisual({
   imageAlt: string;
   imageIsEvidence: boolean;
   imageFit?: "cover" | "contain";
-  imageBg?: "default" | "dark" | "light" | "indigo";
+  imageBg?: "default" | "dark" | "light" | "indigo" | "charcoal";
   placeholderNote: string;
   evidenceNote: string;
   compact?: boolean;
@@ -29,25 +29,40 @@ export default function ProjectVisual({
     const bgClass =
       imageBg === "dark"
         ? "bg-[#121B22]"
+        : imageBg === "charcoal"
+        ? "bg-[#1D1D20]"
         : imageBg === "light"
         ? "bg-[#F1F2F4]"
         : imageBg === "indigo"
         ? "bg-[#48539D]"
         : "bg-[var(--bg-secondary)]";
+    const isWorkflowCanvas = imageBg === "charcoal";
     return (
       <figure className={`relative overflow-hidden ${bgClass}`}>
-        <div className={compact ? "h-[210px] w-full overflow-hidden sm:h-[225px]" : "aspect-[16/9] max-h-[420px] w-full overflow-hidden"}>
+        <div
+          className={
+            compact
+              ? isWorkflowCanvas
+                ? "w-full overflow-hidden py-3 sm:py-4"
+                : "h-[210px] w-full overflow-hidden sm:h-[225px]"
+              : isWorkflowCanvas
+              ? "w-full overflow-hidden"
+              : "aspect-[16/9] max-h-[420px] w-full overflow-hidden"
+          }
+        >
           <img
             src={image}
             alt={imageAlt}
             loading="lazy"
             referrerPolicy="no-referrer"
-            className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-              imageIsEvidence
-                ? "object-contain bg-[#0B132B] p-2"
+            className={`w-full transition-transform duration-500 ease-out ${
+              isWorkflowCanvas
+                ? "h-auto max-h-[520px] object-contain"
+                : imageIsEvidence
+                ? "h-full object-contain bg-[#0B132B] p-2 group-hover:scale-[1.03]"
                 : imageFit === "contain"
-                ? "object-contain p-2"
-                : "object-cover object-center"
+                ? "h-full object-contain p-2 group-hover:scale-[1.03]"
+                : "h-full object-cover object-center group-hover:scale-[1.03]"
             }`}
           />
         </div>

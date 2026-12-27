@@ -75,12 +75,27 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="min-w-0"
           >
-            <div className="mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[var(--text-secondary)]">
+            <div className="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[var(--text-secondary)]">
               <ZelligeStarMark className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
               <span className="font-medium text-[var(--accent-gold)]">{dict.location}</span>
               <span aria-hidden="true">·</span>
               <span className="font-medium text-[var(--text-primary)]">{dict.name}</span>
             </div>
+
+            <a
+              href="#contact"
+              className="internship-badge-glow mb-5 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-soft)]/55 px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)]"
+            >
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
+              />
+              <span>{dict.internshipBadge}</span>
+              <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>
+              <span className="font-semibold text-[var(--accent-gold)]">
+                {dict.internshipDate}
+              </span>
+            </a>
 
             <h1 className="font-display text-[clamp(2.25rem,4.6vw,3.85rem)] leading-[1.08] font-bold tracking-tight text-[var(--text-primary)]">
               {dict.headline}

@@ -3,7 +3,7 @@
 import emailjs from "@emailjs/browser";
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Check, CheckCircle2, Copy, Download, ExternalLink, Eye, Loader2, Mail, MapPin, Send, AlertCircle } from "lucide-react";
+import { Check, CheckCircle2, Copy, Download, ExternalLink, Eye, Loader2, Mail, MapPin, Send, AlertCircle, ArrowRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { SectionHeading, revealProps } from "@/components/ui";
 import { ZelligeSectionBackdrop } from "@/components/ZelligeBackground";
@@ -75,6 +75,33 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
               title={dict.title}
               subtitle={dict.description}
             />
+
+            <div className="rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-soft)]/35 px-5 py-4">
+              <p className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
+                />
+                <span>{dict.internship.badge}</span>
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {dict.internship.description}
+              </p>
+              <a
+                href="#contact-form"
+                onClick={() => {
+                  const nameInput = document.getElementById("cf-name") as HTMLInputElement | null;
+                  if (nameInput) window.setTimeout(() => nameInput.focus(), 200);
+                }}
+                className="group mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)] hover:underline"
+              >
+                <span>{dict.internship.cta}</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
 
             <div className="arch-card overflow-hidden rounded-2xl">
               <dl className="divide-y divide-[var(--border-subtle)] text-sm">

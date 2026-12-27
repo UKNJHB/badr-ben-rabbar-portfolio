@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
-import { LinkedinIcon } from "@/components/BrandIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { SectionHeading, revealProps } from "@/components/ui";
 import { ZelligeSectionBackdrop } from "@/components/ZelligeBackground";
 import {
@@ -136,14 +136,26 @@ function ExperienceModal({
             </p>
           )}
 
-          {(meta.linkedinUrn || meta.secondaryLinkedinUrn) && (
+          {(meta.linkedinUrn || meta.secondaryLinkedinUrn || meta.github) && (
             <div className="flex flex-wrap gap-3 border-t border-[var(--border-subtle)] pt-5">
+              {meta.github && (
+                <a
+                  href={meta.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  {labels.viewGithub || "View Source Code"}
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
               {meta.linkedinUrn && (
                 <a
                   href={linkedinPostUrl(meta.linkedinUrn)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary"
+                  className={meta.github ? "btn-secondary" : "btn-primary"}
                 >
                   <LinkedinIcon className="h-4 w-4" />
                   {labels.viewPost}
@@ -302,6 +314,18 @@ export default function Experiences({ dict }: { dict: ExperiencesDict }) {
                     >
                       {dict.labels.readMore}
                     </button>
+                    {meta.github && (
+                      <a
+                        href={meta.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)] hover:underline"
+                      >
+                        <GithubIcon className="h-3.5 w-3.5" />
+                        {dict.labels.viewGithub || "View Source Code"}
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
                     {meta.linkedinUrn && (
                       <a
                         href={linkedinPostUrl(meta.linkedinUrn)}
