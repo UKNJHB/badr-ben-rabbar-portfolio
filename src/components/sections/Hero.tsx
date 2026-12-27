@@ -92,11 +92,11 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
 
             {/* Accessible animated rotating phrases */}
             <div
-              className="mt-4 h-7 overflow-hidden"
+              className="mt-4 min-h-7 overflow-hidden sm:h-7"
               aria-live="polite"
               aria-atomic="true"
             >
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.p
                   key={phraseIndex}
                   initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
@@ -118,7 +118,7 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
               )}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-x-2.5 gap-y-3">
               <a href="#projects" className="btn-primary btn-explore-glow group">
                 {dict.ctaProjects}
                 <ArrowDownRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
@@ -137,7 +137,7 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
                 <Download className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
                 {dict.ctaCv}
               </a>
-              <a href="#contact" className="btn-secondary group">
+              <a href="#contact" className="btn-gold-ghost group">
                 {dict.ctaContact}
                 <ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent-gold)] transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
               </a>

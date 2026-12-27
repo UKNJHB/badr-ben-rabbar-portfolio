@@ -270,7 +270,11 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                       if (messageError) setMessageError(false);
                     }}
                     placeholder={dict.form.messagePlaceholder}
-                    className="w-full resize-y rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent-gold)]"
+                    className={`w-full resize-y rounded-lg border bg-[var(--bg-secondary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] ${
+                      messageError
+                        ? "border-red-500/70 focus:border-red-600 dark:border-red-400/70 dark:focus:border-red-400"
+                        : "border-[var(--border-subtle)] focus:border-[var(--accent-gold)]"
+                    }`}
                   />
                   {messageError && (
                     <p

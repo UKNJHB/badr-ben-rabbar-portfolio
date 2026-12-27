@@ -339,7 +339,7 @@
       "noor-smart-vision": {
         "title": "NOOR – Smart Vision Assistant",
         "category": "Assistive Technology · AI · Innovation",
-        "status": "Concept / In Development",
+        "status": "In Progress",
         "shortDesc": "NOOR is an assistive technology concept aimed at supporting people with visual impairments through intelligent vision assistance and accessible technology.",
         "problem": "Everyday navigation, text reading, and environmental awareness still present major accessibility barriers for people living with visual impairments.",
         "objectives": [
@@ -449,7 +449,7 @@
       "python-learning-lab": {
         "title": "Python Learning Lab",
         "category": "Programming · Projects & Website",
-        "status": "Ongoing Learning Repository",
+        "status": "Completed",
         "shortDesc": "A growing collection of Python projects demonstrating problem-solving, automation, game development, algorithms, utilities, and programming fundamentals.",
         "problem": "Building fluency in Python requires steady hands-on practice across automation, algorithms, interactive games, and everyday utilities.",
         "objectives": [

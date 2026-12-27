@@ -129,8 +129,12 @@ export default async function ProjectDetailPage({
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-[var(--text-muted)]">
             <StatusBadge statusKey={meta.statusKey} label={badgeLabel} />
             <span>{copy.category}</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-[var(--accent-gold)]">{copy.status}</span>
+            {copy.status.trim().toLowerCase() !== badgeLabel.trim().toLowerCase() && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="text-[var(--accent-gold)]">{copy.status}</span>
+              </>
+            )}
           </div>
           <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {copy.title}

@@ -116,15 +116,15 @@ function NavbarSpecialtyRotator({ specialties = [] }: { specialties?: string[] }
   const current = specialties[index] || specialties[0] || "";
 
   return (
-    <div className="h-4 overflow-hidden max-w-[125px] min-[400px]:max-w-[170px] sm:max-w-[240px]" aria-live="polite">
-      <AnimatePresence mode="wait">
+    <div className="h-4 overflow-hidden max-w-[144px] min-[400px]:max-w-[180px] sm:max-w-[240px]" aria-live="polite">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={index}
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -5 }}
           transition={{ duration: reducedMotion ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="block font-mono-tech text-[10px] sm:text-[11px] font-semibold text-[var(--accent-gold)] tracking-wide truncate"
+          className="block font-mono-tech text-[9.5px] min-[400px]:text-[10.5px] sm:text-[11px] font-semibold text-[var(--accent-gold)] tracking-wide truncate"
         >
           {current}
         </motion.span>
@@ -168,10 +168,10 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
         <Link
           href={`/${locale}#home`}
-          className="group flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap"
+          className="group flex min-w-0 shrink-0 items-center gap-2 whitespace-nowrap sm:gap-2.5"
           onClick={() => setOpen(false)}
         >
-          <BrandLogo className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10" />
+          <BrandLogo className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105 min-[400px]:h-9 min-[400px]:w-9 sm:h-10 sm:w-10" />
           <div className="flex flex-col min-w-0">
             <span className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)] sm:text-base leading-tight">
               Badre<span className="hidden min-[420px]:inline"> Ben Rabbar</span>

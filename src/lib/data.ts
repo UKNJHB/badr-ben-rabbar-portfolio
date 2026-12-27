@@ -55,7 +55,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: "noor-smart-vision",
     primary: true,
-    statusKey: "concept",
+    statusKey: "in_progress",
     image: "/assets/aistudio/image_2ee52425.png",
     imageFit: "contain",
     imageBg: "dark",
@@ -84,7 +84,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: "python-learning-lab",
     primary: false,
-    statusKey: "in_progress",
+    statusKey: "completed",
     image: "/assets/aistudio/image_f57448ed.png",
     imageFit: "contain",
     imageBg: "indigo",
