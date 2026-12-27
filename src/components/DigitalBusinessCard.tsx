@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import {
   AnimatePresence,
   motion,
@@ -9,20 +14,15 @@ import {
   useSpring,
 } from "framer-motion";
 import {
+  ChevronDown,
   CreditCard,
-  ExternalLink,
   FileText,
-  Globe,
   Image as ImageIcon,
   Layers,
-  Mail,
-  Maximize2,
-  Minimize2,
   RotateCw,
   UserPlus,
   X,
 } from "lucide-react";
-import { LinkedinIcon } from "@/components/BrandIcons";
 import type { Dictionary } from "@/lib/site";
 
 type CardDict = Dictionary["businessCard"];
@@ -34,7 +34,7 @@ const CARD_COMBINED_PNG = "/assets/business-card/combined.png";
 
 const MOTION_EASE = [0.16, 1, 0.3, 1] as const;
 
-function triggerBlobOrFileDownload(url: string, filename: string) {
+function triggerDownload(url: string, filename: string) {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
@@ -45,15 +45,14 @@ function triggerBlobOrFileDownload(url: string, filename: string) {
 }
 
 export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isMinimized, setIsMinimized] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
+  // null = responsive default (full card on sm+, tiny circular icon on mobile < 640px) with zero SSR/hydration flash
+  const [overrideMinimized, setOverrideMinimized] = useState<boolean | null>(null);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [showPngMenu, setShowPngMenu] = useState(false);
   const [backToTopVisible, setBackToTopVisible] = useState(false);
   const reducedMotion = useReducedMotion();
-  const closeModalBtnRef = useRef<HTMLButtonElement>(null);
 
-  // Restrained 3D tilt for desktop/tablet floating card
+  // Subtle 3D tilt for pointer hover
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
   const rotateX = useSpring(rawRotateX, { stiffness: 190, damping: 24 });
@@ -64,8 +63,8 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rawRotateY.set(px * 10);
-    rawRotateX.set(-py * 10);
+    rawRotateY.set(px * 8);
+    rawRotateX.set(-py * 8);
   };
 
   const handleTiltLeave = () => {
@@ -73,7 +72,7 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
     rawRotateY.set(0);
   };
 
-  // Match ScrollEnhancements threshold (scrollY > 480) so we never collide with Back-to-Top
+  // Keep ScrollEnhancements threshold (scrollY > 480) clear of the Back-to-Top button
   useEffect(() => {
     const onScroll = () => {
       setBackToTopVisible(window.scrollY > 480);
@@ -83,27 +82,27 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Accessible modal focus management, Escape key, and body scroll lock
-  useEffect(() => {
-    if (!isOpen) return;
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    closeModalBtnRef.current?.focus();
+  const handleMinimize = () => {
+    setShowPngMenu(false);
+    setOverrideMinimized(true);
+  };
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+  const handleRestore = () => {
+    setOverrideMinimized(false);
+  };
 
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = prevOverflow;
-      previouslyFocused?.focus();
-    };
-  }, [isOpen]);
+  const handleCardFlip = (target?: EventTarget | null) => {
+    if (target instanceof Element && target.closest("a")) return;
+    setIsFlipped((prev) => !prev);
+  };
 
-  if (isDismissed) return null;
+  const handleCardKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (e.target instanceof Element && e.target.closest("a")) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setIsFlipped((prev) => !prev);
+    }
+  };
 
   const handleDownloadVcf = () => {
     const vcard = [
@@ -121,391 +120,319 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
     ].join("\r\n");
     const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
     const url = URL.createObjectURL(blob);
-    triggerBlobOrFileDownload(url, "Badre_Ben_Rabbar.vcf");
+    triggerDownload(url, "Badre_Ben_Rabbar.vcf");
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  const handleDownloadPdf = () => {
+    triggerDownload(CARD_PDF_URL, "Badre_Ben_Rabbar_Business_Card.pdf");
+  };
+
   const handleDownloadFrontPng = () => {
-    triggerBlobOrFileDownload(CARD_FRONT_PNG, "Badre_Ben_Rabbar_Card_Front.png");
+    triggerDownload(CARD_FRONT_PNG, "Badre_Ben_Rabbar_Card_Front.png");
+    setShowPngMenu(false);
   };
 
   const handleDownloadBackPng = () => {
-    triggerBlobOrFileDownload(CARD_BACK_PNG, "Badre_Ben_Rabbar_Card_Back.png");
+    triggerDownload(CARD_BACK_PNG, "Badre_Ben_Rabbar_Card_Back.png");
+    setShowPngMenu(false);
   };
 
   const handleDownloadCombinedPng = () => {
-    triggerBlobOrFileDownload(CARD_COMBINED_PNG, "Badre_Ben_Rabbar_Card_Front_Back.png");
+    triggerDownload(CARD_COMBINED_PNG, "Badre_Ben_Rabbar_Card_Front_Back.png");
+    setShowPngMenu(false);
   };
 
-  const handleDownloadPdf = () => {
-    triggerBlobOrFileDownload(CARD_PDF_URL, "Badre_Ben_Rabbar_Business_Card.pdf");
-  };
+  const circularButton = (
+    <motion.button
+      key="minimized-circle"
+      type="button"
+      data-card-restore="true"
+      onClick={handleRestore}
+      aria-label={dict.title}
+      title={dict.title}
+      aria-expanded={false}
+      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.72 }}
+      animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72 }}
+      transition={
+        reducedMotion
+          ? { duration: 0 }
+          : { duration: 0.2, ease: MOTION_EASE }
+      }
+      whileHover={reducedMotion ? undefined : { scale: 1.07 }}
+      whileTap={reducedMotion ? undefined : { scale: 0.94 }}
+      className="grid h-11 w-11 place-items-center rounded-full border border-[#e0b254]/75 bg-[#031427] text-[#e0b254] shadow-[0_10px_28px_-6px_rgba(3,20,39,0.65)] transition-colors hover:border-[#e0b254] hover:bg-[#071f3b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+    >
+      <CreditCard className="h-4 w-4" aria-hidden="true" />
+    </motion.button>
+  );
 
-  const openModalToSide = (flipped: boolean) => {
-    setIsFlipped(flipped);
-    setIsOpen(true);
-  };
-
-  return (
-    <>
-      {/* Floating entry point — lifts smoothly above Back-to-Top when scrolled */}
-      <motion.aside
-        aria-label={dict.title}
-        animate={{ y: backToTopVisible ? -58 : 0 }}
+  const expandedCard = (
+    <motion.div
+      key="expanded-card"
+      data-card-expanded="true"
+      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.88, y: 8 }}
+      animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.86, y: 8 }}
+      transition={{ duration: reducedMotion ? 0 : 0.2, ease: MOTION_EASE }}
+      onPointerMove={handleTiltMove}
+      onPointerLeave={handleTiltLeave}
+      style={{ perspective: 1000 }}
+      className="w-[min(264px,calc(100vw-2rem))] sm:w-[244px] lg:w-[264px]"
+    >
+      {/* Ambient float on inner wrapper so parent AnimatePresence exit is cleanly finite */}
+      <motion.div
+        animate={reducedMotion ? undefined : { y: [0, -2.5, 0] }}
         transition={
           reducedMotion
-            ? { duration: 0 }
-            : { duration: 0.28, ease: MOTION_EASE }
+            ? undefined
+            : { duration: 6, repeat: Infinity, ease: "easeInOut" }
         }
-        className="fixed end-4 bottom-5 z-40 sm:end-6 sm:bottom-6 print:hidden"
+        style={
+          reducedMotion
+            ? undefined
+            : { rotateX, rotateY, transformStyle: "preserve-3d" }
+        }
+        className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--bg-card)]/95 p-2 shadow-[0_16px_40px_-12px_rgba(3,20,39,0.45)] backdrop-blur-md transition-[border-color,box-shadow] duration-200 hover:border-[var(--accent-gold)] hover:shadow-[0_18px_44px_-12px_rgba(198,161,91,0.3)]"
       >
-        {/* Mobile (< 640px): Compact icon trigger so main content is never obscured */}
-        <div className="sm:hidden">
-          <button
-            type="button"
-            onClick={() => openModalToSide(false)}
-            aria-label={dict.title}
-            title={dict.title}
-            className="flex h-11 items-center gap-2 rounded-xl border border-[var(--accent-gold)]/55 bg-[#031427] px-3.5 text-xs font-semibold text-[#f8fafc] shadow-[0_10px_28px_-8px_rgba(3,20,39,0.65)] transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
-          >
-            <CreditCard className="h-4 w-4 text-[#e0b254]" aria-hidden="true" />
-            <span>{dict.tooltip}</span>
-          </button>
-        </div>
-
-        {/* Tablet & Desktop (>= 640px): Discreet floating miniature physical business card */}
-        <div className="hidden sm:block">
-          <AnimatePresence mode="wait">
-            {!isMinimized ? (
-              <motion.div
-                key="floating-card"
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
-                animate={
-                  reducedMotion
-                    ? { opacity: 1 }
-                    : {
-                        opacity: 1,
-                        y: [0, -3, 0],
-                        scale: 1,
-                      }
-                }
-                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.95 }}
-                transition={{
-                  y: reducedMotion
-                    ? undefined
-                    : { duration: 6, repeat: Infinity, ease: "easeInOut" },
-                  opacity: { duration: 0.25, ease: MOTION_EASE },
-                  scale: { duration: 0.25, ease: MOTION_EASE },
-                }}
-                onPointerMove={handleTiltMove}
-                onPointerLeave={handleTiltLeave}
-                style={{ perspective: 900 }}
-                className="group relative w-[216px] lg:w-[248px]"
-              >
-                <motion.div
-                  style={
-                    reducedMotion
-                      ? undefined
-                      : { rotateX, rotateY, transformStyle: "preserve-3d" }
-                  }
-                  className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--bg-card)]/95 p-2 shadow-[0_14px_38px_-12px_rgba(3,20,39,0.42)] backdrop-blur-md transition-[border-color,box-shadow] duration-200 hover:border-[var(--accent-gold)] hover:shadow-[0_18px_42px_-12px_rgba(198,161,91,0.32)]"
-                >
-                  {/* Top utility bar with Minimize and Dismiss */}
-                  <div className="mb-1.5 flex items-center justify-between gap-2 px-0.5">
-                    <span className="font-mono-tech truncate text-[10px] font-semibold tracking-wider text-[var(--accent-gold)]">
-                      {dict.tooltip} · {dict.dimensions}
-                    </span>
-                    <div className="flex shrink-0 items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => setIsMinimized(true)}
-                        aria-label={dict.minimize}
-                        title={dict.minimize}
-                        className="grid h-6 w-6 place-items-center rounded-md text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
-                      >
-                        <Minimize2 className="h-3 w-3" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setIsDismissed(true)}
-                        aria-label={dict.close}
-                        title={dict.close}
-                        className="grid h-6 w-6 place-items-center rounded-md text-[var(--text-secondary)] transition-colors hover:bg-rose-500/15 hover:text-rose-500 focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
-                      >
-                        <X className="h-3 w-3" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Exact 90x50mm (9:5) physical card preview surface */}
-                  <button
-                    type="button"
-                    onClick={() => openModalToSide(false)}
-                    aria-label={dict.expand}
-                    dir="ltr"
-                    className="relative block aspect-[9/5] w-full overflow-hidden rounded-lg border border-[#c6a15b]/40 bg-[#031427] shadow-inner transition-transform duration-200 group-hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
-                  >
-                    <img
-                      src={CARD_FRONT_PNG}
-                      alt={dict.frontAlt}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
-
-                  {/* Quiet single-row action strip */}
-                  <div className="mt-2 flex items-center justify-between gap-2 px-0.5 text-[11px] font-semibold">
-                    <button
-                      type="button"
-                      onClick={handleDownloadVcf}
-                      className="inline-flex items-center gap-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
-                    >
-                      <UserPlus className="h-3 w-3 text-[var(--accent-gold)]" aria-hidden="true" />
-                      <span>.vcf</span>
-                    </button>
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => openModalToSide(true)}
-                        className="inline-flex items-center gap-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
-                      >
-                        <RotateCw className="h-3 w-3" aria-hidden="true" />
-                        <span>{dict.back}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => openModalToSide(false)}
-                        className="inline-flex items-center gap-1 text-[var(--accent-gold)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
-                      >
-                        <Maximize2 className="h-3 w-3" aria-hidden="true" />
-                        <span>{dict.expand}</span>
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-            ) : (
-              /* Minimized compact button */
-              <motion.button
-                key="minimized-pill"
-                type="button"
-                onClick={() => setIsMinimized(false)}
-                aria-label={dict.title}
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.2, ease: MOTION_EASE }}
-                className="flex h-11 items-center gap-2 rounded-xl border border-[var(--accent-gold)]/55 bg-[#031427] px-3.5 text-xs font-semibold text-[#f8fafc] shadow-lg transition-colors hover:border-[#e0b254] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
-              >
-                <CreditCard className="h-4 w-4 text-[#e0b254]" aria-hidden="true" />
-                <span>{dict.tooltip}</span>
-              </motion.button>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.aside>
-
-      {/* Expanded Interactive 3D Business Card Modal */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.2 }}
-            onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060f1e]/80 p-4 backdrop-blur-md"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="card-modal-title"
-          >
-            <motion.div
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.95, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 14 }}
-              transition={{ duration: reducedMotion ? 0 : 0.25, ease: MOTION_EASE }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)] shadow-2xl sm:p-7"
+        {/* Slim utility bar: current side + Flip button + X minimize */}
+        <div className="mb-1.5 flex items-center justify-between gap-2 px-0.5">
+          <span className="font-mono-tech truncate text-[10px] font-semibold tracking-wider text-[var(--accent-gold)]">
+            {isFlipped ? dict.back : dict.front}
+          </span>
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setIsFlipped((v) => !v)}
+              aria-label={dict.flip}
+              title={dict.flip}
+              className="inline-flex h-6 items-center gap-1 rounded-md px-1.5 text-[10px] font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
             >
-              {/* Modal header */}
-              <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-                <div className="min-w-0">
-                  <h2 id="card-modal-title" className="font-display text-lg font-bold text-[var(--text-primary)]">
-                    {dict.title}
-                  </h2>
-                  <p className="mt-0.5 text-xs font-medium text-[var(--accent-gold)]">
-                    {isFlipped ? dict.back : dict.front} · {dict.dimensions}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsFlipped((v) => !v)}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
-                  >
-                    <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{dict.flip}</span>
-                  </button>
-                  <button
-                    ref={closeModalBtnRef}
-                    type="button"
-                    onClick={() => setIsOpen(false)}
-                    aria-label={dict.close}
-                    className="grid h-9 w-9 place-items-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
-                  >
-                    <X className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
+              <RotateCw className="h-3 w-3" aria-hidden="true" />
+              <span>{dict.flip}</span>
+            </button>
+            <button
+              type="button"
+              data-card-minimize="true"
+              onClick={handleMinimize}
+              aria-label={dict.minimize}
+              title={dict.minimize}
+              className="grid h-6 w-6 place-items-center rounded-md text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
 
-              {/* 3D Flip Stage (exact 90x50mm = 9:5 physical proportions, LTR-locked artwork) */}
-              <div className="my-5" style={{ perspective: 1400 }}>
-                <motion.div
-                  dir="ltr"
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setIsFlipped((v) => !v)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setIsFlipped((v) => !v);
-                    }
-                  }}
-                  aria-label={dict.flip}
-                  animate={
-                    reducedMotion
-                      ? undefined
-                      : { rotateY: isFlipped ? 180 : 0 }
-                  }
-                  transition={
-                    reducedMotion
-                      ? { duration: 0 }
-                      : { duration: 0.65, ease: MOTION_EASE }
-                  }
-                  style={{ transformStyle: "preserve-3d" }}
-                  className="relative aspect-[9/5] w-full cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-gold)]"
-                >
-                  {/* FRONT SIDE — exact PDF artwork */}
-                  <div
-                    style={{
-                      backfaceVisibility: "hidden",
-                      opacity: reducedMotion ? (isFlipped ? 0 : 1) : 1,
-                    }}
-                    className="absolute inset-0 overflow-hidden rounded-xl border border-[#c6a15b]/50 bg-[#031427] shadow-[0_18px_40px_-14px_rgba(3,20,39,0.55)]"
-                  >
-                    <img
-                      src={CARD_FRONT_PNG}
-                      alt={dict.frontAlt}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover select-none"
-                      draggable={false}
-                    />
-                  </div>
+        {/* Main interactive 90x50mm (9:5) 3D Flip Card — click card directly to flip Front <-> Back */}
+        <div style={{ perspective: 1100 }}>
+          <motion.div
+            dir="ltr"
+            role="button"
+            tabIndex={0}
+            onClick={(e) => handleCardFlip(e.target)}
+            onKeyDown={handleCardKeyDown}
+            aria-label={`${dict.title} — ${isFlipped ? dict.back : dict.front}. ${dict.flip}`}
+            aria-pressed={isFlipped}
+            animate={
+              reducedMotion
+                ? undefined
+                : { rotateY: isFlipped ? 180 : 0 }
+            }
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : { duration: 0.65, ease: MOTION_EASE }
+            }
+            style={{ transformStyle: "preserve-3d" }}
+            className="relative aspect-[9/5] w-full cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+          >
+            {/* FRONT SIDE — exact original PDF artwork */}
+            <div
+              aria-hidden={isFlipped}
+              style={{
+                backfaceVisibility: "hidden",
+                opacity: reducedMotion ? (isFlipped ? 0 : 1) : 1,
+              }}
+              className={`absolute inset-0 overflow-hidden rounded-lg border border-[#c6a15b]/45 bg-[#031427] shadow-inner ${
+                isFlipped ? "pointer-events-none" : "pointer-events-auto"
+              }`}
+            >
+              <img
+                src={CARD_FRONT_PNG}
+                alt={dict.frontAlt}
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover select-none"
+                draggable={false}
+              />
+            </div>
 
-                  {/* BACK SIDE — exact PDF artwork with untouched scannable QR code */}
-                  <div
-                    style={{
-                      backfaceVisibility: "hidden",
-                      transform: reducedMotion ? undefined : "rotateY(180deg)",
-                      opacity: reducedMotion ? (isFlipped ? 1 : 0) : 1,
-                    }}
-                    className="absolute inset-0 overflow-hidden rounded-xl border border-[#c6a15b]/50 bg-[#031427] shadow-[0_18px_40px_-14px_rgba(3,20,39,0.55)]"
-                  >
-                    <img
-                      src={CARD_BACK_PNG}
-                      alt={dict.backAlt}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover select-none"
-                      draggable={false}
-                    />
-                  </div>
-                </motion.div>
-              </div>
+            {/* BACK SIDE — exact original PDF artwork with clickable LinkedIn, Portfolio & Email hotspots */}
+            <div
+              aria-hidden={!isFlipped}
+              style={{
+                backfaceVisibility: "hidden",
+                transform: reducedMotion ? undefined : "rotateY(180deg)",
+                opacity: reducedMotion ? (isFlipped ? 1 : 0) : 1,
+              }}
+              className={`absolute inset-0 overflow-hidden rounded-lg border border-[#c6a15b]/45 bg-[#031427] shadow-inner ${
+                isFlipped ? "pointer-events-auto" : "pointer-events-none"
+              }`}
+            >
+              <img
+                src={CARD_BACK_PNG}
+                alt={dict.backAlt}
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover select-none"
+                draggable={false}
+              />
 
-              {/* Direct interactive contact actions matching the card back */}
-              <div className="mb-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-y border-[var(--border-subtle)] py-3 text-xs">
-                <a
-                  href={`mailto:${dict.email}`}
-                  dir="ltr"
-                  className="inline-flex max-w-full items-center gap-1.5 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-gold)]"
-                >
-                  <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
-                  <span className="truncate">{dict.email}</span>
-                </a>
-                <a
-                  href={dict.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  dir="ltr"
-                  className="inline-flex max-w-full items-center gap-1.5 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-gold)]"
-                >
-                  <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
-                  <span className="truncate">{dict.websiteDisplay}</span>
-                  <ExternalLink className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />
-                </a>
-                <a
-                  href={dict.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  dir="ltr"
-                  className="inline-flex max-w-full items-center gap-1.5 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-gold)]"
-                >
-                  <LinkedinIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)]" />
-                  <span className="truncate">{dict.linkedinDisplay}</span>
-                  <ExternalLink className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />
-                </a>
-              </div>
+              {/* Aligned transparent clickable hotspots over the Back side's original contact rows */}
+              <a
+                href={dict.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={isFlipped ? 0 : -1}
+                aria-label={`LinkedIn: ${dict.linkedinDisplay}`}
+                title={`LinkedIn: ${dict.linkedinDisplay}`}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+                className="absolute top-[47.5%] left-[8%] h-[10%] w-[32%] rounded-sm transition-colors hover:bg-[#d1ae68]/15 hover:ring-1 hover:ring-[#d1ae68]/65 focus-visible:bg-[#d1ae68]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0b254]"
+              />
 
-              {/* Real working exports: Print-ready PDF, Front PNG, Back PNG, Combined PNG, and vCard */}
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  className="btn-primary w-full text-xs"
-                >
-                  <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{dict.downloadPdf}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleDownloadVcf}
-                  className="btn-secondary w-full text-xs"
-                >
-                  <UserPlus className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
-                  <span>{dict.downloadVcf}</span>
-                </button>
-              </div>
+              <a
+                href={dict.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={isFlipped ? 0 : -1}
+                aria-label={dict.websiteDisplay}
+                title={dict.websiteDisplay}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+                className="absolute top-[59.5%] left-[8%] h-[9.5%] w-[32.5%] rounded-sm transition-colors hover:bg-[#d1ae68]/15 hover:ring-1 hover:ring-[#d1ae68]/65 focus-visible:bg-[#d1ae68]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0b254]"
+              />
 
-              <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <a
+                href={`mailto:${dict.email}`}
+                tabIndex={isFlipped ? 0 : -1}
+                aria-label={dict.email}
+                title={dict.email}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+                className="absolute top-[70%] left-[8%] h-[10.5%] w-[45%] rounded-sm transition-colors hover:bg-[#d1ae68]/15 hover:ring-1 hover:ring-[#d1ae68]/65 focus-visible:bg-[#d1ae68]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0b254]"
+              />
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Compact PNG export options drawer */}
+        <AnimatePresence initial={false}>
+          {showPngMenu && (
+            <motion.div
+              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+              transition={{ duration: reducedMotion ? 0 : 0.18, ease: MOTION_EASE }}
+              className="overflow-hidden"
+            >
+              <div className="mt-2 grid grid-cols-1 gap-1 border-t border-[var(--border-subtle)] pt-2">
                 <button
                   type="button"
                   onClick={handleDownloadFrontPng}
-                  className="btn-secondary w-full px-3 text-xs"
+                  className="flex min-h-[28px] w-full items-center gap-1.5 rounded-md px-2 py-1 text-start text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
                 >
-                  <ImageIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
-                  <span>{dict.downloadFrontPng}</span>
+                  <ImageIcon className="h-3 w-3 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
+                  <span className="truncate">{dict.downloadFrontPng}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadBackPng}
-                  className="btn-secondary w-full px-3 text-xs"
+                  className="flex min-h-[28px] w-full items-center gap-1.5 rounded-md px-2 py-1 text-start text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
                 >
-                  <ImageIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
-                  <span>{dict.downloadBackPng}</span>
+                  <ImageIcon className="h-3 w-3 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
+                  <span className="truncate">{dict.downloadBackPng}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadCombinedPng}
-                  className="btn-secondary w-full px-3 text-xs"
+                  className="flex min-h-[28px] w-full items-center gap-1.5 rounded-md px-2 py-1 text-start text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
                 >
-                  <Layers className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
-                  <span>{dict.downloadCombinedPng}</span>
+                  <Layers className="h-3 w-3 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
+                  <span className="truncate">{dict.downloadCombinedPng}</span>
                 </button>
               </div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          )}
+        </AnimatePresence>
+
+        {/* Quiet single-row download strip: Print-ready PDF · vCard · PNG options */}
+        <div className="mt-2 flex items-center justify-between gap-1.5 border-t border-[var(--border-subtle)] pt-2 text-[11px] font-semibold">
+          <button
+            type="button"
+            onClick={handleDownloadPdf}
+            title={dict.downloadPdf}
+            aria-label={dict.downloadPdf}
+            className="inline-flex min-h-[28px] items-center gap-1 rounded-md px-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
+          >
+            <FileText className="h-3 w-3 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
+            <span>PDF</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleDownloadVcf}
+            title={dict.downloadVcf}
+            aria-label={dict.downloadVcf}
+            className="inline-flex min-h-[28px] items-center gap-1 rounded-md px-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
+          >
+            <UserPlus className="h-3 w-3 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
+            <span>.vcf</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowPngMenu((v) => !v)}
+            aria-expanded={showPngMenu}
+            className={`inline-flex min-h-[28px] items-center gap-1 rounded-md px-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)] ${
+              showPngMenu
+                ? "bg-[var(--bg-secondary)] text-[var(--accent-gold)]"
+                : "text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--accent-gold)]"
+            }`}
+          >
+            <ImageIcon className="h-3 w-3 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
+            <span>PNG</span>
+            <ChevronDown
+              className={`h-3 w-3 shrink-0 transition-transform duration-150 ${
+                showPngMenu ? "rotate-180" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+
+  return (
+    <motion.aside
+      aria-label={dict.title}
+      animate={{ y: backToTopVisible ? -58 : 0 }}
+      transition={
+        reducedMotion
+          ? { duration: 0 }
+          : { duration: 0.28, ease: MOTION_EASE }
+      }
+      className="fixed end-4 bottom-5 z-40 sm:end-6 sm:bottom-6 print:hidden"
+    >
+      {overrideMinimized === null ? (
+        <>
+          <div className="sm:hidden">{circularButton}</div>
+          <div className="hidden sm:block">{expandedCard}</div>
+        </>
+      ) : (
+        <AnimatePresence mode="wait" initial={false}>
+          {overrideMinimized ? circularButton : expandedCard}
+        </AnimatePresence>
+      )}
+    </motion.aside>
   );
 }
