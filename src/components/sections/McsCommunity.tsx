@@ -24,7 +24,7 @@ export default function McsCommunity({ dict }: { dict: McsDict }) {
       <div className="relative z-[1] mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           {/* Official MCS community logo card */}
-          <motion.div {...revealProps} className="mx-auto w-full max-w-[340px]">
+          <motion.div {...revealProps} className="mx-auto w-full min-w-0 max-w-[340px]">
             <div className="overflow-hidden rounded-2xl border border-[#D1AE68]/30 bg-white p-6 shadow-2xl">
               <img
                 src={MCS_LOGO_PATH}
@@ -43,7 +43,7 @@ export default function McsCommunity({ dict }: { dict: McsDict }) {
           </motion.div>
 
           {/* Community identity & focus pillars */}
-          <motion.div {...revealProps} transition={{ duration: 0.5, delay: 0.08 }}>
+          <motion.div {...revealProps} transition={{ duration: 0.5, delay: 0.08 }} className="min-w-0">
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wider text-[#D1AE68]">
               <ZelligeStarMark className="h-3.5 w-3.5 shrink-0" />
               <span>{dict.kicker}</span>

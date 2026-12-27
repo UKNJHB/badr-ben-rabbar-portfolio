@@ -203,7 +203,7 @@ export default async function ProjectDetailPage({
           {/* Concise case-study section quick-jump index */}
           <nav
             aria-label={copy.title}
-            className="scrollbar-none mt-8 flex gap-2 overflow-x-auto border-t border-b border-[var(--border-subtle)] py-3 sm:flex-wrap"
+            className="mt-8 flex flex-wrap gap-2 border-t border-b border-[var(--border-subtle)] py-3"
           >
             {quickLinks.map((item) => (
               <a

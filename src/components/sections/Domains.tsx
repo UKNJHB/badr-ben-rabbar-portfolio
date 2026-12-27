@@ -95,7 +95,7 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
         <div
           role="tablist"
           aria-label={dict.title}
-          className="scrollbar-none -mx-4 mb-8 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+          className="mb-8 flex flex-wrap gap-2"
         >
           <button
             type="button"

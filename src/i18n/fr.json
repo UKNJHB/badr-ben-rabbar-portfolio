@@ -789,5 +789,31 @@
     "connect": "Réseaux",
     "rights": "© 2027 Badre Ben Rabbar. Tous droits réservés.",
     "location": "Laâyoune, Maroc"
+  },
+  "businessCard": {
+    "title": "Carte de visite numérique",
+    "tooltip": "Carte de visite",
+    "dimensions": "90 × 50 mm",
+    "front": "Recto",
+    "back": "Verso",
+    "flip": "Retourner",
+    "expand": "Aperçu",
+    "minimize": "Minimiser",
+    "close": "Fermer",
+    "downloadVcf": "vCard (.vcf)",
+    "downloadFrontPng": "PNG Recto",
+    "downloadBackPng": "PNG Verso",
+    "downloadCombinedPng": "PNG Recto & Verso",
+    "downloadPdf": "PDF Prêt à imprimer",
+    "name": "Badre Ben Rabbar",
+    "role": "Digital Infrastructure (Systems & Networks)",
+    "specialty": "Cybersecurity · AI-assisted Security · Automation",
+    "email": "badre.benrabbar@gmail.com",
+    "website": "https://badrsec.vercel.app/",
+    "websiteDisplay": "badrsec.vercel.app",
+    "linkedin": "https://www.linkedin.com/in/badre-ben-rabbar-21b1a8284/",
+    "linkedinDisplay": "Badre Ben Rabbar",
+    "frontAlt": "Recto de la carte de visite officielle de Badre Ben Rabbar avec emblème bouclier et circuits dorés, Digital Infrastructure (Systems & Networks)",
+    "backAlt": "Verso de la carte de visite officielle de Badre Ben Rabbar avec LinkedIn, badrsec.vercel.app, badre.benrabbar@gmail.com, MOROCCO et QR code"
   }
 }

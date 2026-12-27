@@ -18,11 +18,11 @@ type HeroDict = Dictionary["hero"];
 
 const PORTRAIT_ORBS = [
   { label: "AI", className: "-top-4 start-4 sm:-top-5 sm:-start-6", delay: 0, drift: -5 },
-  { label: "Cybersecurity", className: "top-6 -end-3 sm:top-8 sm:-end-10", delay: 0.06, drift: 6 },
-  { label: "Automation", className: "top-1/2 -start-4 -translate-y-1/2 sm:-start-14", delay: 0.12, drift: -6 },
-  { label: "Networks", className: "top-[58%] -end-3 sm:-end-12", delay: 0.18, drift: 5 },
-  { label: "Linux", className: "-bottom-3 start-8 sm:-bottom-5 sm:-start-4", delay: 0.24, drift: -4 },
-  { label: "Cloud", className: "-bottom-3 end-8 sm:-bottom-5 sm:-end-4", delay: 0.3, drift: 4 },
+  { label: "Cybersecurity", className: "top-6 -end-1 sm:top-8 sm:-end-10", delay: 0.06, drift: 6 },
+  { label: "Automation", className: "top-1/2 -start-1 -translate-y-1/2 sm:-start-14", delay: 0.12, drift: -6 },
+  { label: "Networks", className: "top-[58%] -end-1 sm:-end-12", delay: 0.18, drift: 5 },
+  { label: "Linux", className: "-bottom-3 start-6 sm:-bottom-5 sm:-start-4", delay: 0.24, drift: -4 },
+  { label: "Cloud", className: "-bottom-3 end-6 sm:-bottom-5 sm:-end-4", delay: 0.3, drift: 4 },
 ] as const;
 
 export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict }) {
@@ -159,8 +159,8 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
             </div>
 
             {dict.availability && (
-              <div className="mt-6 flex items-center gap-2.5 text-xs text-[var(--text-secondary)] sm:text-sm">
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <div className="mt-6 flex items-start gap-2.5 text-xs text-[var(--text-secondary)] sm:text-sm">
+                <span className="relative mt-1.5 flex h-2.5 w-2.5 shrink-0">
                   {!reducedMotion && (
                     <motion.span
                       animate={{ scale: [1, 1.6, 1], opacity: [0.8, 0.2, 0.8] }}
@@ -170,7 +170,7 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
                   )}
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-gold)]" />
                 </span>
-                <span className="font-medium tracking-tight">
+                <span className="min-w-0 font-medium tracking-tight">
                   {dict.availability}
                 </span>
               </div>
@@ -192,7 +192,7 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: HeroDict 
             }}
             onClick={() => setShowOrbs((v) => !v)}
             style={{ perspective: 1000 }}
-            className="relative mx-auto w-full max-w-[400px] cursor-pointer lg:max-w-[420px]"
+            className="relative mx-auto w-full min-w-0 max-w-[400px] cursor-pointer lg:max-w-[420px]"
           >
             {/* Soft animated golden halo anchored directly behind the portrait */}
             <div

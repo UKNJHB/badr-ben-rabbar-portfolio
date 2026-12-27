@@ -214,7 +214,7 @@ export default function Experiences({ dict }: { dict: ExperiencesDict }) {
         <div
           role="tablist"
           aria-label={dict.title}
-          className="scrollbar-none -mx-4 mb-10 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+          className="mb-10 flex flex-wrap gap-2"
         >
           {FILTER_ORDER.map((cat) => {
             const active = filter === cat;

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import LangSetter from "@/components/LangSetter";
 import GlobalCursorGlow from "@/components/GlobalCursorGlow";
 import ScrollEnhancements from "@/components/ScrollEnhancements";
+import DigitalBusinessCard from "@/components/DigitalBusinessCard";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -38,6 +39,7 @@ export default async function LocaleLayout({
         {children}
       </main>
       <Footer locale={locale as Locale} dict={dict} />
+      <DigitalBusinessCard dict={dict.businessCard} />
     </LangSetter>
   );
 }

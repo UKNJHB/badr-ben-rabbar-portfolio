@@ -69,14 +69,14 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
       <div className="relative z-[1] mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
           {/* Left: Verified contact channels */}
-          <motion.div {...revealProps} className="space-y-8">
+          <motion.div {...revealProps} className="min-w-0 space-y-8">
             <SectionHeading
               kicker={dict.kicker}
               title={dict.title}
               subtitle={dict.description}
             />
 
-            <div className="rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-soft)]/35 px-5 py-4">
+            <div className="rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-soft)]/35 px-4 py-4 sm:px-5">
               <p className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
                 <span
                   aria-hidden="true"
@@ -105,24 +105,25 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
 
             <div className="arch-card overflow-hidden rounded-2xl">
               <dl className="divide-y divide-[var(--border-subtle)] text-sm">
-                <div className="flex items-center justify-between gap-4 px-5 py-4">
+                <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4">
                   <dt className="flex shrink-0 items-center gap-2 text-[var(--text-secondary)]">
-                    <MapPin className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />
+                    <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
                     {dict.locationLabel}
                   </dt>
-                  <dd className="min-w-0 truncate text-end font-medium text-[var(--text-primary)]">{dict.location}</dd>
+                  <dd className="min-w-0 flex-1 truncate text-end font-medium text-[var(--text-primary)]">{dict.location}</dd>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 px-5 py-4">
+                <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4">
                   <dt className="flex shrink-0 items-center gap-2 text-[var(--text-secondary)]">
-                    <Mail className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
                     {dict.emailLabel}
                   </dt>
-                  <dd className="min-w-0 overflow-hidden text-end">
+                  <dd className="min-w-0 flex-1 overflow-hidden text-end">
                     {emailRevealed ? (
                       <div className="flex items-center justify-end gap-2">
                         <a
                           href={`mailto:${buildEmail()}`}
+                          dir="ltr"
                           className="min-w-0 truncate font-semibold text-[var(--accent-gold)] hover:underline"
                         >
                           {buildEmail()}
@@ -145,10 +146,10 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                       <button
                         type="button"
                         onClick={() => setEmailRevealed(true)}
-                        className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold)]"
+                        className="inline-flex min-h-[36px] max-w-full items-center justify-end gap-1.5 text-end text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-gold)]"
                       >
-                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        {dict.revealEmail}
+                        <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{dict.revealEmail}</span>
                       </button>
                     )}
                     <span className="sr-only" aria-live="polite">
@@ -157,16 +158,17 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                   </dd>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 px-5 py-4">
+                <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4">
                   <dt className="flex shrink-0 items-center gap-2 text-[var(--text-secondary)]">
-                    <LinkedinIcon className="h-4 w-4 text-[var(--accent-gold)]" />
+                    <LinkedinIcon className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
                     {dict.linkedinLabel}
                   </dt>
-                  <dd className="min-w-0 overflow-hidden text-end">
+                  <dd className="min-w-0 flex-1 overflow-hidden text-end">
                     <a
                       href={socials.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
+                      dir="ltr"
                       aria-label={`${dict.linkedinLabel} (${dict.opensInNewTab})`}
                       className="inline-flex max-w-full items-center gap-1.5 font-semibold text-[var(--accent-gold)] hover:underline"
                     >
@@ -176,16 +178,17 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                   </dd>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 px-5 py-4">
+                <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4">
                   <dt className="flex shrink-0 items-center gap-2 text-[var(--text-secondary)]">
-                    <GithubIcon className="h-4 w-4 text-[var(--accent-gold)]" />
+                    <GithubIcon className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
                     {dict.githubLabel}
                   </dt>
-                  <dd className="min-w-0 overflow-hidden text-end">
+                  <dd className="min-w-0 flex-1 overflow-hidden text-end">
                     <a
                       href={socials.github}
                       target="_blank"
                       rel="noopener noreferrer"
+                      dir="ltr"
                       aria-label={`${dict.githubLabel} (${dict.opensInNewTab})`}
                       className="inline-flex max-w-full items-center gap-1.5 font-semibold text-[var(--accent-gold)] hover:underline"
                     >
@@ -203,18 +206,18 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
                 download="Badre Ben Rabbar CV.pdf"
                 hrefLang={locale}
                 lang={locale}
-                className="btn-secondary"
+                className="btn-secondary max-w-full"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                {dict.cvLabel}
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{dict.cvLabel}</span>
               </a>
               {availability && (
-                <div className="flex items-center gap-2.5 pt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
-                  <span className="relative flex h-2.5 w-2.5 shrink-0">
+                <div className="flex items-start gap-2.5 pt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
+                  <span className="relative mt-1.5 flex h-2.5 w-2.5 shrink-0">
                     <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-gold)] opacity-75 animate-ping motion-reduce:animate-none" />
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-gold)]" />
                   </span>
-                  <span className="font-medium tracking-tight">
+                  <span className="min-w-0 font-medium tracking-tight">
                     {availability}
                   </span>
                 </div>
@@ -223,8 +226,8 @@ export default function Contact({ locale, dict, availability }: { locale: Locale
           </motion.div>
 
           {/* Right: Clean accessible contact form */}
-          <motion.div {...revealProps} transition={{ duration: 0.5, delay: 0.08 }}>
-            <div className="arch-card rounded-2xl p-6 sm:p-8">
+          <motion.div {...revealProps} transition={{ duration: 0.5, delay: 0.08 }} className="min-w-0">
+            <div className="arch-card rounded-2xl p-5 sm:p-8">
               <form id="contact-form" onSubmit={onSubmit} className="space-y-5" aria-label={dict.title}>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>

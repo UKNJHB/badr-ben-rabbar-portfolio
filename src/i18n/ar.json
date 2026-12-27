@@ -789,5 +789,31 @@
     "connect": "الروابط",
     "rights": "© 2027 بدر بن ربار. جميع الحقوق محفوظة.",
     "location": "العيون، المغرب"
+  },
+  "businessCard": {
+    "title": "البطاقة المهنية الرقمية",
+    "tooltip": "البطاقة المهنية",
+    "dimensions": "90 × 50 مم",
+    "front": "الوجه الأمامي",
+    "back": "الوجه الخلفي",
+    "flip": "قلب البطاقة",
+    "expand": "معاينة البطاقة",
+    "minimize": "تصغير",
+    "close": "إغلاق البطاقة",
+    "downloadVcf": "جهة اتصال (.vcf)",
+    "downloadFrontPng": "PNG الوجه",
+    "downloadBackPng": "PNG الظهر",
+    "downloadCombinedPng": "PNG الوجهين معاً",
+    "downloadPdf": "PDF جاهز للطباعة",
+    "name": "Badre Ben Rabbar",
+    "role": "Digital Infrastructure (Systems & Networks)",
+    "specialty": "Cybersecurity · AI-assisted Security · Automation",
+    "email": "badre.benrabbar@gmail.com",
+    "website": "https://badrsec.vercel.app/",
+    "websiteDisplay": "badrsec.vercel.app",
+    "linkedin": "https://www.linkedin.com/in/badre-ben-rabbar-21b1a8284/",
+    "linkedinDisplay": "Badre Ben Rabbar",
+    "frontAlt": "الوجه الأمامي لبطاقة العمل الرسمية لبدر بن ربار مع شعار الدرع الذهبي والمسارات الإلكترونية",
+    "backAlt": "الوجه الخلفي لبطاقة العمل الرسمية لبدر بن ربار ويتضمن LinkedIn و badrsec.vercel.app و badre.benrabbar@gmail.com ورمز QR"
   }
 }

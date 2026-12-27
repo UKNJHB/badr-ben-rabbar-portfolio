@@ -87,7 +87,7 @@ function LocaleSwitch({ locale, ariaLabel }: { locale: Locale; ariaLabel: string
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}
-          className={`rounded-md px-2 py-1 whitespace-nowrap transition-colors ${
+          className={`rounded-md px-1.5 py-1 min-[380px]:px-2 whitespace-nowrap transition-colors ${
             l === locale
               ? "bg-[var(--navy-solid)] text-[var(--on-navy)] dark:bg-[var(--accent-gold)] dark:text-[var(--on-gold)]"
               : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -116,7 +116,7 @@ function NavbarSpecialtyRotator({ specialties = [] }: { specialties?: string[] }
   const current = specialties[index] || specialties[0] || "";
 
   return (
-    <div className="h-4 overflow-hidden max-w-[144px] min-[400px]:max-w-[180px] sm:max-w-[240px]" aria-live="polite">
+    <div className="h-4 w-full max-w-[144px] min-[400px]:max-w-[180px] sm:max-w-[240px] overflow-hidden" aria-live="polite">
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={index}
@@ -168,12 +168,12 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
         <Link
           href={`/${locale}#home`}
-          className="group flex min-w-0 shrink-0 items-center gap-2 whitespace-nowrap sm:gap-2.5"
+          className="group flex min-w-0 items-center gap-2 sm:gap-2.5"
           onClick={() => setOpen(false)}
         >
           <BrandLogo className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105 min-[400px]:h-9 min-[400px]:w-9 sm:h-10 sm:w-10" />
           <div className="flex flex-col min-w-0">
-            <span className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)] sm:text-base leading-tight">
+            <span className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap sm:text-base leading-tight">
               Badre<span className="hidden min-[420px]:inline"> Ben Rabbar</span>
             </span>
             {specialties && specialties.length > 0 && (
@@ -209,7 +209,7 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 min-[380px]:gap-1.5 sm:gap-2">
           <LocaleSwitch locale={locale} ariaLabel={nav.ariaLang} />
           <ThemeToggle ariaLabel={nav.ariaTheme} />
           <button

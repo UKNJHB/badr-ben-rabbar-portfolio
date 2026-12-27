@@ -1,28 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cairo",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -59,7 +37,6 @@ export default function RootLayout({
       dir="ltr"
       data-theme="light"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${cairo.variable} ${ibmPlexMono.variable}`}
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />

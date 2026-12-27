@@ -40,7 +40,7 @@ export default function Credentials({ dict }: { dict: CredDict }) {
 
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
           {/* Selected Credentials — clean hairline table-like list */}
-          <motion.div {...revealProps}>
+          <motion.div {...revealProps} className="min-w-0">
             <h3 className="font-display mb-4 text-lg font-bold text-[var(--text-primary)]">
               {dict.selectedTitle}
             </h3>
@@ -80,9 +80,9 @@ export default function Credentials({ dict }: { dict: CredDict }) {
           </motion.div>
 
           {/* Technical Learning Modules — expandable grouped collections */}
-          <motion.div {...revealProps} transition={{ duration: 0.5, delay: 0.08 }}>
-            <div className="mb-4 flex items-center justify-between gap-4">
-              <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+          <motion.div {...revealProps} transition={{ duration: 0.5, delay: 0.08 }} className="min-w-0">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 gap-x-4">
+              <h3 className="font-display min-w-0 text-lg font-bold text-[var(--text-primary)]">
                 {dict.modulesTitle}
               </h3>
               <button

@@ -789,5 +789,31 @@
     "connect": "Connect",
     "rights": "© 2027 Badre Ben Rabbar. All rights reserved.",
     "location": "Laâyoune, Morocco"
+  },
+  "businessCard": {
+    "title": "Digital Business Card",
+    "tooltip": "Business Card",
+    "dimensions": "90 × 50 mm",
+    "front": "Front Side",
+    "back": "Back Side",
+    "flip": "Flip Card",
+    "expand": "Preview Card",
+    "minimize": "Minimize",
+    "close": "Close Card",
+    "downloadVcf": "vCard (.vcf)",
+    "downloadFrontPng": "Front PNG",
+    "downloadBackPng": "Back PNG",
+    "downloadCombinedPng": "Front & Back PNG",
+    "downloadPdf": "Print-Ready PDF",
+    "name": "Badre Ben Rabbar",
+    "role": "Digital Infrastructure (Systems & Networks)",
+    "specialty": "Cybersecurity · AI-assisted Security · Automation",
+    "email": "badre.benrabbar@gmail.com",
+    "website": "https://badrsec.vercel.app/",
+    "websiteDisplay": "badrsec.vercel.app",
+    "linkedin": "https://www.linkedin.com/in/badre-ben-rabbar-21b1a8284/",
+    "linkedinDisplay": "Badre Ben Rabbar",
+    "frontAlt": "Badre Ben Rabbar official business card front side featuring gold circuit shield emblem, Digital Infrastructure (Systems & Networks), Cybersecurity · AI-assisted Security · Automation",
+    "backAlt": "Badre Ben Rabbar official business card back side featuring LinkedIn, badrsec.vercel.app, badre.benrabbar@gmail.com, MOROCCO, and scannable digital profile QR code"
   }
 }

@@ -135,7 +135,7 @@ export default function Journey({ dict }: { dict: JourneyDict }) {
                     </div>
 
                     {/* Centered forward-looking FUTURE card */}
-                    <div className="ps-16 md:mx-auto md:max-w-2xl md:ps-0 md:pt-16">
+                    <div className="min-w-0 ps-14 sm:ps-16 md:mx-auto md:max-w-2xl md:ps-0 md:pt-16">
                       <div
                         className={`arch-card relative overflow-hidden rounded-2xl border transition-all duration-300 ${
                           isExpanded
@@ -266,7 +266,7 @@ export default function Journey({ dict }: { dict: JourneyDict }) {
 
                   {/* Alternating card column on desktop */}
                   <div
-                    className={`ps-16 md:ps-0 ${
+                    className={`min-w-0 ps-14 sm:ps-16 md:ps-0 ${
                       isEven ? "md:col-start-1 md:pe-6" : "md:col-start-2 md:ps-6"
                     }`}
                   >

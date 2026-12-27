@@ -35,7 +35,7 @@ export default function About({ dict }: { dict: AboutDict }) {
       <div className="relative z-[1] mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
           {/* Left column: concise portrait identity card + smooth rotating beliefs card */}
-          <motion.div {...revealProps} className="space-y-8">
+          <motion.div {...revealProps} className="min-w-0 space-y-8">
             <SectionHeading kicker={dict.kicker} title={dict.title} subtitle={dict.subtitle} align="left" />
 
             <div className="arch-card flex items-center gap-4 rounded-2xl p-5">
@@ -101,7 +101,7 @@ export default function About({ dict }: { dict: AboutDict }) {
           </motion.div>
 
           {/* Right column: narrative + structured pillars separated cleanly by hairlines */}
-          <motion.div {...revealProps} transition={{ duration: 0.55, delay: 0.08 }} className="space-y-10">
+          <motion.div {...revealProps} transition={{ duration: 0.55, delay: 0.08 }} className="min-w-0 space-y-10">
             <div className="space-y-4 text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
               {dict.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
