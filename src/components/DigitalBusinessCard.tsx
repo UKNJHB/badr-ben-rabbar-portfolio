@@ -181,8 +181,8 @@ function FlipCardSurface({
 }
 
 export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
-  // null = responsive default (full card on sm+, tiny circular icon on mobile < 640px) with zero SSR/hydration flash
-  const [overrideMinimized, setOverrideMinimized] = useState<boolean | null>(null);
+  // Always start collapsed on a fresh visit (both desktop and mobile); never auto-open on navigation
+  const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
   const [showPngMenu, setShowPngMenu] = useState(false);
@@ -245,11 +245,11 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
   const handleMinimize = () => {
     setShowPngMenu(false);
     setIsExpanded(false);
-    setOverrideMinimized(true);
+    setIsOpen(false);
   };
 
   const handleRestore = () => {
-    setOverrideMinimized(false);
+    setIsOpen(true);
   };
 
   const handleOpenExpanded = () => {
@@ -309,17 +309,17 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
       aria-label={dict.title}
       title={dict.title}
       aria-expanded={false}
-      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.72 }}
-      animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72 }}
+      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.78, y: 8 }}
+      animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.76 }}
       transition={
         reducedMotion
           ? { duration: 0 }
-          : { duration: 0.2, ease: MOTION_EASE }
+          : { duration: 0.24, ease: MOTION_EASE }
       }
       whileHover={reducedMotion ? undefined : { scale: 1.07 }}
       whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-      className="grid h-11 w-11 place-items-center rounded-full border border-[#e0b254]/75 bg-[#031427] text-[#e0b254] shadow-[0_10px_28px_-6px_rgba(3,20,39,0.65)] transition-colors hover:border-[#e0b254] hover:bg-[#071f3b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+      className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[#e0b254]/75 bg-[#031427] text-[#e0b254] shadow-[0_10px_28px_-6px_rgba(3,20,39,0.65)] transition-colors hover:border-[#e0b254] hover:bg-[#071f3b] hover:shadow-[0_12px_30px_-6px_rgba(198,161,91,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
     >
       <CreditCard className="h-4 w-4" aria-hidden="true" />
     </motion.button>
@@ -329,14 +329,14 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
     <motion.div
       key="expanded-card"
       data-card-expanded="true"
-      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.88, y: 8 }}
+      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.88, y: 10 }}
       animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.86, y: 8 }}
-      transition={{ duration: reducedMotion ? 0 : 0.2, ease: MOTION_EASE }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.86, y: 10 }}
+      transition={{ duration: reducedMotion ? 0 : 0.24, ease: MOTION_EASE }}
       onPointerMove={handleTiltMove}
       onPointerLeave={handleTiltLeave}
       style={{ perspective: 1000 }}
-      className="w-[min(264px,calc(100vw-2rem))] sm:w-[244px] lg:w-[264px]"
+      className="w-[min(264px,calc(100vw-2rem))] origin-bottom sm:w-[244px] lg:w-[264px]"
     >
       {/* Ambient float on inner wrapper so parent AnimatePresence exit is cleanly finite */}
       <motion.div
@@ -505,16 +505,9 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
         }
         className="fixed end-4 bottom-5 z-40 sm:end-6 sm:bottom-6 print:hidden"
       >
-        {overrideMinimized === null ? (
-          <>
-            <div className="sm:hidden">{circularButton}</div>
-            <div className="hidden sm:block">{expandedFloatingCard}</div>
-          </>
-        ) : (
-          <AnimatePresence mode="wait" initial={false}>
-            {overrideMinimized ? circularButton : expandedFloatingCard}
-          </AnimatePresence>
-        )}
+        <AnimatePresence mode="wait">
+          {isOpen ? expandedFloatingCard : circularButton}
+        </AnimatePresence>
       </motion.aside>
 
       {/* Spacious Centered Expanded Preview Overlay — preserves 90x50mm (9:5) artwork & full flip/download controls */}
