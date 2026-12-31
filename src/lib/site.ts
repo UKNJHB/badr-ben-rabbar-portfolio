@@ -41,6 +41,7 @@ export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale] ?? dictionaries[defaultLocale];
 }
 
-export function resumeHref(locale: Locale): string {
-  return locale === "fr" ? "/resumes/resume-fr.pdf" : "/resumes/resume-en.pdf";
+export function resumeHref(_locale: Locale): string {
+  void _locale;
+  return "/assets/aistudio/Badre_ben_rabbar_b9f149b6.pdf";
 }
