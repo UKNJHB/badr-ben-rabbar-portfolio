@@ -182,7 +182,7 @@
   "domains": {
     "kicker": "مجالات التركيز",
     "title": "المهارات التقنية",
-    "subtitle": "منظمة وفق مساري في السنة الثانية لتقني متخصص في البنية التحتية الرقمية (الأنظمة والشبكات) — مع تمييز واضح بين ما مارسته عملياً وما أدرسه حالياً، دون نسب مئوية مصطنعة.",
+    "subtitle": "منظمة وفق مساري في السنة الثانية لتقني متخصص في البنية التحتية الرقمية (الأنظمة والشبكات) — مركّزة على الممارسة العملية في المختبرات والمشاريع، دون نسب مئوية مصطنعة.",
     "allFilter": "جميع الفئات",
     "statusLabels": {
       "practiced": "ممارسة",
@@ -208,9 +208,9 @@
         "description": "خوادم Linux وWindows وخدمات الدليل والخدمات الأساسية والتخزين المرن.",
         "items": [
           { "name": "Linux (Fedora, Ubuntu Server, RHEL fundamentals)", "status": "practiced" },
-          { "name": "Windows Server", "status": "studying" },
-          { "name": "Active Directory", "status": "studying" },
-          { "name": "DNS, DHCP", "status": "studying" },
+          { "name": "Windows Server", "status": "practiced" },
+          { "name": "Active Directory", "status": "practiced" },
+          { "name": "DNS, DHCP", "status": "practiced" },
           { "name": "RAID 5, LVM", "status": "practiced" }
         ]
       },
@@ -219,12 +219,12 @@
         "title": "إدارة الشبكات",
         "description": "العنونة والتبديل والتوجيه الديناميكي وتجميع الروابط والتصفية والربط بين المواقع.",
         "items": [
-          { "name": "TCP/IP, IPv4, IPv6", "status": "studying" },
+          { "name": "TCP/IP, IPv4, IPv6", "status": "practiced" },
           { "name": "VLAN, Trunking", "status": "practiced" },
           { "name": "Static Routing, OSPF", "status": "practiced" },
-          { "name": "EtherChannel", "status": "studying" },
+          { "name": "EtherChannel", "status": "practiced" },
           { "name": "NAT/PAT, ACL", "status": "practiced" },
-          { "name": "VPN IPsec", "status": "studying" }
+          { "name": "VPN IPsec", "status": "practiced" }
         ]
       },
       {
@@ -235,7 +235,7 @@
           { "name": "VMware ESXi", "status": "practiced" },
           { "name": "Virtual Machines", "status": "practiced" },
           { "name": "Docker, Docker Compose", "status": "practiced" },
-          { "name": "Cloud Infrastructure Fundamentals", "status": "studying" }
+          { "name": "Cloud Infrastructure Fundamentals", "status": "practiced" }
         ]
       },
       {
@@ -245,10 +245,10 @@
         "items": [
           { "name": "Network Segmentation", "status": "practiced" },
           { "name": "Firewall & ACL", "status": "practiced" },
-          { "name": "VPN Security", "status": "studying" },
+          { "name": "VPN Security", "status": "practiced" },
           { "name": "System Hardening Fundamentals", "status": "practiced" },
           { "name": "Cowrie Honeypot", "status": "practiced" },
-          { "name": "Infrastructure Security Fundamentals", "status": "studying" }
+          { "name": "Infrastructure Security Fundamentals", "status": "practiced" }
         ]
       },
       {
@@ -258,7 +258,7 @@
         "items": [
           { "name": "Python Fundamentals", "status": "practiced" },
           { "name": "Linux Command Line", "status": "practiced" },
-          { "name": "PowerShell Fundamentals", "status": "studying" },
+          { "name": "PowerShell Fundamentals", "status": "practiced" },
           { "name": "Cisco Packet Tracer", "status": "practiced" },
           { "name": "Git & GitHub", "status": "practiced" }
         ]
@@ -453,40 +453,58 @@
         "imageAlt": "شعار مشاريع تعلّم Python لبدر بن ربار"
       },
       "universal-ai-workforce": {
-        "title": "Universal AI Workforce",
-        "subtitle": "فريق عمل يتكون من 7 وكلاء ذكاء اصطناعي مع نظام مستقل لمراقبة الجودة.",
+        "title": "Universal AI Workforce v3.0",
+        "subtitle": "قوة عمل ذكاء اصطناعي متعددة الوكلاء محكومة بضوابط الجودة وتتبع الأدلة والإشراف البشري.",
         "liveLabel": "نموذج Dify المباشر",
-        "category": "AI Agents / أتمتة سير العمل",
-        "status": "نموذج أولي",
-        "shortDesc": "سير عمل متعدد الوكلاء مبني على Dify ينسّق سبعة AI Agents متخصصين لتحويل أفكار المشاريع إلى خطط تنفيذ منظمة ومراجَعة للمخاطر، عبر بوابة تدقيق جودة مستقلة بقرار PASS/FAIL.",
-        "problem": "تميل مخرجات الذكاء الاصطناعي أحادية المطالبة إلى خلط الافتراضات غير الموثّقة بخطط التنفيذ والتسويق. وبدون بوابة مستقلة لمراقبة الجودة، قد تُبنى القرارات أو الرسائل التسويقية على ادعاءات غير مدعومة بالأدلة.",
+        "category": "نظام Workflow متعدد الوكلاء · Dify · تنسيق الذكاء الاصطناعي · ضمان الجودة والإشراف البشري",
+        "status": "مُنفَّذ (v3.0) · قيد تعزيز القدرات والتحقق والتوسّع",
+        "shortDesc": "تصميم وتنفيذ نظام عمل متعدد الوكلاء منظّم عبر منصة Dify يحوّل الأهداف المحددة إلى استراتيجيات مدعومة بالبحث وخطط تنفيذية عملية وتقارير مهيكلة — من خلال تنسيق 7 وكلاء أساسيين متخصصين ووكيلين مشروطين للمراجعة وإعادة التدقيق، مع دمج Tavily وسجل الأدلة (Evidence Ledger) وبوابات ضبط الجودة والحوكمة وإيصالات التدقيق وبوابة الاعتماد البشري.",
+        "problem": "تميل مخرجات المساعد الفردي وسلاسل الوكلاء غير المحكومة إلى خلط البحث المشتت بالافتراضات غير الموثقة مع غياب المراجعة المستقلة. لذا يمثل الانتقال من مجرد «فريق وكلاء يتعاونون» إلى «قوة عمل متعددة الوكلاء محكومة» نقلة هندسية تحدد بدقة من ينفذ كل مهمة، وكيف تنتقل النتائج بين الوكلاء، ومتى تُرفض النتيجة، ومتى يُسمح بالتصحيح، وكيف تُتبع الأدلة، ومتى يتدخل الإنسان.",
         "objectives": [
-          "تنسيق سبع عقد AI Agents متخصصة ضمن ملف Dify Workflow DSL (YAML).",
-          "فرض مراجعة مستقلة بقرار PASS/FAIL قبل توليد أي مخرجات تسويقية أو إطلاقية.",
-          "تضمين قائمة تحقق لاعتماد العنصر البشري (Human-in-the-Loop) وتقرير نهائي منظم.",
-          "تسهيل تبديل المزوّد أو النموذج دفعة واحدة عبر أداة Python CLI وإتاحة التشغيل المحلي بواسطة Dify وOllama."
+          "تنسيق سبعة وكلاء أساسيين متخصصين ضمن سير عمل منظم في Dify مع وكيلين مشروطين (5B. Revision Agent و5B2. QA Re-reviewer) مقيدين بجولة تصحيح واحدة فقط عند فشل QA.",
+          "دمج ثلاث عمليات بحث عبر Tavily (السوق والمنافسون والتسعير) وسجل المصادر (Sources Registry) وسجل الأدلة (Evidence Ledger) لربط الادعاءات بمصادرها وإظهار ما يحتاج إلى تحقق إضافي.",
+          "تطبيق بوابات تحكم وحوكمة صارمة: بوابة جودة البحث، بوابة أخطاء المراحل السابقة (Upstream Error Gate)، بوابة QA Veto Gate، بوابة التحقق من التقرير (Report Validation Gate)، وبوابة الاعتماد البشري (Human Approval Gate).",
+          "إصدار إيصالات التدقيق (Audit Receipts) لتوثيق مسار التنفيذ وقرارات الجودة وعلامات التحقق عبر مجالات متعددة كالشركات الناشئة والشركات الصغيرة والمنتجات الرقمية ومشاريع الابتكار."
+        ],
+        "metrics": [
+          { "value": "7 + 2", "label": "وكلاء (أساسي + مشروط)" },
+          { "value": "6", "label": "بوابات تحكم وحوكمة" },
+          { "value": "3x", "label": "عمليات بحث Tavily" },
+          { "value": "جولة 1", "label": "مراجعة وتصحيح مقيدة" }
         ],
         "keyFeatures": [
-          "1. Ops Planner — تحديد النطاق والقيود والمتطلبات",
-          "2. Market & Solutions Researcher — السياق البحثي وتمييز الادعاءات غير الموثّقة",
-          "3. Business & Strategy Planner — خيارات استراتيجية واقعية ومرتّبة حسب الأولوية",
-          "4. Execution Builder — خارطة طريق وجدول تنفيذ ومؤشرات قياس (KPIs)",
-          "5. QA & Reviewer — مدقق جودة مستقل بقرار صارم PASS/FAIL",
-          "QA Veto Gate (IF/ELSE) — توجيه حالة FAIL مباشرةً إلى MARKETING BLOCKED BY QA GATE",
-          "6. Growth & Marketing Specialist — مسودات تسويقية (تعمل فقط عند اجتياز QA)",
-          "7. Memory & Reporter — التقرير النهائي المنظم وقائمة تحقق Human-in-the-Loop",
-          "ملف سير عمل Dify بصيغة YAML مع خيار التشغيل المحلي عبر Dify وOllama",
-          "سكربت Python CLI (scripts/switch_model.py) لتبديل النموذج في جميع العقد السبع"
+          "7 وكلاء أساسيين متخصصين — 1. Ops Planner · 2. Market & Solutions Researcher · 3. Business & Strategy Planner · 4. Execution Builder · 5. QA & Reviewer · 6. Growth & Marketing Specialist · 7. Executive Synthesizer",
+          "وكيلا التصحيح وإعادة المراجعة (5B. Revision Agent و5B2. QA Re-reviewer) — يعملان فقط عند فشل QA وبحد أقصى جولة مراجعة وتصحيح واحدة",
+          "دمج Tavily للبحث على الويب وSources Registry — بناء استعلامات البحث وإجراء 3 عمليات بحث متوازية مع تطبيع المصادر وتصنيفها",
+          "سجل الأدلة (Evidence Ledger) — تتبع الأدلة والمصادر وإبراز المعلومات التي تحتاج إلى تحقق إضافي دون اعتبار اجتياز QA دليلاً تلقائياً على صحة جميع الادعاءات",
+          "QA Reviewer مستقل وStructured QA Verdict — تدقيق مستقل بصيغة JSON محكوم ببوابة QA Veto Gate لمنع مرور النتائج غير المقبولة",
+          "Upstream Error Gate وReport Validation Gate — معالجة أخطاء المراحل السابقة والتحقق من بنية التقرير قبل المتابعة",
+          "Human Approval Gate — إبقاء المخرج كمسودة (DRAFT - AWAITING HUMAN APPROVAL) لحين صدور قرار واعتماد بشري صريح",
+          "Audit Receipts — توثيق حالة النشر ومسار التنفيذ ونتائج التدقيق وعلامات التحقق للشفافية والتتبع",
+          "قابلية التكيّف مع مجالات متعددة (Domain Profiles) — لدعم ريادة الأعمال والشركات الصغيرة والمنتجات الرقمية ومشاريع الابتكار",
+          "ملف Dify DSL مرن مع أداة Python CLI — لتبديل النماذج عبر scripts/switch_model.py وإمكانية التشغيل المحلي"
         ],
         "results": [
-          "دراسة حالة مرجعية لعمليات عيادة طبية في العيون",
-          "اختبار إجهاد لمشروع NOOR Smart Glasses (قرار FAIL يمنع الادعاءات المبكرة عند غياب الأدلة)",
-          "مفهوم سير عمل MCS Weekly Threat Intelligence (ثغرات CVEs وقائمة CISA KEV ونشرات DGSSI)"
+          "ثلاث نهايات واضحة ومحكومة: مخرج معتمد بشرياً، مسودة بانتظار الاعتماد البشري، أو حجب عند فشل التحقق أو الجودة",
+          "حالة اختبار موثّقة لتطبيق التوعية السيبرانية للشركات الصغيرة (اجتياز QA، بحث جزئي، 5 مصادر موثّقة، و11 علامة تحقق)",
+          "ملف العرض التقديمي v2.0 لمسابقة Create AI Agents Championship بالمشاركة مع أنس إرامي",
+          "تأكيد الإيقاف الآمن (Fail-closed) عند عدم استيفاء شروط Report Validation أو QA Veto"
         ],
-        "contribution": "تصميم وكتابة ملف Dify YAML ذي السبعة وكلاء (universal_ai_workforce_medical_clinic.yml)، ومنطق التفرّع لبوابة QA Veto Gate، وأداة Python CLI (scripts/switch_model.py)، والوثائق وقوائم التحقق، إضافةً إلى النموذج التفاعلي على Dify Cloud.",
-        "contextNote": "هذا المشروع نموذج أولي تفاعلي قيد التطوير، وليس منتجاً تجارياً نهائياً أو نشراً إنتاجياً واسع النطاق. الأمثلة الخاصة بالعيادة وNOOR وMCS هي حالات استخدام وسيناريوهات تحقق موثّقة وليست عمليات نشر إنتاجية معتمدة بشكل مستقل. ملاحظة تحقق: يسمي ملف YAML ولوحة Dify الفعلية العقدة السابعة «7. Memory & Reporter»، بينما يصفها ملف README مفاهيمياً باسم «Executive Synthesizer»؛ وقد اعتمد هذا الموقع الاسم الموثّق في ملف YAML واللقطة الرسمية.",
-        "technologies": ["Dify", "AI Agents", "Python", "YAML", "Ollama", "Workflow Automation"],
-        "imageAlt": "سير عمل Dify لمشروع Universal AI Workforce يعرض Start والوكلاء السبعة (من 1. Ops Planner إلى 7. Memory & Reporter) وبوابة QA Veto Gate ومسار MARKETING BLOCKED BY QA GATE وEnd"
+        "contribution": "تصميم وهندسة نظام Universal AI Workforce v3.0 بالكامل على Dify: تنسيق الوكلاء السبعة الأساسيين ووكيلي Revision وRe-review المشروطين، دمج 3 عمليات بحث Tavily وسجل المصادر وسجل الأدلة، قرارات QA المهيكلة، ست بوابات تحكم وحوكمة صارمة، إيصالات التدقيق Audit Receipts، وضوابط المجالات المتعددة — إضافةً إلى المشاركة في إعداد العرض التقديمي مع أنس إرامي.",
+        "contextNote": "الرؤية الأساسية: بناء قوة عمل ذكاء اصطناعي منسّقة تتعاون فيها الوكلاء المتخصصة، وتقيّم ضوابط الجودة المخرجات، مع احتفاظ الإنسان بسلطة القرار. حالة المشروع: مُنفَّذ (v3.0) ويركّز حالياً على تعزيز القدرات وتوسيع التحقق (التحقق الدلالي من الادعاءات، توثيق هوية المعتمد البشري، والتجارب الميدانية) وقابلية التوسّع.",
+        "technologies": [
+          "Dify",
+          "الأنظمة متعددة الوكلاء",
+          "هندسة سير عمل الذكاء الاصطناعي",
+          "تنسيق النماذج اللغوية",
+          "Tavily Search API",
+          "ضمان الجودة",
+          "تتبع الأدلة والمصادر",
+          "حوكمة الذكاء الاصطناعي",
+          "الإشراف البشري (HITL)",
+          "Python"
+        ],
+        "imageAlt": "مخطط سير عمل Universal AI Workforce v3.0 على منصة Dify Cloud يوضح Start وDomain Profile وعمليات بحث Tavily وسجل المصادر والوكلاء السبعة الأساسيين (من 1. Ops Planner إلى 7. Executive Synthesizer) ووكيلي المراجعة المشروطين 5B و5B2 وبوابات Upstream Error وQA Veto وAudit Receipt وReport Validation Gate وHuman Approval Gate ومسارات النهاية الثلاثة"
       }
     }
   },

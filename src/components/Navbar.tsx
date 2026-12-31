@@ -134,14 +134,20 @@ function NavbarSpecialtyRotator({ specialties = [] }: { specialties?: string[] }
 }
 
 export default function Navbar({ locale, nav, specialties }: { locale: Locale; nav: Nav; specialties?: string[] }) {
+  const pathname = usePathname() ?? `/${locale}`;
+  const isProjectPage = pathname.includes("/projects/");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("home");
+  const [activeId, setActiveId] = useState<string>(isProjectPage ? "projects" : "home");
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 16);
+      if (isProjectPage) {
+        setActiveId("projects");
+        return;
+      }
       const offset = window.scrollY + 140;
       let current = "home";
       for (const a of anchors) {
@@ -153,7 +159,16 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isProjectPage]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const linkHref = (id: string) => `/${locale}#${id}`;
 
@@ -186,7 +201,7 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
           {anchors.map((a) => {
             const active = activeId === a.id;
             return (
-              <a
+              <Link
                 key={a.id}
                 href={linkHref(a.id)}
                 className={`relative px-3 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${
@@ -204,7 +219,7 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
                     aria-hidden="true"
                   />
                 )}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -237,7 +252,7 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
             <ul className="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">
               {anchors.map((a) => (
                 <li key={a.id}>
-                  <a
+                  <Link
                     href={linkHref(a.id)}
                     onClick={() => setOpen(false)}
                     className={`flex min-h-[44px] items-center rounded-lg px-4 text-sm font-medium transition-colors ${
@@ -247,7 +262,7 @@ export default function Navbar({ locale, nav, specialties }: { locale: Locale; n
                     }`}
                   >
                     {nav[a.key]}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

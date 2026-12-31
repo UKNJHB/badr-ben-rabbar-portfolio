@@ -319,9 +319,47 @@ export default function DigitalBusinessCard({ dict }: { dict: CardDict }) {
       }
       whileHover={reducedMotion ? undefined : { scale: 1.07 }}
       whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-      className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[#e0b254]/75 bg-[#031427] text-[#e0b254] shadow-[0_10px_28px_-6px_rgba(3,20,39,0.65)] transition-colors hover:border-[#e0b254] hover:bg-[#071f3b] hover:shadow-[0_12px_30px_-6px_rgba(198,161,91,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+      className="group relative grid h-11 w-11 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
     >
-      <CreditCard className="h-4 w-4" aria-hidden="true" />
+      {/* Soft ambient gold halo — gentle glow without distracting jump */}
+      <motion.span
+        aria-hidden="true"
+        animate={
+          reducedMotion
+            ? undefined
+            : { opacity: [0.22, 0.6, 0.22], scale: [0.95, 1.18, 0.95] }
+        }
+        transition={
+          reducedMotion
+            ? undefined
+            : { duration: 3.8, repeat: Infinity, ease: "easeInOut" }
+        }
+        className="pointer-events-none absolute -inset-1 rounded-full bg-[#e0b254]/30 blur-md"
+      />
+      {/* Subtle breathing circular navy-and-gold surface */}
+      <motion.span
+        aria-hidden="true"
+        animate={
+          reducedMotion
+            ? undefined
+            : {
+                scale: [1, 1.045, 1],
+                boxShadow: [
+                  "0 10px 28px -6px rgba(3,20,39,0.65), 0 0 8px 0 rgba(224,178,84,0.22)",
+                  "0 12px 32px -6px rgba(3,20,39,0.75), 0 0 18px 2px rgba(224,178,84,0.48)",
+                  "0 10px 28px -6px rgba(3,20,39,0.65), 0 0 8px 0 rgba(224,178,84,0.22)",
+                ],
+              }
+        }
+        transition={
+          reducedMotion
+            ? undefined
+            : { duration: 3.8, repeat: Infinity, ease: "easeInOut" }
+        }
+        className="relative z-10 grid h-11 w-11 place-items-center rounded-full border border-[#e0b254]/80 bg-[#031427] text-[#e0b254] shadow-[0_10px_28px_-6px_rgba(3,20,39,0.65)] transition-colors group-hover:border-[#e0b254] group-hover:bg-[#071f3b]"
+      >
+        <CreditCard className="h-4 w-4" aria-hidden="true" />
+      </motion.span>
     </motion.button>
   );
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { SectionHeading, revealProps } from "@/components/ui";
 import { ZelligeSectionBackdrop } from "@/components/ZelligeBackground";
@@ -11,6 +11,7 @@ type CredDict = Dictionary["credentials"];
 
 export default function Credentials({ dict }: { dict: CredDict }) {
   const [openIds, setOpenIds] = useState<string[]>([]);
+  const reducedMotion = Boolean(useReducedMotion());
 
   const allOpen = openIds.length === dict.collections.length;
 
@@ -133,10 +134,10 @@ export default function Credentials({ dict }: { dict: CredDict }) {
                       {isOpen && (
                         <motion.div
                           id={`cred-panel-${col.id}`}
-                          initial={{ opacity: 0, height: 0 }}
+                          initial={reducedMotion ? { opacity: 1, height: "auto" } : { opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                          transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/40"
                         >
                           <div className="px-5 py-4">

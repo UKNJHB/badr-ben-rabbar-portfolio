@@ -58,6 +58,9 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
       : dict.categories.filter((cat) => cat.id === selected);
 
   const isFiltered = selected !== "all";
+  const hasStudying = dict.categories.some((cat) =>
+    cat.items.some((item) => item.status === "studying")
+  );
 
   return (
     <section
@@ -82,12 +85,14 @@ export default function Domains({ dict }: { dict: DomainsDict }) {
               <StatusDot status="practiced" />
               <span>{dict.statusLegend.practiced}</span>
             </span>
-            <span
-              className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-medium ${statusStyles("studying")}`}
-            >
-              <StatusDot status="studying" />
-              <span>{dict.statusLegend.studying}</span>
-            </span>
+            {hasStudying && (
+              <span
+                className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-medium ${statusStyles("studying")}`}
+              >
+                <StatusDot status="studying" />
+                <span>{dict.statusLegend.studying}</span>
+              </span>
+            )}
           </div>
         </div>
 

@@ -182,7 +182,7 @@
   "domains": {
     "kicker": "Axes actuels",
     "title": "Compétences techniques",
-    "subtitle": "Structurées autour de ma 2e année de Technicien Spécialisé en Infrastructure Digitale (Systèmes & Réseaux) — en distinguant la pratique en lab/projet des cours actuels, sans pourcentages arbitraires.",
+    "subtitle": "Structurées autour de ma 2e année de Technicien Spécialisé en Infrastructure Digitale (Systèmes & Réseaux) — axées sur la pratique en laboratoire et en projet, sans pourcentages arbitraires.",
     "allFilter": "Toutes les catégories",
     "statusLabels": {
       "practiced": "Pratiqué",
@@ -208,9 +208,9 @@
         "description": "Serveurs Linux et Windows, annuaires, services réseau essentiels et stockage résilient.",
         "items": [
           { "name": "Linux (Fedora, Ubuntu Server, fondamentaux RHEL)", "status": "practiced" },
-          { "name": "Windows Server", "status": "studying" },
-          { "name": "Active Directory", "status": "studying" },
-          { "name": "DNS, DHCP", "status": "studying" },
+          { "name": "Windows Server", "status": "practiced" },
+          { "name": "Active Directory", "status": "practiced" },
+          { "name": "DNS, DHCP", "status": "practiced" },
           { "name": "RAID 5, LVM", "status": "practiced" }
         ]
       },
@@ -219,12 +219,12 @@
         "title": "Administration réseaux",
         "description": "Adressage, commutation, routage dynamique, agrégation de liens, filtrage et interconnexion.",
         "items": [
-          { "name": "TCP/IP, IPv4, IPv6", "status": "studying" },
+          { "name": "TCP/IP, IPv4, IPv6", "status": "practiced" },
           { "name": "VLAN, Trunking", "status": "practiced" },
           { "name": "Routage statique, OSPF", "status": "practiced" },
-          { "name": "EtherChannel", "status": "studying" },
+          { "name": "EtherChannel", "status": "practiced" },
           { "name": "NAT/PAT, ACL", "status": "practiced" },
-          { "name": "VPN IPsec", "status": "studying" }
+          { "name": "VPN IPsec", "status": "practiced" }
         ]
       },
       {
@@ -235,7 +235,7 @@
           { "name": "VMware ESXi", "status": "practiced" },
           { "name": "Machines virtuelles", "status": "practiced" },
           { "name": "Docker, Docker Compose", "status": "practiced" },
-          { "name": "Fondamentaux d'infrastructure Cloud", "status": "studying" }
+          { "name": "Fondamentaux d'infrastructure Cloud", "status": "practiced" }
         ]
       },
       {
@@ -245,10 +245,10 @@
         "items": [
           { "name": "Segmentation réseau", "status": "practiced" },
           { "name": "Pare-feu & ACL", "status": "practiced" },
-          { "name": "Sécurité VPN", "status": "studying" },
+          { "name": "Sécurité VPN", "status": "practiced" },
           { "name": "Fondamentaux de durcissement système", "status": "practiced" },
           { "name": "Honeypot Cowrie", "status": "practiced" },
-          { "name": "Fondamentaux de sécurité d'infrastructure", "status": "studying" }
+          { "name": "Fondamentaux de sécurité d'infrastructure", "status": "practiced" }
         ]
       },
       {
@@ -258,7 +258,7 @@
         "items": [
           { "name": "Fondamentaux Python", "status": "practiced" },
           { "name": "Ligne de commande Linux", "status": "practiced" },
-          { "name": "Fondamentaux PowerShell", "status": "studying" },
+          { "name": "Fondamentaux PowerShell", "status": "practiced" },
           { "name": "Cisco Packet Tracer", "status": "practiced" },
           { "name": "Git & GitHub", "status": "practiced" }
         ]
@@ -453,40 +453,58 @@
         "imageAlt": "Bannière Python Learning Projects par Badre Ben Rabbar"
       },
       "universal-ai-workforce": {
-        "title": "Universal AI Workforce",
-        "subtitle": "Une équipe de 7 agents IA avec un système indépendant de contrôle qualité.",
+        "title": "Universal AI Workforce v3.0",
+        "subtitle": "Une main-d'œuvre IA multi-agents gouvernée avec contrôle qualité intégré, traçabilité des preuves et supervision humaine.",
         "liveLabel": "Prototype Dify en ligne",
-        "category": "AI Agents / Automatisation de Workflows",
-        "status": "Prototype",
-        "shortDesc": "Un workflow multi-agents conçu avec Dify qui coordonne sept AI Agents spécialisés pour transformer des idées de projets en plans d'exécution structurés et vérifiés, protégés par une porte de veto QA indépendante PASS/FAIL.",
-        "problem": "Les réponses IA générées en une seule requête mélangent souvent hypothèses non vérifiées et recommandations de lancement. Sans étape indépendante de contrôle qualité, les équipes risquent de s'appuyer sur des affirmations non fondées.",
+        "category": "Workflow IA Multi-Agents · Dify · Orchestration IA · Assurance Qualité · HITL",
+        "status": "Implémenté (v3.0) · Amélioration, Validation & Mise à l'échelle",
+        "shortDesc": "Conception et implémentation d'une main-d'œuvre IA multi-agents structurée sous Dify transformant des objectifs utilisateurs en stratégies documentées, plans d'action et rapports exécutifs structurés — orchestrant 7 rôles IA spécialisés, 2 rôles conditionnels de révision, la recherche web Tavily avec registre de preuves (Evidence Ledger), des portes de contrôle QA strictes, des reçus d'audit et une porte d'approbation humaine.",
+        "problem": "Les réponses IA classiques et les chaînes d'agents non encadrées mélangent recherches fragmentées et hypothèses non vérifiées, manquent d'évaluation indépendante et exposent aux affirmations infondées. Passer d'une « équipe d'agents qui collaborent » à une main-d'œuvre IA gouvernée définit précisément qui exécute chaque tâche, comment circulent les résultats, quand rejeter un livrable, quand autoriser une révision unique, comment tracer les preuves et quand l'humain conserve l'autorité finale.",
         "objectives": [
-          "Coordonner sept nœuds d'AI Agents spécialisés dans un workflow Dify DSL (YAML).",
-          "Imposer une revue indépendante PASS/FAIL avant toute génération de contenu marketing ou de lancement.",
-          "Intégrer une liste de validation Human-in-the-Loop et un rapport final structuré.",
-          "Faciliter le changement de fournisseur/modèle via un script CLI Python et l'exécution locale avec Dify et Ollama."
+          "Orchestrer sept rôles IA spécialisés sous Dify, complétés par les nœuds conditionnels 5B. Revision Agent et 5B2. QA Re-reviewer limités à un seul cycle de correction en cas d'échec QA.",
+          "Intégrer trois recherches web Tavily (marché, concurrents, tarification), un registre des sources (Sources Registry) et un Evidence Ledger reliant chaque affirmation à sa source.",
+          "Appliquer des portes de contrôle déterministes strictes : Research Quality Gate, Upstream Error Gate, QA Veto Gate, Report Validation Gate et Human Approval Gate.",
+          "Générer des Audit Receipts traçant le parcours d'exécution, les verdicts QA et les marqueurs de vérification à travers des profils multi-domaines (startups, PME, produits numériques, innovation)."
+        ],
+        "metrics": [
+          { "value": "7 + 2", "label": "Rôles IA (base + cond.)" },
+          { "value": "6", "label": "Portes de contrôle strictes" },
+          { "value": "3x", "label": "Recherches web Tavily" },
+          { "value": "1 cycle", "label": "Révision QA bornée" }
         ],
         "keyFeatures": [
-          "1. Ops Planner — cadrage, contraintes et exigences",
-          "2. Market & Solutions Researcher — contexte et marquage des affirmations à vérifier",
-          "3. Business & Strategy Planner — options stratégiques réalistes et priorisées",
-          "4. Execution Builder — feuille de route, calendrier et indicateurs (KPI)",
-          "5. QA & Reviewer — auditeur QA indépendant avec verdict strict PASS/FAIL",
-          "QA Veto Gate (IF/ELSE) — bloque et redirige FAIL vers MARKETING BLOCKED BY QA GATE",
-          "6. Growth & Marketing Specialist — brouillons marketing (uniquement si QA = PASS)",
-          "7. Memory & Reporter — rapport final structuré et checklist Human-in-the-Loop",
-          "Workflow Dify DSL (YAML) avec option d'exécution locale sous Dify + Ollama",
-          "Script CLI Python (scripts/switch_model.py) pour changer le modèle des 7 nœuds"
+          "7 rôles IA spécialisés — 1. Ops Planner · 2. Market & Solutions Researcher · 3. Business & Strategy Planner · 4. Execution Builder · 5. QA & Reviewer · 6. Growth & Marketing Specialist · 7. Executive Synthesizer",
+          "2 rôles conditionnels de révision — 5B. Revision Agent & 5B2. QA Re-reviewer activés uniquement en cas d'échec QA (1 seule boucle autorisée)",
+          "Recherche web Tavily & Sources Registry — constructeur de requêtes automatisé exécutant 3 recherches avec normalisation, déduplication et classification",
+          "Evidence Ledger — relie les affirmations aux sources et signale les points nécessitant une vérification supplémentaire (un QA réussi ne valide pas automatiquement chaque assertion)",
+          "QA Reviewer indépendant & verdict structuré — verdict JSON qa_pass vérifié automatiquement et protégé par la QA Veto Gate",
+          "Upstream Error Gate & Report Validation Gate — blocage strict en cas d'erreur amont ou de structure de rapport invalide",
+          "Human Approval Gate — maintient l'état DRAFT - AWAITING HUMAN APPROVAL tant qu'un opérateur n'a pas déclaré APPROVED BY HUMAN OPERATOR",
+          "Audit Receipts — enregistrent le statut de publication, le chemin suivi, le verdict QA et les marqueurs de vérification sémantique",
+          "Domain Profiles multi-domaines — architecture adaptable à l'entrepreneuriat, aux PME, au SaaS/produits numériques et aux projets d'innovation",
+          "Dify DSL indépendant du fournisseur + CLI Python — bascule de modèles via scripts/switch_model.py et option locale"
         ],
         "results": [
-          "Cas de référence : opérations d'une clinique médicale à Laâyoune",
-          "Stress-test NOOR Smart Glasses (FAIL bloque les promesses prématurées sans preuves)",
-          "Concept de workflow MCS Weekly Threat Intelligence (CVE, CISA KEV et bulletins DGSSI)"
+          "Trois sorties explicites et sécurisées : Approved Deliverable, Draft (Awaiting Human Approval) et Report Validation / QA Blocked",
+          "Cas test documenté sur le déploiement cybersécurité pour PME (verdict QA PASS, recherche PARTIAL, 5 sources suivies, 11 marqueurs de vérification)",
+          "Pitch Deck v2.0 du Create AI Agents Championship co-présenté avec Anas Erami (Data Science)",
+          "Arrêts vérifiés lorsque la Report Validation Gate ou la QA Veto Gate rejette un livrable"
         ],
-        "contribution": "Conception et rédaction du workflow Dify YAML à 7 agents (universal_ai_workforce_medical_clinic.yml), de la logique de branchement QA Veto Gate, du script CLI Python (scripts/switch_model.py), de la documentation et du prototype interactif sur Dify Cloud.",
-        "contextNote": "Ce projet est un prototype interactif en cours de développement — et non un produit commercial finalisé ni un déploiement à grande échelle. Les exemples clinique, NOOR et MCS sont des cas d'usage documentés et scénarios de validation, pas des déploiements en production certifiés. Note de vérification : le fichier YAML et le canevas Dify nomment le 7e nœud « 7. Memory & Reporter », tandis que le README le décrit conceptuellement comme « Executive Synthesizer » ; le portfolio utilise le nom vérifié du YAML et de la capture.",
-        "technologies": ["Dify", "AI Agents", "Python", "YAML", "Ollama", "Workflow Automation"],
-        "imageAlt": "Workflow Dify Universal AI Workforce montrant Start, les 7 agents (de 1. Ops Planner à 7. Memory & Reporter), la porte QA Veto Gate, la branche MARKETING BLOCKED BY QA GATE et End"
+        "contribution": "Conception et ingénierie du workflow Universal AI Workforce v3.0 sous Dify : orchestration des 7 rôles principaux et des 2 agents conditionnels de révision, pipeline Tavily en 3 recherches avec Sources Registry et Evidence Ledger, verdicts QA JSON structurés, 6 portes de gouvernance fail-closed, Audit Receipts et profils multi-domaines — ainsi que co-rédaction du pitch deck avec Anas Erami.",
+        "contextNote": "Vision fondamentale : bâtir une main-d'œuvre IA coordonnée où les rôles spécialisés collaborent, les contrôles qualité évaluent les sorties et l'humain garde l'autorité décisionnelle. Statut : implémenté (v3.0) — focalisé sur l'amélioration des capacités, l'élargissement de la validation (identité d'approbateur authentifiée, vérification sémantique des affirmations, pilotes) et la scalabilité. Les segments cibles restent des hypothèses en attente d'entretiens et de pilotes.",
+        "technologies": [
+          "Dify",
+          "Systèmes Multi-Agents",
+          "Ingénierie Workflow IA",
+          "Orchestration LLM",
+          "API Tavily Search",
+          "Assurance Qualité",
+          "Traçabilité des Preuves",
+          "Gouvernance IA",
+          "Human-in-the-Loop",
+          "Python"
+        ],
+        "imageAlt": "Workflow Dify Cloud Universal AI Workforce v3.0 montrant Start, Domain Profile, les 3 recherches Tavily, Sources Registry, les 7 agents principaux (de 1. Ops Planner à 7. Executive Synthesizer), les nœuds conditionnels 5B. Revision Agent et 5B2. QA Re-reviewer, les portes Upstream Error et QA Veto, Publication Status & Audit Receipt, Report Validation Gate, Human Approval Gate et les 3 sorties End"
       }
     }
   },

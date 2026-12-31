@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { SectionHeading, revealProps } from "@/components/ui";
@@ -56,13 +56,14 @@ function ExperienceModal({
 
   const speaker = "speaker" in item ? item.speaker : undefined;
   const imageAlt = item.imageAlt || item.title;
+  const reducedMotion = Boolean(useReducedMotion());
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
+      transition={{ duration: reducedMotion ? 0 : 0.2 }}
       onClick={onClose}
       className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0a1322]/75 p-4 backdrop-blur-sm"
       role="dialog"
@@ -70,10 +71,10 @@ function ExperienceModal({
       aria-labelledby="exp-modal-title"
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 12 }}
-        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
         className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-2xl"
       >
@@ -261,6 +262,7 @@ export default function Experiences({ dict }: { dict: ExperiencesDict }) {
                 {meta.image && (
                   <button
                     type="button"
+                    aria-label={`${dict.labels.readMore}: ${item.title}`}
                     onClick={() => setActiveId(meta.id)}
                     className={`relative block w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-start ${
                       meta.imageAspect === "banner"

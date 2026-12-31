@@ -93,12 +93,12 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
               {quickLinks.map((l) => (
                 <li key={l.id}>
-                  <a
+                  <Link
                     href={`/${locale}#${l.id}`}
                     className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-gold)]"
                   >
                     {dict.nav[l.key]}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
